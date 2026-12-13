@@ -47,3 +47,6 @@ scripts/cv/.venv/
 scripts/cv/out/
 .vercel
 .env*
+
+# Angular build cache
+.angular/

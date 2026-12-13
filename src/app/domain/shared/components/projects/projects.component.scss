@@ -368,7 +368,3 @@
   .project-card:active { background: var(--green-tint-opaque); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .card-stage img, .project-card, .page-btn.active { transition: none; animation: none; }
-  .project-card:hover .card-stage img { transform: none; }
-}

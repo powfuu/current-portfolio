@@ -115,13 +115,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :host-context(html[data-intro='done']) {
-    .hero-chat,
-    .hero-head .chat-orb,
-    .hero-meta,
-    .hero-status {
-      animation: none;
-    }
-  }
-}

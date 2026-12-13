@@ -23,33 +23,30 @@ describe('MotionService', () => {
     html.classList.remove('modal-open', 'motion-ready', 'lenis');
   });
 
-  // cv-redesign-AC-5
-  it('reduced preference -> mode reduced and context does not run setup', () => {
+  it('ignores the OS reduced-motion preference: animations always run', () => {
     mockMatchMedia(true, false);
     create();
     service.init();
-    expect(service.mode()).toBe('reduced');
+    expect(service.mode()).toBe('full');
+    expect(html.classList.contains('motion-ready')).toBeTrue();
     const fn = jasmine.createSpy('setup');
     const ctx = service.context(fn);
-    expect(fn).not.toHaveBeenCalled();
+    expect(fn).toHaveBeenCalled();
     expect(() => ctx.revert()).not.toThrow();
   });
 
-  // cv-redesign-AC-5
-  // cv-redesign-AC-4
-  it('reduced mode scrollTo(0) uses behavior auto', () => {
-    mockMatchMedia(true, false);
+  it('before init the mode is reduced and context does not run setup', () => {
     create();
-    service.init();
-    const spy = spyOn(window, 'scrollTo') as jasmine.Spy;
-    service.scrollTo(0);
-    expect(spy).toHaveBeenCalledWith(jasmine.objectContaining({ top: 0, behavior: 'auto' }));
+    expect(service.mode()).toBe('reduced');
+    const fn = jasmine.createSpy('setup');
+    service.context(fn);
+    expect(fn).not.toHaveBeenCalled();
   });
 
   // cv-redesign-AC-5
   // cv-redesign-AC-15
   it('coarse pointer -> lite mode without Lenis', () => {
-    mockMatchMedia(false, true);
+    mockMatchMedia(true, true);
     create();
     service.init();
     expect(service.mode()).toBe('lite');
@@ -58,7 +55,7 @@ describe('MotionService', () => {
 
   // cv-redesign-AC-4
   it('lock/unlock toggles modal-open on html', () => {
-    mockMatchMedia(true, false);
+    mockMatchMedia(false, false);
     create();
     service.init();
     service.lock();
@@ -68,25 +65,22 @@ describe('MotionService', () => {
   });
 
   // cv-redesign-AC-5
-  it('mode change re-evaluates mode and bumps epoch so consumers re-init', () => {
-    let reduce = true;
+  it('pointer change re-evaluates mode and bumps epoch so consumers re-init', () => {
+    let coarse = true;
     let onChange: () => void = () => {};
     spyOn(window, 'matchMedia').and.callFake(((q: string) => ({
-      get matches() { return q.includes('reduced-motion') ? reduce : false; },
+      get matches() { return q.includes('coarse') ? coarse : false; },
       media: q,
-      addEventListener(_: string, cb: () => void) { if (q.includes('reduced-motion')) onChange = cb; },
+      addEventListener(_: string, cb: () => void) { if (q.includes('coarse')) onChange = cb; },
       removeEventListener() {},
     })) as any);
     create();
     service.init();
-    expect(service.mode()).toBe('reduced');
+    expect(service.mode()).toBe('lite');
     const e0 = service.epoch();
-    reduce = false;
+    coarse = false;
     onChange();
     expect(service.mode()).toBe('full');
     expect(service.epoch()).toBe(e0 + 1);
-    reduce = true;
-    onChange();
-    expect(service.mode()).toBe('reduced');
   });
 });

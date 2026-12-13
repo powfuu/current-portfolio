@@ -59,7 +59,6 @@ import { MotionService } from '../../services/motion/motion.service';
     @keyframes drift3 { to { transform: translate3d(6vmax, -7vmax, 0); } }
     @keyframes drift4 { to { transform: translate3d(-8vmax, 5vmax, 0); } }
     @media (max-width: 768px) { .aurora-mesh { background-size: 48px 48px; } .b4 { display: none; } }
-    @media (prefers-reduced-motion: reduce) { .aurora-blob { animation: none; } }
   `],
 })
 export class AuroraBackgroundComponent implements OnInit, OnDestroy {

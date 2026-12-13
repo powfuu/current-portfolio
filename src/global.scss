@@ -299,20 +299,6 @@ div {
 
 // ===== REDUCED MOTION =====
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  [data-anim] {
-    transition: none;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 // ===== VIEW TRANSITIONS (Theme Switch) =====
 
 ::view-transition-old(root),
@@ -399,10 +385,6 @@ div {
 
 @keyframes orbSpin {
   to { transform: rotate(1turn); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chat-orb::before { animation: none; }
 }
 
 // ===== Mobile chrome =====

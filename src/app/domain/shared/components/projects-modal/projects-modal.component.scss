@@ -344,11 +344,6 @@ $dots: radial-gradient(circle, rgba(var(--primary-rgb), 0.13) 1px, transparent 1
   .lightbox-close { top: 12px; right: 12px; width: 38px; height: 38px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sheet-content > * { animation: none; opacity: 1; }
-  .hero-nav-btn, .hero-thumb, .close-btn, .lightbox-close { transition: none; }
-}
-
 :host-context(.light) {
   .github-btn {
     border-color: var(--dark-slate);

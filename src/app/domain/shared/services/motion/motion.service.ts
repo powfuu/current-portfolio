@@ -1,4 +1,4 @@
-import { Injectable, NgZone, OnDestroy, Signal, inject, signal } from '@angular/core';
+﻿import { Injectable, NgZone, OnDestroy, Signal, inject, signal } from '@angular/core';
 import { merge, Subscription } from 'rxjs';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -23,7 +23,7 @@ export class MotionService implements OnDestroy {
   private lenis: Lenis | null = null;
   private initialized = false;
   private registered = false;
-  private reducedMq: MediaQueryList | null = null;
+  private pointerMq: MediaQueryList | null = null;
   private sub?: Subscription;
   private resolveReady!: () => void;
   private ready = new Promise<void>(r => (this.resolveReady = r));
@@ -35,8 +35,8 @@ export class MotionService implements OnDestroy {
     if (this.initialized) return;
     this.initialized = true;
     this.ngZone.runOutsideAngular(() => {
-      this.reducedMq = this.mq('(prefers-reduced-motion: reduce)');
-      this.reducedMq?.addEventListener?.('change', this.onMqChange);
+      this.pointerMq = this.mq('(pointer: coarse)');
+      this.pointerMq?.addEventListener?.('change', this.onMqChange);
       this.setup(false);
       this.sub = merge(
         this.modal.experienceModalStatus$,
@@ -90,7 +90,7 @@ export class MotionService implements OnDestroy {
 
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
-    this.reducedMq?.removeEventListener?.('change', this.onMqChange);
+    this.pointerMq?.removeEventListener?.('change', this.onMqChange);
     this.teardownLenis();
     document.documentElement.classList.remove('motion-ready', 'modal-open');
     this.initialized = false;
@@ -115,9 +115,10 @@ export class MotionService implements OnDestroy {
         this.contexts.clear();
         if (this.registered) ScrollTrigger.getAll().forEach(t => t.kill(true));
       }
-      const reduced = this.mq('(prefers-reduced-motion: reduce)');
+      // Animations always run: the OS "reduce motion" preference is intentionally ignored.
+      // 'reduced' is only the pre-init state (or an environment without matchMedia).
       const coarse = this.mq('(pointer: coarse)');
-      const mode: MotionMode = !reduced || reduced.matches ? 'reduced' : coarse?.matches ? 'lite' : 'full';
+      const mode: MotionMode = typeof window === 'undefined' || !window.matchMedia ? 'reduced' : coarse?.matches ? 'lite' : 'full';
       this._mode.set(mode);
       const root = document.documentElement;
       root.classList.toggle('motion-ready', mode !== 'reduced');

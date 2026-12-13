@@ -3,8 +3,7 @@ import { Directive, ElementRef, Input, NgZone, OnDestroy, OnInit, inject } from 
 /**
  * 3D tilt toward the pointer plus pointer-local CSS vars (--lx/--ly, px) that
  * `.spotlight` cards use for their glow. Listeners run outside Angular so
- * pointer moves never trigger change detection. No-op on touch / reduced motion
- * (the spotlight vars are still published on fine pointers).
+ * pointer moves never trigger change detection. No-op on touch.
  */
 @Directive({
   selector: '[appTiltOnHover]',
@@ -22,8 +21,7 @@ export class TiltOnHoverDirective implements OnInit, OnDestroy {
   ngOnInit(): void {
     const fine = window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches ?? false;
     if (!fine) return;
-    const tilt = !(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false);
-    this.zone.runOutsideAngular(() => this.listen(tilt));
+    this.zone.runOutsideAngular(() => this.listen(true));
   }
 
   private listen(tilt: boolean): void {

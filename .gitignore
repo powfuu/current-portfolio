@@ -45,3 +45,5 @@ Thumbs.db
 docs/
 scripts/cv/.venv/
 scripts/cv/out/
+.vercel
+.env*

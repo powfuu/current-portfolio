@@ -202,6 +202,3 @@
   40% { transform: translateY(-5px); opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .msg, .chip, .dots i, .bubble::after { animation: none !important; }
-}

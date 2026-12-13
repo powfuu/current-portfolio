@@ -470,21 +470,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tech-pill,
-  .legend-btn,
-  .tech-stage,
-  .tech-list,
-  .view-toggle button,
-  .view-thumb {
-    transition: none;
-  }
-
-  .tech-list.is-on .tech-group {
-    animation: none;
-  }
-}
-
 // black single-colour logos (OpenAI, Grok, Cursor…) would vanish on the dark theme
 :host-context(.dark) img.is-mono {
   filter: invert(1);

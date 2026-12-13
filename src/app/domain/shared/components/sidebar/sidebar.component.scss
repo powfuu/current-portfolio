@@ -246,13 +246,6 @@ footer {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .logo,
-  .logo span {
-    animation: none;
-  }
-}
-
 @media screen and (max-width: 1400px) {
   .sidebar-content {
     margin: 0 40px;

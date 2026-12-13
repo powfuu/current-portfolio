@@ -288,16 +288,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .current-badge i {
-    animation: none;
-  }
-  .node,
-  .card {
-    transition: none;
-  }
-}
-
 // Reduced motion / no JS context: show everything statically
 :root:not(.motion-ready) .timeline-progress {
   transform: none;

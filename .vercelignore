@@ -1,0 +1,9 @@
+.angular
+node_modules
+dist
+npm-cache
+.env*
+.vscode
+.claude
+cypress
+--width

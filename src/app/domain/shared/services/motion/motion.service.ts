@@ -131,7 +131,7 @@ export class MotionService implements OnDestroy {
         }
       }
       if (mode === 'full') {
-        this.lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
+        this.lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1, respectReducedMotion: false });
         this.lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add(this.tick);
         gsap.ticker.lagSmoothing(0);

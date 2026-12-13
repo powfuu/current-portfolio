@@ -73,7 +73,6 @@ export const SUGGESTED_QUESTIONS: { es: string; en: string }[] = [
   { es: '¿Tienes experiencia con seguridad web?', en: 'Do you have web security experience?' },
   // ----- new
   { es: '¿Cuántos proyectos gestionabas?', en: 'How many projects did you manage?' },
-  { es: '¿Qué es Angular Initializr?', en: 'What is Angular Initializr?' },
   { es: '¿Cómo usas la IA en tu trabajo?', en: 'How do you use AI in your work?' },
   { es: '¿Has trabajado con Web Components?', en: 'Have you worked with Web Components?' },
   { es: '¿Qué estudiaste?', en: 'What did you study?' },

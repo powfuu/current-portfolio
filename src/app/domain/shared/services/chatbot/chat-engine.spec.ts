@@ -1,6 +1,7 @@
 import { DEFLECTION, INTENTS, Lang, matchIntent, proYears, respond } from './chat-engine';
 import { CASES, Case, MORE_CASES } from './chat-engine.questions';
 import { SUGGESTED_QUESTIONS } from './chat-suggestions';
+import esProjects from '../../../../../assets/data/es/projects.json';
 
 function rendered(id: string, lang: Lang): string {
   const it = INTENTS.find(i => i.id === id);
@@ -66,5 +67,26 @@ describe('everit.ai engine', () => {
     for (const claim of ['AngularJS →', 'Apollo', 'Angular Universal', 'CommonJS', 'GraphQL']) {
       expect(all).not.toContain(claim);
     }
+  });
+
+  it('answers with professional experience: projects are only named when asked about projects', () => {
+    const allowed = new Set(['projects', 'libraries', 'editor', 'this-site']);
+    const names = (esProjects as { title: string }[])
+      .map(p => p.title.split(/\s+[—–-]\s+/)[0].trim())
+      .filter(n => n.length > 4 && !/^(AI|Luck)$/.test(n));
+    const leaks: string[] = [];
+    for (const i of INTENTS) {
+      if (allowed.has(i.id)) continue;
+      for (const lang of ['es', 'en'] as const) {
+        const html = rendered(i.id, lang);
+        for (const n of names) if (html.includes(n)) leaks.push(`${i.id} → ${n}`);
+      }
+    }
+    expect(leaks).toEqual([]);
+  });
+
+  it('falls back to a useful answer for open "how many / can he" questions', () => {
+    expect(respond('¿Cuánto llevas?', 'es', { lastHit: null })).toContain('Algunas cifras');
+    expect(respond('¿Podría encajar?', 'es', { lastHit: null })).toContain('muy versátil');
   });
 });

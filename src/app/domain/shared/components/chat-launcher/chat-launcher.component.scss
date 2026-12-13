@@ -152,8 +152,8 @@
 @media (max-width: 600px) {
   :host {
     right: 16px;
-    bottom: calc(86px + env(safe-area-inset-bottom)); // just above the tab bar
-    z-index: 90; // sheet must cover the tab bar
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 90;
   }
 
   .chat-launcher {

@@ -407,7 +407,7 @@ div {
 
 // ===== Mobile chrome =====
 @media screen and (max-width: 600px) {
-  // the right scroll rail overlaps cards on phones; the tab bar replaces it
+  // the right scroll rail crowds the phone edge
   app-scroll-indicator {
     display: none;
   }

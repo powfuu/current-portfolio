@@ -336,7 +336,7 @@ footer {
   display: none;
 }
 
-// ===== Mobile: compact hero + native-style bottom tab bar =====
+// ===== Mobile: inline index, no bottom bar =====
 @media screen and (max-width: 600px) {
   .sidebar-content {
     margin: 0 20px;
@@ -356,96 +356,88 @@ footer {
     }
   }
 
-  footer {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    width: 100%;
-    margin: 22px 0 8px;
-    gap: 8px;
-
-    .social-icon {
-      gap: 7px;
-      height: 42px;
-      padding: 0 10px;
-      text-decoration: none;
-      border-radius: 999px;
-      background: var(--surface-strong);
-      border: 1px solid var(--stroke);
-      font-size: 17px;
-
-      &.is-primary {
-        color: #06121a;
-        border-color: transparent;
-        background: linear-gradient(135deg, var(--green), var(--cyan));
-        box-shadow: 0 8px 22px -8px rgba(var(--primary-rgb), 0.8);
-
-        ng-icon,
-        .social-label {
-          color: #06121a;
-        }
-      }
-    }
-
-    .social-label {
-      display: inline;
-      font: 600 13px var(--font-sans);
-      color: var(--white);
-    }
-  }
-
   main {
-    margin: 0;
+    margin: 22px 0 0;
 
     ul {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      z-index: 70;
+      position: static;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 5px;
-      border-radius: 20px;
-      // near-opaque so page text never bleeds through the bar
-      background: color-mix(in srgb, var(--navy) 94%, transparent);
-      border: 1px solid var(--stroke-strong);
-      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 var(--glass-highlight);
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+      min-width: 0;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
     }
 
     ul li {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      min-height: 46px;
-      padding: 4px 2px;
-      border-radius: 16px;
-      transition: background 0.3s, color 0.3s;
-
-      a {
-        font-size: 9.5px;
-        line-height: 1.15;
-        letter-spacing: 0.04em;
-        text-align: center;
-      }
-
-      &.active {
-        background: var(--green-tint);
-
-        .nav-icon,
-        a {
-          color: var(--green);
-        }
-      }
+      height: auto;
+      margin: 0;
+      padding: 0;
     }
 
-    .nav-icon {
-      display: block;
-      font-size: 19px;
-      color: var(--slate);
+    ul li a {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-icon,
+    .selector {
+      display: none;
     }
   }
 
+  footer {
+    width: auto;
+    margin: 20px 0 4px;
+    gap: 8px;
+    align-self: flex-start;
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      gap: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      text-decoration: none;
+
+      ng-icon {
+        font-size: 18px;
+        color: var(--slate);
+      }
+
+      &:hover,
+      &:focus-visible,
+      &:active {
+        background: none;
+        box-shadow: none;
+
+        ng-icon { color: var(--green); }
+      }
+    }
+
+    #cv {
+      width: auto;
+      padding: 0 4px 0 8px;
+      gap: 6px;
+
+      ng-icon {
+        font-size: 14px;
+        color: var(--green);
+      }
+    }
+
+    .social-label { display: none; }
+
+    #cv .social-label {
+      display: inline;
+      font: 600 12px / 1 var(--font-mono);
+      letter-spacing: 0.14em;
+      color: var(--green);
+    }
+  }
 }

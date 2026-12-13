@@ -55,9 +55,8 @@
 @media screen and (max-width: 600px) {
   .content {
     width: auto;
-    margin: 0 16px;
-    // room for the fixed bottom tab bar
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    margin: 0 20px;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
 
   .about-content pre {

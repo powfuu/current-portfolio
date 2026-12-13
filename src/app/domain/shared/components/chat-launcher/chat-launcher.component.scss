@@ -1,0 +1,227 @@
+:host {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 60;
+}
+
+// ===== Launcher: the everit.ai orb =====
+.chat-launcher {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #fff;
+  background: #0b1226; // opaque backing so the page never shows through the orb
+  box-shadow: 0 14px 34px -10px rgba(var(--primary-rgb), 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  animation: launcherIn 0.7s 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s;
+
+  .chat-orb {
+    --orb: 52px;
+  }
+
+  &:hover {
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+  }
+
+  &.is-open .chat-orb {
+    filter: brightness(0.7);
+  }
+}
+
+.launcher-close {
+  position: absolute;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+  animation: iconIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+// ===== Panel =====
+.chat-scrim {
+  display: none;
+}
+
+.sheet-handle {
+  display: none;
+}
+
+.chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: 66px;
+  width: min(380px, calc(100vw - 32px));
+  height: min(560px, calc(100dvh - 200px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--surface-panel);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow-elevated), inset 0 1px 0 var(--glass-highlight);
+  transform-origin: 100% 100%;
+  animation: panelIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  app-chat-thread {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.panel-title {
+  color: var(--white);
+  font-weight: 700;
+
+  span {
+    background: linear-gradient(120deg, #f472b6, #c084fc 55%, #818cf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.panel-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--slate);
+  font: var(--fz-x) var(--font-mono);
+
+  i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+}
+
+.panel-close {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--light-slate);
+  cursor: pointer;
+
+  &:hover { color: var(--white); }
+}
+
+@keyframes launcherIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.6); }
+}
+
+@keyframes iconIn {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.92); }
+}
+
+@keyframes sheetIn {
+  from { transform: translateY(100%); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+
+// ===== Mobile: bottom sheet =====
+@media (max-width: 600px) {
+  :host {
+    right: 16px;
+    bottom: calc(86px + env(safe-area-inset-bottom)); // just above the tab bar
+    z-index: 90; // sheet must cover the tab bar
+  }
+
+  .chat-launcher {
+    width: 48px;
+    height: 48px;
+
+    .chat-orb {
+      --orb: 48px;
+    }
+
+    &.is-open {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .chat-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(2, 6, 23, 0.6);
+    animation: fadeIn 0.3s ease both;
+  }
+
+  .chat-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 82dvh;
+    padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 26px 26px 0 0;
+    border-bottom: 0;
+    z-index: 81;
+    animation: sheetIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sheet-handle {
+    display: block;
+    align-self: center;
+    width: 40px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--stroke-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel, .chat-scrim, .launcher-close { animation: none; }
+  .chat-launcher { animation: none; }
+}
+
+// pops in after the loader, once the hero has landed
+:host-context(html[data-intro='done']) .chat-launcher {
+  animation: launcherPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s backwards;
+}
+
+@keyframes launcherPop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-120deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host-context(html[data-intro='done']) .chat-launcher {
+    animation: none;
+  }
+}

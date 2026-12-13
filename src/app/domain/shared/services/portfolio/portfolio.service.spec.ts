@@ -40,10 +40,44 @@ describe('PortfolioService', () => {
       expect(exp[1].description).not.toMatch(/currently|actualmente/i);
     });
 
+    // cv-visual-v2-AC-4
+    for (const lang of ['es', 'en']) {
+      it(`${lang} experience entries have company and an existing logo, icon or monogram`, async () => {
+        const exp = await load(`${lang}/experience.json`);
+        for (const e of exp) {
+          expect(e.company).toBeTruthy();
+          if (e.logo) {
+            const res = await fetch('/' + e.logo, { method: 'HEAD' });
+            expect(res.ok).withContext(e.logo).toBeTrue();
+          } else {
+            expect(e.icon || e.monogram).toBeTruthy();
+          }
+        }
+        expect(exp.map((e: { logo?: string }) => e.logo)).toEqual([
+          'assets/companies/capitole.webp',
+          'assets/companies/profile.webp',
+          'assets/companies/noru.webp',
+          'assets/companies/genius-plus.webp',
+          undefined,
+        ]);
+        expect(exp[4].icon).toBe('ionLaptopOutline');
+        expect(exp[0].title).toContain('Madrid');
+        expect(exp[0].skills).toEqual(exp[1].skills);
+        for (const e of exp) {
+          for (const l of e.links ?? []) expect(l.iconUrl).withContext(`${e.company} ${l.label}`).toBeTruthy();
+        }
+      });
+    }
+
     it('technologies all have a valid category', async () => {
       const t = await load('technologies.json');
       const cats = ['frontend', 'mobile', 'backend', 'testing', 'tooling', 'ai', 'practices'];
-      expect(t.length).toBe(47);
+      expect(t.length).toBe(66);
+      const names = t.map((x: { tech: string }) => x.tech);
+      for (const n of ['Tauri', 'Electron', 'Java', 'Spring Boot', 'Grok', 'Gemini', 'DeepSeek', 'Cursor', 'ChatGPT', 'MCP', 'AI Agents']) {
+        expect(names).withContext(n).toContain(n);
+      }
+      expect(new Set(t.map((x: { id: number }) => x.id)).size).toBe(66);
       expect(t.every((x: any) => cats.includes(x.category))).toBeTrue();
     });
   });

@@ -56,6 +56,14 @@
   .content {
     width: auto;
     margin: 0 16px;
+    // room for the fixed bottom tab bar
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .about-content pre {
+    width: 100%;
+    font-size: 14.5px;
+    line-height: 1.7;
   }
 }
 

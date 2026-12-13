@@ -132,6 +132,47 @@ div {
   }
 }
 
+// ===== SPOTLIGHT CARD (pointer-aware glass; --lx/--ly from appTiltOnHover) =====
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow-elevated), inset 0 1px 0 var(--glass-highlight);
+  // ponytail: no backdrop-filter — over the animated aurora it re-blurs every frame
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  // border glow following the pointer
+  &::before {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(360px circle at var(--lx, 50%) var(--ly, 0%), rgba(var(--primary-rgb), 0.75), var(--accent-violet) 30%, transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  // soft inner light
+  &::after {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(520px circle at var(--lx, 50%) var(--ly, 0%), var(--spot-card), transparent 45%);
+  }
+  &:hover::before,
+  &:hover::after,
+  &:focus-visible::before {
+    opacity: 1;
+  }
+}
+
 // ===== ANIMATED GRADIENT BORDER =====
 
 .gradient-border {
@@ -309,4 +350,65 @@ div {
 
 ::-webkit-scrollbar-corner {
   background: transparent;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ===== AI ORB (hero, chat thread, launcher). Animates transform only. =====
+.chat-orb {
+  --orb: 40px;
+  position: relative;
+  flex: none;
+  width: var(--orb);
+  height: var(--orb);
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at 32% 28%, #fff 0, rgba(255, 255, 255, 0.55) 8%, transparent 30%),
+    radial-gradient(circle at 70% 75%, var(--accent-violet), transparent 60%),
+    radial-gradient(circle at 30% 70%, var(--green), transparent 65%),
+    #0b1226;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, 0 8px 24px -6px rgba(var(--primary-rgb), 0.6);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -25%;
+    z-index: -1;
+    background: conic-gradient(from 0deg, transparent, rgba(var(--primary-rgb), 0.7), var(--accent-pink), transparent 60%);
+    opacity: 0.75;
+    animation: orbSpin 6s linear infinite;
+    will-change: transform;
+  }
+
+  &.is-sm { --orb: 28px; }
+  &.is-lg { --orb: 60px; }
+  &.is-thinking::before { animation-duration: 1.2s; }
+}
+
+@keyframes orbSpin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-orb::before { animation: none; }
+}
+
+// ===== Mobile chrome =====
+@media screen and (max-width: 600px) {
+  // the right scroll rail overlaps cards on phones; the tab bar replaces it
+  app-scroll-indicator {
+    display: none;
+  }
 }

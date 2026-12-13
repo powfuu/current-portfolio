@@ -98,10 +98,10 @@ describe('ProjectsComponent', () => {
 
   // cv-redesign-AC-8
   it('changePage(2) renders the new page without any scroll event and animates the new cards (full mode)', fakeAsync(() => {
-    const fromSpy = jasmine.createSpy('from');
+    const fromToSpy = jasmine.createSpy('fromTo');
     const g = {
       to: (_t: unknown, vars: { onComplete: () => void }) => vars.onComplete(),
-      from: fromSpy,
+      fromTo: fromToSpy,
     };
     motion.mode = () => 'full';
     motion.context.and.callFake((fn: (g: unknown) => void) => { fn(g); return { revert() {} }; });
@@ -112,7 +112,7 @@ describe('ProjectsComponent', () => {
     fixture.detectChanges();
     const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('.project-card');
     expect(cards.length).toBe(1);
-    expect(fromSpy).toHaveBeenCalledTimes(1);
-    expect((fromSpy.calls.mostRecent().args[0] as NodeListOf<Element>)[0]).toBe(cards[0]);
+    expect(fromToSpy).toHaveBeenCalledTimes(1);
+    expect((fromToSpy.calls.mostRecent().args[0] as Element[])[0]).toBe(cards[0]);
   }));
 });

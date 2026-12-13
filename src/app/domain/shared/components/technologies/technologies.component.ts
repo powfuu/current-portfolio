@@ -1,16 +1,14 @@
-import {
-  AfterViewInit, Component, ElementRef, Injector, NgZone, OnDestroy, OnInit, ViewChild,
-  afterNextRender, inject,
-} from '@angular/core';
+import { Component, ElementRef, Injector, OnDestroy, OnInit, afterNextRender, inject } from '@angular/core';
 import { Observable, combineLatest } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
-import { AsyncPipe, TitleCasePipe } from '@angular/common';
+import { AsyncPipe, NgTemplateOutlet, TitleCasePipe } from '@angular/common';
 import { NgIcon } from '@ng-icons/core';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TranslationService, UiText } from '../../services/translation/translation.service';
 import { TechCategory, Technologies } from '../../models/technologies.model';
 import { UtilService } from '../../services/util/util.service';
 import { MotionService } from '../../services/motion/motion.service';
-import type { TechGalaxyHandle, TechGalaxyItem, TechGalaxyOptions } from './tech-galaxy.scene';
 
 export interface TechGroup {
   category: TechCategory;
@@ -18,50 +16,77 @@ export interface TechGroup {
   items: Technologies[];
 }
 
-const CATEGORY_ORDER: TechCategory[] = ['frontend', 'mobile', 'backend', 'testing', 'tooling', 'ai', 'practices'];
+export interface TechRow {
+  items: Technologies[];
+  /** -1 scrolls left, 1 scrolls right. */
+  dir: 1 | -1;
+  /** Base speed in % of one track per second. */
+  speed: number;
+}
 
+// AI sits right after frontend: it is part of the daily workflow, not an afterthought
+const CATEGORY_ORDER: TechCategory[] = ['frontend', 'ai', 'mobile', 'backend', 'testing', 'tooling', 'practices'];
+const ROW_COUNT = 4;
+const ROW_SPEEDS = [1.1, 0.8, 1.3, 0.95];
+/** Copies per row: one track must cover the visible span plus the wrap distance. */
+const COPIES = 3;
+
+export const CATEGORY_ICONS: Record<TechCategory | 'all', string> = {
+  all: 'ionAppsOutline',
+  frontend: 'ionCodeSlashOutline',
+  mobile: 'ionPhonePortraitOutline',
+  backend: 'ionServerOutline',
+  testing: 'ionFlaskOutline',
+  tooling: 'ionConstructOutline',
+  ai: 'ionSparklesOutline',
+  practices: 'ionLayersOutline',
+};
+
+/**
+ * Technologies as infinite marquee rows. Rows drift in alternating directions,
+ * accelerate with scroll velocity and slow down on hover. A category legend
+ * filters (dims) the rest. Hovering the stage parks every row: the rows
+ * themselves move, so a hover on a row slips off the cursor. The list toggle
+ * parks the marquee and shows a wrapped catalog. Under reduced motion that
+ * list is the default.
+ */
 @Component({
   selector: 'app-technologies',
   templateUrl: './technologies.component.html',
   styleUrls: ['./technologies.component.scss'],
   standalone: true,
-  imports: [AsyncPipe, TitleCasePipe, NgIcon],
+  imports: [AsyncPipe, NgTemplateOutlet, TitleCasePipe, NgIcon],
 })
-export class TechnologiesComponent implements OnInit, AfterViewInit, OnDestroy {
+export class TechnologiesComponent implements OnInit, OnDestroy {
   private translationService = inject(TranslationService);
   private utilService = inject(UtilService);
   private motion = inject(MotionService);
-  private ngZone = inject(NgZone);
   private injector = inject(Injector);
-  private host = inject<ElementRef<HTMLElement>>(ElementRef);
-
-  @ViewChild('canvas') canvasRef?: ElementRef<HTMLCanvasElement>;
+  private host: HTMLElement = inject(ElementRef).nativeElement;
 
   technologiesText$!: Observable<string>;
   ui$!: Observable<UiText>;
   groups$!: Observable<TechGroup[]>;
+  rows: TechRow[] = [];
 
-  galaxyEnabled = false;
-  galaxyFailed = false;
-  highlighted: string | null = null;
+  readonly icons = CATEGORY_ICONS;
+  readonly copies = Array.from({ length: COPIES }, (_, i) => i > 0);
+  isStatic = false;
+  /** User-picked catalog: moving plane, or a still wrapped list. */
+  listed = false;
+  activeCategory: TechCategory | null = null;
 
-  private groups: TechGroup[] = [];
-  private handle?: TechGalaxyHandle;
-  private loading = false;
-  private destroyed = false;
-  private io?: IntersectionObserver;
-  private ro?: ResizeObserver;
   private ctx?: { revert(): void };
-  private animated = false;
-  private hlTimer?: ReturnType<typeof setTimeout>;
+  private tick?: () => void;
+  private unpark?: () => void;
+  private started = false;
 
   ngOnInit(): void {
+    this.isStatic = this.motion.mode() === 'reduced';
+    this.listed = this.isStatic;
     this.technologiesText$ = this.translationService.getTech();
     this.ui$ = this.translationService.getUiText();
-    this.groups$ = combineLatest([
-      this.translationService.getTechnologiesData(),
-      this.translationService.getUiText(),
-    ]).pipe(
+    this.groups$ = combineLatest([this.translationService.getTechnologiesData(), this.ui$]).pipe(
       map(([techs, ui]) =>
         CATEGORY_ORDER.map(category => ({
           category,
@@ -70,119 +95,94 @@ export class TechnologiesComponent implements OnInit, AfterViewInit, OnDestroy {
         })).filter(g => g.items.length)
       ),
       tap(groups => {
-        this.groups = groups;
-        if (groups.length && !this.animated) {
-          this.animated = true;
-          afterNextRender(() => this.animateList(), { injector: this.injector });
+        this.rows = this.buildRows(groups);
+        if (!this.isStatic && !this.started) {
+          this.started = true;
+          afterNextRender(() => this.startMarquee(), { injector: this.injector });
         }
       })
     );
-    this.galaxyEnabled =
-      this.motion.mode() !== 'reduced' &&
-      this.webglAvailable() &&
-      !(navigator as any).connection?.saveData;
   }
 
-  ngAfterViewInit(): void {
-    const canvas = this.canvasRef?.nativeElement;
-    if (!this.galaxyEnabled || !canvas || typeof IntersectionObserver === 'undefined') return;
-    const hostEl = canvas.parentElement as HTMLElement;
-    this.ngZone.runOutsideAngular(() => {
-      this.io = new IntersectionObserver(
-        entries => {
-          const visible = entries.some(e => e.isIntersecting);
-          if (visible && !this.handle && !this.loading) this.start(canvas);
-          else this.handle?.setActive(visible);
-        },
-        { rootMargin: '300px' }
-      );
-      this.io.observe(hostEl);
-      if (typeof ResizeObserver !== 'undefined') {
-        this.ro = new ResizeObserver(() => this.handle?.resize());
-        this.ro.observe(hostEl);
-      }
-    });
+  /** Round-robin so every row mixes categories. */
+  private buildRows(groups: TechGroup[]): TechRow[] {
+    const flat = groups.flatMap(g => g.items);
+    return Array.from({ length: ROW_COUNT }, (_, r) => ({
+      items: flat.filter((_, i) => i % ROW_COUNT === r),
+      dir: r % 2 === 0 ? -1 : 1,
+      speed: ROW_SPEEDS[r],
+    }));
   }
 
-  private async start(canvas: HTMLCanvasElement): Promise<void> {
-    this.loading = true;
-    const compact = window.innerWidth < 768;
-    const green = getComputedStyle(document.body).getPropertyValue('--green').trim() || '#64ffda';
-    const items: TechGalaxyItem[] = this.groups.flatMap(g =>
-      g.items.map(t => ({
-        tech: t.tech,
-        category: t.category,
-        color: this.getSkillColor(t.tech) || green,
-      }))
-    );
-    const opts: TechGalaxyOptions = {
-      compact,
-      dprCap: compact ? 1.25 : 1.5,
-      onPick: tech => this.ngZone.run(() => this.pick(tech)),
-    };
-    try {
-      const handle = await this.ngZone.runOutsideAngular(() => this.loadScene(canvas, items, opts));
-      if (this.destroyed) handle.dispose();
-      else this.handle = handle;
-    } catch {
-      if (!this.destroyed) this.ngZone.run(() => (this.galaxyFailed = true));
-    } finally {
-      this.loading = false;
-    }
+  private startMarquee(): void {
+    const stage = this.host.querySelector<HTMLElement>('.tech-stage');
+    if (!stage) return;
+    this.ctx = this.motion.context(g => {
+      const inners = Array.from(stage.querySelectorAll<HTMLElement>('.tech-row-inner'));
+      const pos = inners.map(() => 0);
+      // one cruise for the whole plane: a per-row hover slips off as that row scrolls
+      const cruise = { v: 1 };
+      let boost = 0;
+      let visible = false;
+
+      const park = () => g.to(cruise, { v: 0, duration: 0.16, ease: 'power3.out', overwrite: true });
+      const resume = () => g.to(cruise, { v: 1, duration: 0.55, ease: 'power2.out', overwrite: true });
+      stage.addEventListener('pointerenter', park);
+      stage.addEventListener('pointerleave', resume);
+      this.unpark = () => {
+        stage.removeEventListener('pointerenter', park);
+        stage.removeEventListener('pointerleave', resume);
+      };
+
+      ScrollTrigger.create({
+        trigger: stage,
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: self => (visible = self.isActive),
+        onUpdate: self => (boost = Math.max(boost, g.utils.clamp(0, 4, Math.abs(self.getVelocity()) / 400))),
+      });
+
+      g.from(stage.querySelectorAll('.tech-row'), {
+        opacity: 0,
+        xPercent: i => (i % 2 ? 18 : -18),
+        stagger: 0.08,
+        duration: 1.2,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: stage, start: 'top 80%', once: true },
+      });
+
+      // seamless: each copy is identical, so wrapping by exactly one copy is invisible
+      const wrap = g.utils.wrap(-100 / COPIES, 0);
+      this.tick = () => {
+        if (!visible || this.listed) return;
+        const dt = g.ticker.deltaRatio(60) / 60;
+        if (cruise.v < 0.001) boost = 0;
+        else boost *= 0.94;
+        this.rows.forEach((row, i) => {
+          const v = row.speed * cruise.v * (1 + boost);
+          pos[i] = wrap(pos[i] + row.dir * v * dt);
+          inners[i].style.transform = `translate3d(${pos[i]}%, 0, 0)`;
+        });
+      };
+      g.ticker.add(this.tick);
+    }, stage);
   }
 
-  protected async loadScene(
-    canvas: HTMLCanvasElement, items: TechGalaxyItem[], opts: TechGalaxyOptions
-  ): Promise<TechGalaxyHandle> {
-    const [{ createTechGalaxy }] = await Promise.all([import('./tech-galaxy.scene'), this.fontsReady()]);
-    return createTechGalaxy(canvas, items, opts);
+  setView(list: boolean): void {
+    this.listed = list;
   }
 
-  /** Wait (max 1.5s) for the label font so canvas textures don't fall back to another face. */
-  private async fontsReady(): Promise<void> {
-    const fonts = document.fonts;
-    if (!fonts?.load) return;
-    const load = fonts.load('600 44px Inter').then(() => fonts.ready).then(() => undefined, () => undefined);
-    await Promise.race([load, new Promise<void>(r => setTimeout(r, 1500))]);
+  toggleCategory(cat: TechCategory | null): void {
+    this.activeCategory = this.activeCategory === cat ? null : cat;
   }
 
-  protected webglAvailable(): boolean {
-    try {
-      const c = document.createElement('canvas');
-      return !!(c.getContext('webgl2') || c.getContext('webgl'));
-    } catch {
-      return false;
-    }
-  }
-
-  private pick(tech: string): void {
-    this.highlighted = tech;
-    clearTimeout(this.hlTimer);
-    this.hlTimer = setTimeout(() => (this.highlighted = null), 1200);
-    const chip = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('.tech-chip'))
-      .find(el => el.dataset['tech'] === tech);
-    chip?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }
-
-  private animateList(): void {
-    const root = this.host.nativeElement;
-    this.ctx = this.motion.context(gsap => {
-      const st = { trigger: root.querySelector('.tech-groups'), start: 'top 85%', once: true };
-      gsap.from('.tech-group', { y: 30, opacity: 0, stagger: 0.1, clearProps: 'transform,opacity', scrollTrigger: st });
-      gsap.from('.tech-chip', { scale: 0.85, opacity: 0, stagger: 0.015, clearProps: 'transform,opacity', scrollTrigger: st });
-    }, root);
-  }
-
-  highlight(tech: string | null): void {
-    this.handle?.highlight(tech);
+  countOf(groups: TechGroup[], cat: TechCategory): number {
+    return groups.find(g => g.category === cat)?.items.length ?? 0;
   }
 
   ngOnDestroy(): void {
-    this.destroyed = true;
-    clearTimeout(this.hlTimer);
-    this.io?.disconnect();
-    this.ro?.disconnect();
-    this.handle?.dispose();
+    this.unpark?.();
+    if (this.tick) gsap.ticker.remove(this.tick);
     this.ctx?.revert();
   }
 

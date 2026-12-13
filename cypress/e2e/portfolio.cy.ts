@@ -27,13 +27,6 @@ describe('Prueba de portfolio', () => {
     );
   });
 
-  it('validar que la flecha se presente y suba', () => {
-    cy.scrollTo(0, 200).then(() => {
-      cy.get('.scroll-top').should('be.visible');
-      cy.get('.scroll-top').click({ force: true });
-    });
-  });
-
   it('validar la navegacion del menu', () => {
     cy.get('li[data-anim="nav"] a[href="#technologies"]').click({ force: true });
     cy.get('.technologies-container').should('exist');

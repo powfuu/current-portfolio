@@ -6,7 +6,7 @@
   <div class="projects-grid">
     @for (p of paginatedProjects(); track p.title) {
       <article
-        class="project-card gradient-border"
+        class="project-card gradient-border is-pending"
         role="button" tabindex="0"
         appTiltOnHover [tiltIntensity]="5" [tiltScale]="1.02"
         [attr.aria-label]="p.title"

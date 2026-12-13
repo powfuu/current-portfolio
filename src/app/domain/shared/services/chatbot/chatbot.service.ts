@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { UtilService } from '../util/util.service';
+import { Hit, answerEntity, answerTech, deepen, norm } from './chat-knowledge';
 
 interface ResponsePattern {
   keywords: string[];
@@ -16,15 +17,15 @@ export class ChatbotService {
     {
       keywords: ['angular', 'framework'],
       response: {
-        es: '<b>Angular</b> es mi especialidad principal y la tecnología con la que más he trabajado. Tengo <b>más de 6 años de experiencia</b> profesional con este framework, desde las versiones más antiguas (AngularJS) hasta las más modernas (<b>Angular 17+</b>). Domino a fondo <b>Standalone Components</b>, <b>Signals</b>, <b>RxJs avanzado</b>, <b>NgRx</b> para gestión de estado, <b>lazy loading</b>, <b>SSR con Angular Universal</b>, <b>change detection strategies</b>, <b>dependency injection avanzada</b>, y toda la arquitectura empresarial del framework. He liderado migraciones de versiones, construido librerías de componentes reutilizables, y arquitectado proyectos desde cero para múltiples empresas.',
-        en: '<b>Angular</b> is my main specialty and the technology I\'ve worked with the most. I have <b>over 6 years of professional experience</b> with this framework, from older versions (AngularJS) to the latest (<b>Angular 17+</b>). I deeply master <b>Standalone Components</b>, <b>Signals</b>, <b>advanced RxJs</b>, <b>NgRx</b> for state management, <b>lazy loading</b>, <b>SSR with Angular Universal</b>, <b>change detection strategies</b>, <b>advanced dependency injection</b>, and the full enterprise architecture of the framework. I\'ve led version migrations, built reusable component libraries, and architected projects from scratch for multiple companies.',
+        es: '<b>Angular</b> es mi especialidad principal y la tecnología con la que más he trabajado. Tengo <b>amplia experiencia</b> profesional con este framework, desde las versiones más antiguas (AngularJS) hasta las más modernas. Domino a fondo <b>Standalone Components</b>, <b>Signals</b>, <b>RxJs avanzado</b>, <b>NgRx</b> para gestión de estado, <b>lazy loading</b>, <b>SSR con Angular Universal</b>, <b>change detection strategies</b>, <b>dependency injection avanzada</b>, y toda la arquitectura empresarial del framework. He liderado migraciones de versiones, construido librerías de componentes reutilizables, y arquitectado proyectos desde cero para múltiples empresas.',
+        en: '<b>Angular</b> is my main specialty and the technology I\'ve worked with the most. I have <b>extensive professional experience</b> with this framework, from older versions (AngularJS) to the latest. I deeply master <b>Standalone Components</b>, <b>Signals</b>, <b>advanced RxJs</b>, <b>NgRx</b> for state management, <b>lazy loading</b>, <b>SSR with Angular Universal</b>, <b>change detection strategies</b>, <b>advanced dependency injection</b>, and the full enterprise architecture of the framework. I\'ve led version migrations, built reusable component libraries, and architected projects from scratch for multiple companies.',
       },
     },
     {
       keywords: ['spa', 'single page', 'single page application', 'aplicacion de una sola pagina', 'aplicacion web', 'web application'],
       response: {
-        es: 'Sí, las <b>SPAs (Single Page Applications)</b> son mi especialidad. Tengo más de 6 años construyendo aplicaciones web de una sola página:<br><br><b>Angular SPAs</b> — Arquitectura modular, lazy loading de rutas, guards de navegación, resolvers<br><b>React SPAs</b> — Hooks, Context, React Router, estado global<br><b>Rendimiento</b> — Code splitting, prefetching, bundle optimization para carga inicial rápida<br><b>SEO & SSR</b> — Angular Universal / Next.js para SPAs con renderizado en servidor cuando es necesario<br><b>State management</b> — NgRx, Redux, signals para gestión de estado compleja<br><b>Routing avanzado</b> — Lazy routes, guards, resolvers, query params, navegación programática<br><br>He construido SPAs empresariales complejas para Mutua Madrileña, plataformas educativas en NORU, y múltiples proyectos personales. Es el paradigma de desarrollo web en el que más me muevo.',
-        en: 'Yes, <b>SPAs (Single Page Applications)</b> are my specialty. I have over 6 years building single page web applications:<br><br><b>Angular SPAs</b> — Modular architecture, route lazy loading, navigation guards, resolvers<br><b>React SPAs</b> — Hooks, Context, React Router, global state<br><b>Performance</b> — Code splitting, prefetching, bundle optimization for fast initial load<br><b>SEO & SSR</b> — Angular Universal / Next.js for SPAs with server-side rendering when needed<br><b>State management</b> — NgRx, Redux, signals for complex state management<br><b>Advanced routing</b> — Lazy routes, guards, resolvers, query params, programmatic navigation<br><br>I\'ve built complex enterprise SPAs for Mutua Madrileña, educational platforms at NORU, and multiple personal projects. It\'s the web development paradigm I work in the most.',
+        es: 'Sí, las <b>SPAs (Single Page Applications)</b> son mi especialidad. Llevo años construyendo aplicaciones web de una sola página:<br><br><b>Angular SPAs</b> — Arquitectura modular, lazy loading de rutas, guards de navegación, resolvers<br><b>React SPAs</b> — Hooks, Context, React Router, estado global<br><b>Rendimiento</b> — Code splitting, prefetching, bundle optimization para carga inicial rápida<br><b>SEO & SSR</b> — Angular Universal / Next.js para SPAs con renderizado en servidor cuando es necesario<br><b>State management</b> — NgRx, Redux, signals para gestión de estado compleja<br><b>Routing avanzado</b> — Lazy routes, guards, resolvers, query params, navegación programática<br><br>He construido SPAs empresariales complejas para Mutua Madrileña, plataformas educativas en NORU, y múltiples proyectos personales. Es el paradigma de desarrollo web en el que más me muevo.',
+        en: 'Yes, <b>SPAs (Single Page Applications)</b> are my specialty. I have spent years building single page web applications:<br><br><b>Angular SPAs</b> — Modular architecture, route lazy loading, navigation guards, resolvers<br><b>React SPAs</b> — Hooks, Context, React Router, global state<br><b>Performance</b> — Code splitting, prefetching, bundle optimization for fast initial load<br><b>SEO & SSR</b> — Angular Universal / Next.js for SPAs with server-side rendering when needed<br><b>State management</b> — NgRx, Redux, signals for complex state management<br><b>Advanced routing</b> — Lazy routes, guards, resolvers, query params, programmatic navigation<br><br>I\'ve built complex enterprise SPAs for Mutua Madrileña, educational platforms at NORU, and multiple personal projects. It\'s the web development paradigm I work in the most.',
       },
     },
     {
@@ -58,8 +59,8 @@ export class ChatbotService {
     {
       keywords: ['ia', 'ai', 'inteligencia artificial', 'artificial intelligence', 'gpt', 'claude', 'copilot', 'openai', 'llm', 'machine learning'],
       response: {
-        es: 'Integro activamente <b>herramientas de IA</b> en mi flujo de trabajo diario:<br><br><b>Claude Code CLI</b> — Lo uso para generación de código, planificación de arquitectura, testing automatizado y pair programming con IA<br><b>GitHub Copilot</b> — Asistencia en tiempo real durante el desarrollo<br><b>APIs de LLMs</b> — He construido aplicaciones completas usando <b>OpenAI API (GPT-4)</b> y <b>Anthropic Claude API</b> para funcionalidades inteligentes<br><br>He desarrollado múltiples proyectos con IA: un chat inteligente, una app de calorías con visión por computador, un generador de storybooks, y herramientas de decisión asistida. Considero la IA como una herramienta fundamental que <b>potencia mi productividad</b> y la calidad de mis entregas.',
-        en: 'I actively integrate <b>AI tools</b> into my daily workflow:<br><br><b>Claude Code CLI</b> — I use it for code generation, architecture planning, automated testing and AI pair programming<br><b>GitHub Copilot</b> — Real-time assistance during development<br><b>LLM APIs</b> — I\'ve built complete applications using <b>OpenAI API (GPT-4)</b> and <b>Anthropic Claude API</b> for intelligent features<br><br>I\'ve developed multiple AI projects: an intelligent chat, a calorie app with computer vision, a storybook generator, and assisted decision tools. I consider AI a fundamental tool that <b>enhances my productivity</b> and the quality of my deliverables.',
+        es: 'Integro activamente <b>herramientas de IA</b> en mi flujo de trabajo diario:<br><br><b>Claude Code CLI</b> — Lo uso para generación de código, planificación de arquitectura, testing automatizado y pair programming con IA<br><b>GitHub Copilot</b> — Asistencia en tiempo real durante el desarrollo<br><b>APIs de LLMs</b> — He construido aplicaciones completas usando <b>OpenAI API</b> y <b>Anthropic Claude API</b> para funcionalidades inteligentes<br><br>He desarrollado múltiples proyectos con IA: un chat inteligente, una app de calorías con visión por computador, un generador de storybooks, y herramientas de decisión asistida. Considero la IA como una herramienta fundamental que <b>potencia mi productividad</b> y la calidad de mis entregas.',
+        en: 'I actively integrate <b>AI tools</b> into my daily workflow:<br><br><b>Claude Code CLI</b> — I use it for code generation, architecture planning, automated testing and AI pair programming<br><b>GitHub Copilot</b> — Real-time assistance during development<br><b>LLM APIs</b> — I\'ve built complete applications using <b>OpenAI API</b> and <b>Anthropic Claude API</b> for intelligent features<br><br>I\'ve developed multiple AI projects: an intelligent chat, a calorie app with computer vision, a storybook generator, and assisted decision tools. I consider AI a fundamental tool that <b>enhances my productivity</b> and the quality of my deliverables.',
       },
     },
     {
@@ -114,8 +115,8 @@ export class ChatbotService {
     {
       keywords: ['inglés', 'english', 'idioma', 'language', 'speak', 'idiomas', 'languages'],
       response: {
-        es: 'Mi nivel de <b>inglés es B1</b>, lo que me permite:<br><br>• Mantener conversaciones estables en entornos internacionales<br>• Leer documentación técnica sin problemas<br>• Participar en reuniones con equipos globales<br>• Escribir código y comentarios en inglés (estándar en la industria)<br><br>Ha sido invaluable para colaboraciones en proyectos globalizados y comunicación con equipos distribuidos. Sigo mejorando activamente mi nivel de inglés.',
-        en: 'My <b>English level is B1</b>, which allows me to:<br><br>• Maintain stable conversations in international environments<br>• Read technical documentation without issues<br>• Participate in meetings with global teams<br>• Write code and comments in English (industry standard)<br><br>It has been invaluable for collaborations in globalized projects and communication with distributed teams. I\'m actively improving my English level.',
+        es: 'Mi <b>inglés</b> me permite:<br><br>• Mantener conversaciones estables en entornos internacionales<br>• Leer documentación técnica sin problemas<br>• Participar en reuniones con equipos globales<br>• Escribir código y comentarios en inglés (estándar en la industria)<br><br>Ha sido invaluable para colaboraciones en proyectos globalizados y comunicación con equipos distribuidos. Sigo mejorando activamente mi nivel de inglés.',
+        en: 'My <b>English</b> allows me to:<br><br>• Maintain stable conversations in international environments<br>• Read technical documentation without issues<br>• Participate in meetings with global teams<br>• Write code and comments in English (industry standard)<br><br>It has been invaluable for collaborations in globalized projects and communication with distributed teams. I\'m actively improving my English level.',
       },
     },
     {
@@ -156,8 +157,8 @@ export class ChatbotService {
     {
       keywords: ['quién', 'quien', 'who', 'about', 'sobre', 'presentat', 'introducción', 'introduction', 'eres', 'describe'],
       response: {
-        es: '<b>Everit Jhon Molero</b> es un <b>Senior Frontend Engineer</b> con más de 6 años de experiencia profesional, actualmente <b>Software Analyst</b> en <b>Capitole Consulting</b>, tras liderar el frontend de 7 proyectos en Profile Software Services.<br><br>Se especializa en <b>Angular</b> (todas las versiones), arquitectura frontend escalable, desarrollo móvil híbrido, y herramientas de IA. Es completamente autodidacta, apasionado por la tecnología, y constantemente construye nuevos proyectos.<br><br>Su filosofía es crear soluciones <b>atractivas, escalables y mantenibles</b>. Combina habilidades técnicas profundas con capacidad de liderazgo, diseño UI/UX, y una mentalidad de mejora continua que lo impulsa a estar siempre a la vanguardia.',
-        en: '<b>Everit Jhon Molero</b> is a <b>Senior Frontend Engineer</b> with over 6 years of professional experience, currently a <b>Software Analyst</b> at <b>Capitole Consulting</b>, after leading the frontend of 7 projects at Profile Software Services.<br><br>He specializes in <b>Angular</b> (all versions), scalable frontend architecture, hybrid mobile development, and AI tools. He\'s completely self-taught, passionate about technology, and constantly builds new projects.<br><br>His philosophy is to create <b>attractive, scalable and maintainable</b> solutions. He combines deep technical skills with leadership ability, UI/UX design, and a continuous improvement mindset that drives him to always be at the cutting edge.',
+        es: '<b>Everit Jhon Molero</b> es un <b>Senior Frontend Engineer</b> con amplia experiencia profesional, actualmente <b>Software Analyst</b> en <b>Capitole Consulting</b>, tras liderar el frontend de 7 proyectos en Profile Software Services.<br><br>Se especializa en <b>Angular</b> (todas las versiones), arquitectura frontend escalable, desarrollo móvil híbrido, y herramientas de IA. Es completamente autodidacta, apasionado por la tecnología, y constantemente construye nuevos proyectos.<br><br>Su filosofía es crear soluciones <b>atractivas, escalables y mantenibles</b>. Combina habilidades técnicas profundas con capacidad de liderazgo, diseño UI/UX, y una mentalidad de mejora continua que lo impulsa a estar siempre a la vanguardia.',
+        en: '<b>Everit Jhon Molero</b> is a <b>Senior Frontend Engineer</b> with extensive professional experience, currently a <b>Software Analyst</b> at <b>Capitole Consulting</b>, after leading the frontend of 7 projects at Profile Software Services.<br><br>He specializes in <b>Angular</b> (all versions), scalable frontend architecture, hybrid mobile development, and AI tools. He\'s completely self-taught, passionate about technology, and constantly builds new projects.<br><br>His philosophy is to create <b>attractive, scalable and maintainable</b> solutions. He combines deep technical skills with leadership ability, UI/UX design, and a continuous improvement mindset that drives him to always be at the cutting edge.',
       },
     },
     {
@@ -205,8 +206,8 @@ export class ChatbotService {
     {
       keywords: ['por qué', 'why', 'contratar', 'hire', 'mejor', 'best', 'diferencia', 'difference', 'destaca', 'stands out', 'valor', 'value'],
       response: {
-        es: '¿Por qué destacar a Everit? Aquí van las razones principales:<br><br><b>Versatilidad</b> — Domina frontend, backend, mobile, arquitectura, diseño y herramientas de IA<br><b>Experiencia real</b> — +6 años en proyectos empresariales de alto impacto, no solo tutoriales<br><b>Liderazgo</b> — Gestiona 7 proyectos y mentoriza equipos activamente<br><b>Autodidacta incansable</b> — Constantemente aprendiendo y construyendo<br><b>Visión holística</b> — No solo escribe código, entiende producto, negocio y usuario<br><b>Calidad</b> — Testing, CI/CD, arquitectura limpia como estándares no-negociables<br><br>Everit no es solo un developer — es un <b>ingeniero completo</b> que aporta valor técnico y estratégico a cualquier equipo.',
-        en: 'Why does Everit stand out? Here are the main reasons:<br><br><b>Versatility</b> — Masters frontend, backend, mobile, architecture, design and AI tools<br><b>Real experience</b> — 6+ years in high-impact enterprise projects, not just tutorials<br><b>Leadership</b> — Manages 7 projects and actively mentors teams<br><b>Tireless self-learner</b> — Constantly learning and building<br><b>Holistic vision</b> — Doesn\'t just write code, understands product, business and users<br><b>Quality</b> — Testing, CI/CD, clean architecture as non-negotiable standards<br><br>Everit is not just a developer — he\'s a <b>complete engineer</b> who brings technical and strategic value to any team.',
+        es: '¿Por qué destacar a Everit? Aquí van las razones principales:<br><br><b>Versatilidad</b> — Domina frontend, backend, mobile, arquitectura, diseño y herramientas de IA<br><b>Experiencia real</b> — Años en proyectos empresariales de alto impacto, no solo tutoriales<br><b>Liderazgo</b> — Gestiona 7 proyectos y mentoriza equipos activamente<br><b>Autodidacta incansable</b> — Constantemente aprendiendo y construyendo<br><b>Visión holística</b> — No solo escribe código, entiende producto, negocio y usuario<br><b>Calidad</b> — Testing, CI/CD, arquitectura limpia como estándares no-negociables<br><br>Everit no es solo un developer — es un <b>ingeniero completo</b> que aporta valor técnico y estratégico a cualquier equipo.',
+        en: 'Why does Everit stand out? Here are the main reasons:<br><br><b>Versatility</b> — Masters frontend, backend, mobile, architecture, design and AI tools<br><b>Real experience</b> — Years in high-impact enterprise projects, not just tutorials<br><b>Leadership</b> — Manages 7 projects and actively mentors teams<br><b>Tireless self-learner</b> — Constantly learning and building<br><b>Holistic vision</b> — Doesn\'t just write code, understands product, business and users<br><b>Quality</b> — Testing, CI/CD, clean architecture as non-negotiable standards<br><br>Everit is not just a developer — he\'s a <b>complete engineer</b> who brings technical and strategic value to any team.',
       },
     },
     {
@@ -229,15 +230,15 @@ export class ChatbotService {
     {
       keywords: ['años de experiencia', 'years of experience', 'cuanto tiempo', 'how long', 'antiguedad', 'carrera', 'career', 'recorrido'],
       response: {
-        es: 'Everit tiene <b>más de 6 años de experiencia profesional</b> en desarrollo frontend. Comenzó en 2019 como instructor de desarrollo, luego trabajó como Frontend Developer en NORU (2019-2022), de diciembre de 2022 a diciembre de 2026 fue <b>Frontend Developer & Lead</b> en Profile Software Services / Mutua Madrileña en Madrid, y desde enero de 2027 es <b>Software Analyst</b> en <b>Capitole Consulting</b>. Su carrera ha sido una evolución constante desde roles junior hasta posiciones de liderazgo técnico.',
-        en: 'Everit has <b>over 6 years of professional experience</b> in frontend development. He started in 2019 as a development instructor, then worked as a Frontend Developer at NORU (2019-2022), from December 2022 to December 2026 he was <b>Frontend Developer & Lead</b> at Profile Software Services / Mutua Madrileña in Madrid, and since January 2027 he\'s been a <b>Software Analyst</b> at <b>Capitole Consulting</b>. His career has been a constant evolution from junior roles to technical leadership positions.',
+        es: 'Everit tiene <b>amplia experiencia profesional</b> en desarrollo frontend. Comenzó en 2019 como instructor de desarrollo, luego trabajó como Frontend Developer en NORU (2019-2022), de diciembre de 2022 a diciembre de 2026 fue <b>Frontend Developer & Lead</b> en Profile Software Services / Mutua Madrileña en Madrid, y desde enero de 2027 es <b>Software Analyst</b> en <b>Capitole Consulting</b>. Su carrera ha sido una evolución constante desde roles junior hasta posiciones de liderazgo técnico.',
+        en: 'Everit has <b>extensive professional experience</b> in frontend development. He started in 2019 as a development instructor, then worked as a Frontend Developer at NORU (2019-2022), from December 2022 to December 2026 he was <b>Frontend Developer & Lead</b> at Profile Software Services / Mutua Madrileña in Madrid, and since January 2027 he\'s been a <b>Software Analyst</b> at <b>Capitole Consulting</b>. His career has been a constant evolution from junior roles to technical leadership positions.',
       },
     },
     {
       keywords: ['edad', 'age', 'cuantos años tiene', 'how old', 'nacimiento', 'birth', 'cumpleaños', 'birthday'],
       response: {
-        es: 'Esa información personal no está disponible públicamente. Lo que sí puedo decirte es que Everit tiene <b>más de 6 años de experiencia profesional</b> en desarrollo frontend, actualmente trabaja como <b>Software Analyst</b> en Capitole Consulting, y es un profesional consolidado con un perfil técnico muy sólido. ¿Te gustaría saber más sobre su experiencia o habilidades?',
-        en: 'That personal information is not publicly available. What I can tell you is that Everit has <b>over 6 years of professional experience</b> in frontend development, currently works as a <b>Software Analyst</b> at Capitole Consulting, and is an established professional with a very solid technical profile. Would you like to know more about his experience or skills?',
+        es: 'Esa información personal no está disponible públicamente. Lo que sí puedo decirte es que Everit tiene <b>amplia experiencia profesional</b> en desarrollo frontend, actualmente trabaja como <b>Software Analyst</b> en Capitole Consulting, y es un profesional consolidado con un perfil técnico muy sólido. ¿Te gustaría saber más sobre su experiencia o habilidades?',
+        en: 'That personal information is not publicly available. What I can tell you is that Everit has <b>extensive professional experience</b> in frontend development, currently works as a <b>Software Analyst</b> at Capitole Consulting, and is an established professional with a very solid technical profile. Would you like to know more about his experience or skills?',
       },
     },
     {
@@ -257,8 +258,8 @@ export class ChatbotService {
     {
       keywords: ['debilidad', 'weakness', 'mejorar', 'improve', 'falta', 'lack', 'defecto', 'flaw', 'area de mejora', 'growth area'],
       response: {
-        es: 'Everit es transparente sobre sus áreas de crecimiento:<br><br><b>Inglés</b> — Actualmente nivel B1, trabajando activamente para alcanzar B2/C1<br><b>Perfeccionismo</b> — A veces invierte más tiempo del necesario en detalles, aunque esto también es una fortaleza<br><b>Backend profundo</b> — Aunque tiene conocimientos sólidos, su especialidad sigue siendo el frontend<br><br>Sin embargo, su mentalidad de <b>mejora continua</b> hace que estas áreas se reduzcan constantemente. Es una persona que identifica sus gaps y trabaja activamente para cerrarlos.',
-        en: 'Everit is transparent about his growth areas:<br><br><b>English</b> — Currently B1 level, actively working to reach B2/C1<br><b>Perfectionism</b> — Sometimes invests more time than necessary in details, though this is also a strength<br><b>Deep backend</b> — While he has solid knowledge, his specialty remains frontend<br><br>However, his <b>continuous improvement</b> mindset means these areas are constantly shrinking. He identifies his gaps and actively works to close them.',
+        es: 'Everit es transparente sobre sus áreas de crecimiento:<br><br><b>Inglés</b> — Trabaja activamente para llevarlo a un nivel avanzado<br><b>Perfeccionismo</b> — A veces invierte más tiempo del necesario en detalles, aunque esto también es una fortaleza<br><b>Backend profundo</b> — Aunque tiene conocimientos sólidos, su especialidad sigue siendo el frontend<br><br>Sin embargo, su mentalidad de <b>mejora continua</b> hace que estas áreas se reduzcan constantemente. Es una persona que identifica sus gaps y trabaja activamente para cerrarlos.',
+        en: 'Everit is transparent about his growth areas:<br><br><b>English</b> — Actively working to reach an advanced level<br><b>Perfectionism</b> — Sometimes invests more time than necessary in details, though this is also a strength<br><b>Deep backend</b> — While he has solid knowledge, his specialty remains frontend<br><br>However, his <b>continuous improvement</b> mindset means these areas are constantly shrinking. He identifies his gaps and actively works to close them.',
       },
     },
     {
@@ -292,8 +293,8 @@ export class ChatbotService {
     {
       keywords: ['diferente', 'different', 'unico', 'unique', 'especial', 'special', 'destacar', 'stand out', 'distingue', 'distinguish', 'separa', 'separate', 'comparar', 'compare'],
       response: {
-        es: 'Lo que hace <b>único</b> a Everit en el mercado:<br><br><b>1. Perfil completo</b> — No es solo un developer, es arquitecto, líder, diseñador y mentor<br><b>2. Autodidacta puro</b> — Todo su conocimiento viene de pasión y disciplina propia<br><b>3. IA nativa</b> — Integra IA en su flujo diario, no como buzzword sino como herramienta real de productividad<br><b>4. Impacto empresarial</b> — 7 proyectos simultáneos en producción real, no solo side projects<br><b>5. Artesanía visual</b> — Combina ingeniería sólida con diseño visual excepcional (esta web es prueba)<br><b>6. Evolución constante</b> — De instructor junior a Frontend Lead en menos de 4 años',
-        en: 'What makes Everit <b>unique</b> in the market:<br><br><b>1. Complete profile</b> — Not just a developer, he\'s an architect, leader, designer and mentor<br><b>2. Pure self-taught</b> — All his knowledge comes from passion and self-discipline<br><b>3. AI native</b> — Integrates AI into his daily flow, not as a buzzword but as a real productivity tool<br><b>4. Enterprise impact</b> — 7 simultaneous projects in real production, not just side projects<br><b>5. Visual craftsmanship</b> — Combines solid engineering with exceptional visual design (this website is proof)<br><b>6. Constant evolution</b> — From junior instructor to Frontend Lead in less than 4 years',
+        es: 'Lo que hace <b>único</b> a Everit en el mercado:<br><br><b>1. Perfil completo</b> — No es solo un developer, es arquitecto, líder, diseñador y mentor<br><b>2. Autodidacta puro</b> — Todo su conocimiento viene de pasión y disciplina propia<br><b>3. IA nativa</b> — Integra IA en su flujo diario, no como buzzword sino como herramienta real de productividad<br><b>4. Impacto empresarial</b> — 7 proyectos simultáneos en producción real, no solo side projects<br><b>5. Artesanía visual</b> — Combina ingeniería sólida con diseño visual excepcional (esta web es prueba)<br><b>6. Evolución constante</b> — De instructor junior a Frontend Lead',
+        en: 'What makes Everit <b>unique</b> in the market:<br><br><b>1. Complete profile</b> — Not just a developer, he\'s an architect, leader, designer and mentor<br><b>2. Pure self-taught</b> — All his knowledge comes from passion and self-discipline<br><b>3. AI native</b> — Integrates AI into his daily flow, not as a buzzword but as a real productivity tool<br><b>4. Enterprise impact</b> — 7 simultaneous projects in real production, not just side projects<br><b>5. Visual craftsmanship</b> — Combines solid engineering with exceptional visual design (this website is proof)<br><b>6. Constant evolution</b> — From junior instructor to Frontend Lead',
       },
     },
     {
@@ -313,8 +314,8 @@ export class ChatbotService {
     {
       keywords: ['logro', 'achievement', 'orgullo', 'proud', 'éxito', 'success', 'mejor resultado', 'best result', 'accomplishment'],
       response: {
-        es: 'Algunos de los <b>logros más destacados</b> de Everit:<br><br><b>Frontend Lead a los ~3 años</b> — Ascenso rápido de developer junior a líder técnico<br><b>7 proyectos empresariales</b> — Gestiona simultáneamente 7 proyectos en producción para Mutua Madrileña<br><b>Migraciones exitosas</b> — Lideró migraciones complejas entre tecnologías sin downtime<br><b>Librería npm publicada</b> — ngx-ever-components, librería open source en producción<br><b>Múltiples proyectos de IA</b> — Pionero en integrar IA como herramienta de desarrollo real',
-        en: 'Some of Everit\'s <b>most notable achievements</b>:<br><br><b>Frontend Lead in ~3 years</b> — Rapid promotion from junior developer to technical leader<br><b>7 enterprise projects</b> — Simultaneously manages 7 production projects for Mutua Madrileña<br><b>Successful migrations</b> — Led complex technology migrations without downtime<br><b>Published npm library</b> — ngx-ever-components, open source library in production<br><b>Multiple AI projects</b> — Pioneer in integrating AI as a real development tool',
+        es: 'Algunos de los <b>logros más destacados</b> de Everit:<br><br><b>Ascenso a Frontend Lead</b> — Ascenso rápido de developer junior a líder técnico<br><b>7 proyectos empresariales</b> — Gestiona simultáneamente 7 proyectos en producción para Mutua Madrileña<br><b>Migraciones exitosas</b> — Lideró migraciones complejas entre tecnologías sin downtime<br><b>Librería npm publicada</b> — ngx-ever-components, librería open source en producción<br><b>Múltiples proyectos de IA</b> — Pionero en integrar IA como herramienta de desarrollo real',
+        en: 'Some of Everit\'s <b>most notable achievements</b>:<br><br><b>Promotion to Frontend Lead</b> — Rapid promotion from junior developer to technical leader<br><b>7 enterprise projects</b> — Simultaneously manages 7 production projects for Mutua Madrileña<br><b>Successful migrations</b> — Led complex technology migrations without downtime<br><b>Published npm library</b> — ngx-ever-components, open source library in production<br><b>Multiple AI projects</b> — Pioneer in integrating AI as a real development tool',
       },
     },
     {
@@ -334,8 +335,8 @@ export class ChatbotService {
     {
       keywords: ['esta web', 'this web', 'esta pagina', 'this page', 'portfolio', 'sitio', 'site', 'hiciste esto', 'made this', 'construiste', 'built this'],
       response: {
-        es: 'Sí, Everit <b>diseñó y desarrolló este portfolio completo</b> desde cero:<br><br><b>Tecnología</b> — Angular 17+ con Standalone Components y signals<br><b>Diseño</b> — Glassmorphism personalizado, gradientes animados, efectos de cursor<br><b>Performance</b> — Lazy loading, optimización de animaciones, responsive completo<br><b>IA integrada</b> — Este chatbot que estás usando ahora mismo<br><b>Internacionalización</b> — Soporte completo ES/EN<br><b>UX cuidada</b> — Cada interacción está pensada para una experiencia fluida<br><br>Es una muestra directa de su nivel técnico, sentido estético y atención al detalle.',
-        en: 'Yes, Everit <b>designed and developed this entire portfolio</b> from scratch:<br><br><b>Technology</b> — Angular 17+ with Standalone Components and signals<br><b>Design</b> — Custom glassmorphism, animated gradients, cursor effects<br><b>Performance</b> — Lazy loading, animation optimization, fully responsive<br><b>Integrated AI</b> — This chatbot you\'re using right now<br><b>Internationalization</b> — Full ES/EN support<br><b>Polished UX</b> — Every interaction is designed for a fluid experience<br><br>It\'s a direct showcase of his technical level, aesthetic sense and attention to detail.',
+        es: 'Sí, Everit <b>diseñó y desarrolló este portfolio completo</b> desde cero:<br><br><b>Tecnología</b> — Angular moderno con Standalone Components y signals<br><b>Diseño</b> — Glassmorphism personalizado, gradientes animados, efectos de cursor<br><b>Performance</b> — Lazy loading, optimización de animaciones, responsive completo<br><b>IA integrada</b> — Este chatbot que estás usando ahora mismo<br><b>Internacionalización</b> — Soporte completo ES/EN<br><b>UX cuidada</b> — Cada interacción está pensada para una experiencia fluida<br><br>Es una muestra directa de su nivel técnico, sentido estético y atención al detalle.',
+        en: 'Yes, Everit <b>designed and developed this entire portfolio</b> from scratch:<br><br><b>Technology</b> — Modern Angular with Standalone Components and signals<br><b>Design</b> — Custom glassmorphism, animated gradients, cursor effects<br><b>Performance</b> — Lazy loading, animation optimization, fully responsive<br><b>Integrated AI</b> — This chatbot you\'re using right now<br><b>Internationalization</b> — Full ES/EN support<br><b>Polished UX</b> — Every interaction is designed for a fluid experience<br><br>It\'s a direct showcase of his technical level, aesthetic sense and attention to detail.',
       },
     },
     {
@@ -484,98 +485,98 @@ export class ChatbotService {
     {
       triggers: ['cuanto', 'how much', 'how many', 'numero', 'number', 'cantidad', 'amount'],
       response: {
-        es: 'Algunos números clave sobre Everit:<br><br>• <b>+6 años</b> de experiencia profesional<br>• <b>7 proyectos</b> empresariales simultáneos<br>• <b>3 empresas</b> en su trayectoria<br>• <b>Múltiples tecnologías</b> en su stack<br><br>¿Sobre qué aspecto específico te gustaría más detalles?',
-        en: 'Some key numbers about Everit:<br><br>• <b>6+ years</b> of professional experience<br>• <b>7 simultaneous</b> enterprise projects<br>• <b>3 companies</b> in his trajectory<br>• <b>Multiple technologies</b> in his stack<br><br>Which specific aspect would you like more details about?',
+        es: 'Lo más destacado de su trayectoria:<br><br>• <b>De junior a Frontend Lead</b> en proyectos empresariales reales<br>• <b>7 proyectos</b> liderados en paralelo en Profile<br>• <b>Varias empresas</b> y clientes de sectores distintos<br>• <b>Stack amplio</b>: frontend, móvil, backend e IA<br><br>¿Sobre qué aspecto te gustaría más detalles?',
+        en: 'Highlights of his career:<br><br>• <b>From junior to Frontend Lead</b> on real enterprise projects<br>• <b>7 projects</b> led in parallel at Profile<br>• <b>Several companies</b> and clients across different sectors<br>• <b>Broad stack</b>: frontend, mobile, backend and AI<br><br>Which aspect would you like more details about?',
       },
     },
   ];
 
   private deflection = {
-    es: 'Hmm, no estoy segura de cómo responder a eso exactamente, pero puedo contarte todo sobre <b>Everit como profesional</b>. Intenta preguntarme sobre:<br><br>• Sus <b>habilidades técnicas</b> (Angular, React, TypeScript, Node.js...)<br>• Su <b>experiencia</b> y trayectoria laboral<br>• Sus <b>proyectos</b> personales y profesionales<br>• Su enfoque en <b>arquitectura</b> y liderazgo<br>• Sus <b>herramientas de IA</b><br>• <b>Contacto</b> y disponibilidad<br><br>O simplemente reformula tu pregunta — probablemente puedo ayudarte si está relacionada con su perfil profesional. 😊',
-    en: 'Hmm, I\'m not sure how to answer that exactly, but I can tell you everything about <b>Everit as a professional</b>. Try asking me about:<br><br>• His <b>technical skills</b> (Angular, React, TypeScript, Node.js...)<br>• His <b>experience</b> and career trajectory<br>• His <b>projects</b> (personal and professional)<br>• His approach to <b>architecture</b> and leadership<br>• His <b>AI tools</b><br>• <b>Contact</b> and availability<br><br>Or just rephrase your question — I can probably help if it\'s related to his professional profile. 😊',
+    es: 'Eso no está en el CV ni en este portfolio, así que no voy a inventarlo. Sí puedo responder con detalle sobre el rol actual en <b>Capitole</b>, la etapa de <b>Frontend Lead en Profile</b> (Mutua Madrileña), cualquier proyecto (FramePrompt, ctxflow, EverVim…) o una tecnología del stack. Dime el tema.',
+    en: 'That is not in the CV or on this portfolio, so I will not invent it. I can answer in detail about the current role at <b>Capitole</b>, the <b>Frontend Lead</b> years at Profile (Mutua Madrileña), any project (FramePrompt, ctxflow, EverVim…) or a technology in the stack. Name the topic.',
   };
+
+  private lastHit: Hit | null = null;
 
   constructor(private utilService: UtilService) {}
 
   getResponse(input: string): string {
     const lang = this.utilService.langIsEs() ? 'es' : 'en';
-    const normalized = input
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/-/g, ' ');
+    const normalized = norm(input);
+    // "hola, qué IA utilizas" is a question, not a greeting
+    const social = /^(hola|hello|hi|hey|buenas|buenos dias|buen dia|saludos|que tal|como estas)\b[\s,]*/;
+    let rest = normalized;
+    let greeted = false;
+    while (social.test(rest)) {
+      greeted = true;
+      rest = rest.replace(social, '').trim();
+    }
+    if (greeted && rest.length < 2) {
+      const greet = this.patterns.find(p => p.keywords.includes('hola'));
+      return greet ? greet.response[lang] : this.deflection[lang];
+    }
+    const followUp = /^(y|and|tambien|mas|sigue|continua|continue|elabora|profundiza|detalle|detalles|more|else|amplia|desarrolla|cuentame mas|tell me more|y eso|eso)\b/.test(rest);
+
+    const entity = answerEntity(rest, lang);
+    if (entity) {
+      this.lastHit = entity.hit;
+      return entity.html;
+    }
 
     const allPatterns = [...this.patterns, ...this.additionalPatterns];
-
     let bestMatch: ResponsePattern | null = null;
     let bestScore = 0;
+    let bestLen = 0;
 
     for (const pattern of allPatterns) {
       let score = 0;
+      let longest = 0;
       const matched: string[] = [];
 
       for (const keyword of pattern.keywords) {
-        const nk = keyword
-          .normalize('NFD')
-          .replace(/[̀-ͯ]/g, '')
-          .replace(/-/g, ' ');
-
-        if (nk.length <= 4) {
-          const regex = new RegExp(`\\b${nk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
-          if (regex.test(normalized)) {
-            const isSubstr = matched.some(m => m.includes(nk));
-            if (!isSubstr) {
-              matched.push(nk);
-              score += nk.length;
-            }
-          }
+        const nk = norm(keyword);
+        if (!nk) continue;
+        const hit = nk.includes(' ')
+          ? rest.includes(nk)
+          : new RegExp(`\\b${nk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(rest);
+        if (!hit || matched.some(m => m.includes(nk))) continue;
+        const prev = matched.findIndex(m => nk.includes(m));
+        if (prev >= 0) {
+          score -= Math.max(matched[prev].length, 4);
+          matched[prev] = nk;
         } else {
-          if (normalized.includes(nk)) {
-            const longerIdx = matched.findIndex(m => nk.includes(m) && nk !== m);
-            if (longerIdx >= 0) {
-              score -= matched[longerIdx].length;
-              matched[longerIdx] = nk;
-              score += nk.length;
-            } else if (!matched.some(m => m.includes(nk))) {
-              matched.push(nk);
-              score += nk.length;
-            }
-          }
+          matched.push(nk);
         }
+        score += Math.max(nk.length, nk.length <= 3 ? 6 : 4);
+        longest = Math.max(longest, nk.length);
       }
 
-      if (score > bestScore) {
+      if (longest > bestLen || (longest === bestLen && score > bestScore)) {
+        bestLen = longest;
         bestScore = score;
         bestMatch = pattern;
       }
     }
 
-    if (bestMatch && bestScore >= 3) {
+    if (bestMatch && bestScore >= 4) {
+      this.lastHit = null;
       return bestMatch.response[lang];
+    }
+
+    const tech = answerTech(rest, lang);
+    if (tech) {
+      this.lastHit = tech.hit;
+      return tech.html;
+    }
+
+    if (followUp && this.lastHit) {
+      const more = deepen(this.lastHit, lang);
+      if (more) return more;
     }
 
     for (const fallback of this.contextualFallbacks) {
       for (const trigger of fallback.triggers) {
-        const nt = trigger.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/-/g, ' ');
-        if (normalized.includes(nt)) {
-          return fallback.response[lang];
-        }
-      }
-    }
-
-    const words = normalized.split(/\s+/).filter(w => w.length > 4);
-    for (const pattern of allPatterns) {
-      for (const keyword of pattern.keywords) {
-        if (keyword.length < 5) continue;
-        const nk = keyword
-          .normalize('NFD')
-          .replace(/[̀-ͯ]/g, '')
-          .replace(/-/g, ' ');
-        for (const word of words) {
-          if (word.length > 4 && (nk === word || (nk.length >= 6 && nk.startsWith(word)) || (word.length >= 6 && word.startsWith(nk)))) {
-            return pattern.response[lang];
-          }
-        }
+        if (rest.includes(norm(trigger))) return fallback.response[lang];
       }
     }
 
@@ -584,6 +585,9 @@ export class ChatbotService {
 
   getSuggestedQuestions(): { es: string; en: string }[] {
     return [
+      { es: '¿Qué es FramePrompt?', en: 'What is FramePrompt?' },
+      { es: '¿Qué haces en Capitole?', en: 'What do you do at Capitole?' },
+      { es: 'Háblame de ctxflow', en: 'Tell me about ctxflow' },
       { es: '¿Qué tecnologías dominas?', en: 'What technologies do you master?' },
       { es: 'Cuéntame tu experiencia laboral', en: 'Tell me about your work experience' },
       { es: '¿Qué proyectos has creado?', en: 'What projects have you built?' },
@@ -654,8 +658,8 @@ export class ChatbotService {
 
   getWelcomeMessage(): { es: string; en: string } {
     return {
-      es: '¡Hola! 👋 Soy la <b>IA de Everit</b>. Pregúntame lo que quieras sobre sus habilidades, experiencia, proyectos o perfil profesional. Estoy aquí para ayudarte a conocerlo mejor.',
-      en: 'Hello! 👋 I\'m <b>Everit\'s AI</b>. Ask me anything about his skills, experience, projects or professional profile. I\'m here to help you get to know him better.',
+      es: 'Soy la <b>IA de Everit</b>. Respondo con lo que hay en su CV y en este portfolio: rol actual, empresas, proyectos y stack. Pregunta lo que quieras sobre él.',
+      en: 'I\'m <b>Everit\'s AI</b>. I answer from his CV and this portfolio: current role, companies, projects and stack. Ask anything about him.',
     };
   }
 }

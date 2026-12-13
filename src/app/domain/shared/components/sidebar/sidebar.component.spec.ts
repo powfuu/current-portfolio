@@ -27,6 +27,15 @@ describe('SidebarComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  // cv-visual-v2-AC-9
+  it('shows a plain CV-style headline without the profile photo or greeting', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('img.profile-img')).toBeNull();
+    expect(el.querySelector('.hello')).toBeNull();
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('Everit Jhon Molero');
+    expect(el.querySelector('h3.role')?.textContent?.trim()).toBe('Senior Frontend Engineer');
+  });
+
   // cv-redesign-AC-13
   it('links the CV PDF by language', () => {
     const cv = () => (fixture.nativeElement.querySelector('#cv') as HTMLAnchorElement).getAttribute('href');

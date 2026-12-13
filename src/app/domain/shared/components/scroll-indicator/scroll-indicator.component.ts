@@ -268,7 +268,10 @@ export class ScrollIndicatorComponent implements OnInit, AfterViewInit, OnDestro
     if (!isPlatformBrowser(this.platformId)) return;
 
     this.ngZone.runOutsideAngular(() => {
-      this.onScroll = () => {
+      // ponytail: rAF-throttled + local detectChanges (OnPush subtree only), never app-wide CD per scroll event
+      let queued = false;
+      const update = (): void => {
+        queued = false;
         if (this.isDragging) return;
         if (this.skipScrollEvents > 0) { this.skipScrollEvents--; return; }
         const scrollTop = window.scrollY;
@@ -290,15 +293,19 @@ export class ScrollIndicatorComponent implements OnInit, AfterViewInit, OnDestro
           else if (above('experience')) active = 'experience';
         }
 
-        this.ngZone.run(() => {
-          this.progress = Math.min(100, Math.max(0, p));
-          this.progressInt = Math.round(this.progress);
-          if (active !== this.activeSection) {
-            this.activeSection = active;
-            this.toastLabel = this.labelMap[active] ?? active;
-          }
-          this.cdr.markForCheck();
-        });
+        this.progress = Math.min(100, Math.max(0, p));
+        this.progressInt = Math.round(this.progress);
+        if (active !== this.activeSection) {
+          this.activeSection = active;
+          this.toastLabel = this.labelMap[active] ?? active;
+        }
+        this.cdr.detectChanges();
+      };
+      this.onScroll = () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
       };
 
       window.addEventListener('scroll', this.onScroll, { passive: true });

@@ -20,7 +20,11 @@ export interface UiText {
   stack: string;
   technologies: string;
   current: string;
-  dragHint: string;
+  allCategories: string;
+  techSubtitle: string;
+  techView: string;
+  techViewFlow: string;
+  techViewList: string;
   imageN: string;
   prevImage: string;
   nextImage: string;
@@ -37,7 +41,11 @@ const UI_TEXT: Record<'es' | 'en', UiText> = {
     stack: 'STACK',
     technologies: 'TECNOLOGÍAS',
     current: 'Actual',
-    dragHint: 'Arrastra para explorar',
+    allCategories: 'Todas',
+    techSubtitle: 'El stack con el que diseño, construyo y despliego productos, con la IA integrada en mi flujo de trabajo diario.',
+    techView: 'Vista de tecnologías',
+    techViewFlow: 'En movimiento',
+    techViewList: 'Listado',
     imageN: 'Imagen',
     prevImage: 'Imagen anterior',
     nextImage: 'Imagen siguiente',
@@ -46,7 +54,7 @@ const UI_TEXT: Record<'es' | 'en', UiText> = {
     closeFullscreen: 'Cerrar pantalla completa',
     categories: {
       frontend: 'Frontend',
-      mobile: 'Móvil',
+      mobile: 'Móvil y escritorio',
       backend: 'Backend y datos',
       testing: 'Testing',
       tooling: 'Herramientas y DevOps',
@@ -60,7 +68,11 @@ const UI_TEXT: Record<'es' | 'en', UiText> = {
     stack: 'STACK',
     technologies: 'TECHNOLOGIES',
     current: 'Current',
-    dragHint: 'Drag to explore',
+    allCategories: 'All',
+    techSubtitle: 'The stack I use to design, build and ship products, with AI built into my daily workflow.',
+    techView: 'Technologies view',
+    techViewFlow: 'Moving',
+    techViewList: 'List',
     imageN: 'Image',
     prevImage: 'Previous image',
     nextImage: 'Next image',
@@ -69,7 +81,7 @@ const UI_TEXT: Record<'es' | 'en', UiText> = {
     closeFullscreen: 'Close fullscreen',
     categories: {
       frontend: 'Frontend',
-      mobile: 'Mobile',
+      mobile: 'Mobile & desktop',
       backend: 'Backend & Data',
       testing: 'Testing',
       tooling: 'Tooling & DevOps',
@@ -222,30 +234,25 @@ export class TranslationService {
   }
 
   refreshAbout(): void {
-    const aboutEn = `I am a Frontend Engineer with about 6 years of experience and continuous learning. I specialize in developing <span class='important'>hybrid web & mobile applications</span> using technologies like <span class='important'>Angular</span> from older versions to the latest ones, <span class='important'>RxJs, JavaScript, TypeScript, React, Ionic, Capacitor, Cordova, NgRx (Redux), Git,</span> among others.
+    const aboutEn = `I am a Frontend Engineer specialized in <span class='important'>Angular</span> and in <span class='important'>hybrid web & mobile applications</span>. I work daily with <span class='important'>TypeScript, RxJs, NgRx, Ionic and Capacitor</span>, and also with <span class='important'>React</span> and <span class='important'>Node.js</span> when a project calls for it. I have maintained applications in production for years and taken several of them from legacy Angular versions to the current ones.
 
-I have solid experience implementing Agile Methodologies, especially SCRUM, and exceptional skills in <span class='important'>project management</span>. My experience also includes using <span class='important'>testing (TDD)</span> and continuously implementing integration and delivery <span class='important'>CI/CD (Jenkins)</span>, which results in excellent outcomes with high quality.
+I have led frontend teams: defining the architecture, reviewing code, supporting other developers and choosing the tools we work with. I care about code that is easy to maintain, so <span class='important'>SOLID principles</span>, <span class='important'>testing</span> and <span class='important'>CI/CD</span> are a normal part of the job, not an extra.
 
-I actively integrate <span class='important'>AI-powered development tools</span> into my workflow, including <span class='important'>Claude Code CLI, GitHub Copilot, and LLM APIs (OpenAI, Anthropic Claude)</span> for code generation, architecture planning, and automated testing. I have experience building AI-driven applications and leveraging models like <span class='important'>GPT-4 and Claude 4</span> transformers for intelligent features.
+I use <span class='important'>AI as an everyday development tool</span>. Assistants such as <span class='important'>Claude Code, Cursor and GitHub Copilot</span> help me explore code, write tests, document and automate repetitive tasks, and I work with <span class='important'>agents and MCP</span> for longer workflows. I use them with judgment: I review everything they produce and the final decision is always mine.
 
-I also have expertise in using management tools like <span class='important'>Jira and Confluence</span>, which are essential for coordinating teams and maintaining effective communication in multifunctional projects.
+I work with <span class='important'>SCRUM</span>, <span class='important'>Jira and Confluence</span> in cross-functional teams and communicate in <span class='important'>English</span> in international environments.
 
-In addition to my technical focus, my <span class='important'>English B1</span> level allows me to maintain a stable conversation in an international environment, which has been invaluable in collaborations and globalized projects.
-
-I am a completely <span class='important'>self-taught</span> and passionate person in the world of development, I love facing new challenges and solving problems creatively. My ability to quickly adapt to new technologies and environments has allowed me to confidently and effectively tackle diverse projects.
+I learned to program <span class='important'>self-taught</span> and I keep learning the same way: trying new tools, building my own projects and adapting quickly when the stack changes.
     `;
-    const aboutEs = `Frontend Engineer con alrededor de 6 años de experiencia y aprendizaje continuo,
-Me especializo en el desarrollo de <span class='important'>aplicaciones web & móviles híbridas</span> con tecnologías como <span class='important'>Angular</span> desde versiones más antiguas hasta las más modernas, <span class='important'>RxJs, JavaScript, TypeScript, React, Ionic, Capacitor, Cordova, NgRx (Redux), Git,</span> entre otras.
+    const aboutEs = `Soy Frontend Engineer especializado en <span class='important'>Angular</span> y en <span class='important'>aplicaciones web y móviles híbridas</span>. Trabajo a diario con <span class='important'>TypeScript, RxJs, NgRx, Ionic y Capacitor</span>, y también con <span class='important'>React</span> y <span class='important'>Node.js</span> cuando el proyecto lo pide. He mantenido aplicaciones en producción durante años y he llevado varias de ellas desde versiones antiguas de Angular hasta las actuales.
 
-Tengo una sólida experiencia en la implementación de Metodologías Ágiles, especialmente SCRUM y habilidades excepcionales en la <span class='important'>gestión de proyectos</span>. Mi experiencia también incluye el uso de <span class='important'>testing (TDD)</span> y la implementación continua de integración y entrega <span class='important'>CI/CD (Jenkins)</span>, lo que otorga un resultado excelente con una alta calidad.
+He liderado equipos frontend: defino la arquitectura, reviso código, acompaño a otros desarrolladores y elijo las herramientas con las que trabajamos. Me importa que el código sea fácil de mantener, por eso los <span class='important'>principios SOLID</span>, el <span class='important'>testing</span> y el <span class='important'>CI/CD</span> son parte normal del trabajo, no un extra.
 
-Integro activamente <span class='important'>herramientas de desarrollo con IA</span> en mi flujo de trabajo, incluyendo <span class='important'>Claude Code CLI, GitHub Copilot, y APIs de LLMs (OpenAI, Anthropic Claude)</span> para generación de código, planificación de arquitectura y testing automatizado. Tengo experiencia construyendo aplicaciones impulsadas por IA y utilizando modelos como <span class='important'>GPT-4 y Claude 4</span> transformers para funcionalidades inteligentes.
+Uso la <span class='important'>IA como herramienta de desarrollo diaria</span>. Asistentes como <span class='important'>Claude Code, Cursor y GitHub Copilot</span> me ayudan a explorar código, escribir tests, documentar y automatizar tareas repetitivas, y trabajo con <span class='important'>agentes y MCP</span> para flujos más largos. La uso con criterio: reviso todo lo que genera y la decisión final siempre es mía.
 
-Contengo también destreza en el uso de herramientas de gestión como <span class='important'>Jira y Confluence</span>, lo que es fundamental para coordinar equipos y mantener una comunicación efectiva en proyectos multifuncionales.
+Trabajo con <span class='important'>SCRUM</span>, <span class='important'>Jira y Confluence</span> en equipos multidisciplinares y me comunico en <span class='important'>inglés</span> en entornos internacionales.
 
-Además de mi enfoque técnico, mi nivel de <span class='important'>inglés B1</span> me permite mantener una conversación estable en un entorno internacional, lo que ha sido invaluable en colaboraciones y proyectos globalizados.
-
-Soy una persona completamente <span class='important'>autodidacta</span> y apasionada en el mundo del desarrollo, me encanta enfrentar nuevos desafíos y resolver problemas de manera creativa. Mi capacidad para adaptarme rápidamente a nuevas tecnologías y entornos me ha permitido abordar proyectos diversos con confianza y eficacia.
+Aprendí a programar de forma <span class='important'>autodidacta</span> y sigo aprendiendo igual: probando herramientas nuevas, construyendo proyectos propios y adaptándome rápido cuando cambia el stack.
     `;
     this.about$.next(this.utilService.langIsEs() ? aboutEs : aboutEn);
   }

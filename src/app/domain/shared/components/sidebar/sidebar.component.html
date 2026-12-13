@@ -6,11 +6,8 @@
     <span class="ring-text">E</span>
   </a>
   <header>
-    <div class="profile-img-wrapper" data-anim="title">
-      <img src="assets/profile.jpeg" class="profile-img" alt="Everit Jhon">
-    </div>
-    <h1 data-anim="name" appGlitchText="Everit Jhon Molero" [glitchOnHover]="false"></h1>
-    <h3 data-anim="title" class="important-light">Senior Frontend Engineer</h3>
+    <h1 data-anim="name">Everit Jhon Molero</h1>
+    <h3 data-anim="title" class="role">Senior Frontend Engineer</h3>
     @if ((description$ | async); as description) {
       <p data-anim="desc" class="typed-text">{{description}}</p>
     }
@@ -21,6 +18,7 @@
               [class.active]="activeSection === item.id"
               >
             <div class="selector"></div>
+            <ng-icon class="nav-icon" [name]="item.icon" aria-hidden="true"></ng-icon>
             @if ((item.label$ | async); as label) {
               <a [href]="'#' + item.id" (click)="$event.preventDefault()">{{label}}</a>
             }
@@ -30,18 +28,15 @@
     </main>
     <footer>
       <a href="https://www.linkedin.com/in/everit-jhon" target="_blank" class="social-icon" data-anim="social" aria-label="LinkedIn">
-        <ng-icon name="ionLogoLinkedin"></ng-icon>
+        <ng-icon name="ionLogoLinkedin"></ng-icon><span class="social-label">LinkedIn</span>
       </a>
       <a href="mailto:everitjhon@gmail.com?subject=Contacto - Everit Jhon, Frontend Developer" target="_blank" class="social-icon" data-anim="social" aria-label="Email">
-        <ng-icon name="ionMail"></ng-icon>
+        <ng-icon name="ionMail"></ng-icon><span class="social-label">Email</span>
       </a>
-      <a id="cv" [href]="cvUrl$ | async" target="_blank" rel="noopener" class="social-icon" data-anim="social" aria-label="CV PDF">
-        <ng-icon name="ionDownload"></ng-icon>
+      <a id="cv" [href]="cvUrl$ | async" target="_blank" rel="noopener" class="social-icon is-primary" data-anim="social" aria-label="CV PDF">
+        <ng-icon name="ionDownload"></ng-icon><span class="social-label">CV</span>
       </a>
     </footer>
   </header>
-  <div class="scroll-top" [ngClass]="{'show': scrollToState}" (click)="scrollToInit()">
-    <ng-icon name="ionChevronUp"></ng-icon>
-  </div>
 
 </div>

@@ -1,19 +1,18 @@
 import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, effect, inject, untracked } from '@angular/core';
-import { NgClass, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { TranslationService } from '../../services/translation/translation.service';
 import { NgIcon } from '@ng-icons/core';
 import { MotionService } from '../../services/motion/motion.service';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { GlitchTextDirective } from '../../directives/glitch-text.directive';
 
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss'],
   standalone: true,
-  imports: [NgIcon, NgClass, AsyncPipe, GlitchTextDirective],
+  imports: [NgIcon, AsyncPipe],
 })
 export class SidebarComponent implements OnInit, AfterViewInit, OnDestroy {
   private motion = inject(MotionService);
@@ -32,14 +31,13 @@ export class SidebarComponent implements OnInit, AfterViewInit, OnDestroy {
   });
   cvUrl$!: Observable<string>;
   activeSection: string = 'about';
-  scrollToState: boolean = false;
   description$!: Observable<string>;
   about$!: Observable<string>;
   experience$!: Observable<string>;
   projects$!: Observable<string>;
   technologies$!: Observable<string>;
 
-  navItems: { id: string; label$: Observable<string> }[] = [];
+  navItems: { id: string; icon: string; label$: Observable<string> }[] = [];
 
   constructor(
     private router: Router,
@@ -55,10 +53,10 @@ export class SidebarComponent implements OnInit, AfterViewInit, OnDestroy {
     this.technologies$ = this.translationService.getTech();
 
     this.navItems = [
-      { id: 'about', label$: this.about$ },
-      { id: 'experience', label$: this.experience$ },
-      { id: 'projects', label$: this.projects$ },
-      { id: 'technologies', label$: this.technologies$ },
+      { id: 'about', icon: 'ionPersonOutline', label$: this.about$ },
+      { id: 'experience', icon: 'ionBriefcaseOutline', label$: this.experience$ },
+      { id: 'projects', icon: 'ionGridOutline', label$: this.projects$ },
+      { id: 'technologies', icon: 'ionCodeSlashOutline', label$: this.technologies$ },
     ];
   }
 
@@ -152,13 +150,8 @@ export class SidebarComponent implements OnInit, AfterViewInit, OnDestroy {
     this.motion.scrollTo(sectionId === 'about' ? 0 : '#' + sectionId);
   }
 
-  scrollToInit() {
-    this.motion.scrollTo(0);
-  }
-
   @HostListener('window:scroll')
   onScroll() {
-    this.scrollToState = window.scrollY > 100;
     if (this.triggers.length && window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 50) return;
 
     const atBottom = (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50;

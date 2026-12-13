@@ -280,5 +280,126 @@
     "tech": "Vercel",
     "src": "",
     "category": "tooling"
+  },
+  {
+    "id": 57,
+    "tech": "Tauri",
+    "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tauri/tauri-original.svg",
+    "category": "mobile"
+  },
+  {
+    "id": 58,
+    "tech": "Electron",
+    "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg",
+    "category": "mobile"
+  },
+  {
+    "id": 59,
+    "tech": "Java",
+    "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+    "category": "backend"
+  },
+  {
+    "id": 60,
+    "tech": "Spring Boot",
+    "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
+    "category": "backend"
+  },
+  {
+    "id": 61,
+    "tech": "ChatGPT",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/openai.svg",
+    "category": "ai",
+    "mono": true
+  },
+  {
+    "id": 62,
+    "tech": "Grok",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/grok.svg",
+    "category": "ai",
+    "mono": true
+  },
+  {
+    "id": 63,
+    "tech": "Gemini",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/gemini-color.svg",
+    "category": "ai"
+  },
+  {
+    "id": 64,
+    "tech": "DeepSeek",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg",
+    "category": "ai"
+  },
+  {
+    "id": 65,
+    "tech": "Cursor",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/cursor.svg",
+    "category": "ai",
+    "mono": true
+  },
+  {
+    "id": 66,
+    "tech": "Windsurf",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/windsurf.svg",
+    "category": "ai",
+    "mono": true
+  },
+  {
+    "id": 67,
+    "tech": "Codex CLI",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg",
+    "category": "ai"
+  },
+  {
+    "id": 68,
+    "tech": "OpenCode",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/opencode.svg",
+    "category": "ai",
+    "mono": true
+  },
+  {
+    "id": 69,
+    "tech": "MCP",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/mcp.svg",
+    "category": "ai",
+    "mono": true
+  },
+  {
+    "id": 70,
+    "tech": "Perplexity",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/perplexity-color.svg",
+    "category": "ai"
+  },
+  {
+    "id": 71,
+    "tech": "Ollama",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/ollama.svg",
+    "category": "ai",
+    "mono": true
+  },
+  {
+    "id": 72,
+    "tech": "Hugging Face",
+    "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/huggingface-color.svg",
+    "category": "ai"
+  },
+  {
+    "id": 73,
+    "tech": "AI Agents",
+    "src": "",
+    "category": "ai"
+  },
+  {
+    "id": 74,
+    "tech": "Prompt Engineering",
+    "src": "",
+    "category": "ai"
+  },
+  {
+    "id": 75,
+    "tech": "Spec-Driven Dev",
+    "src": "",
+    "category": "ai"
   }
 ]

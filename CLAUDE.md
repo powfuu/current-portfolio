@@ -21,7 +21,7 @@
 
 ## Architecture
 
-Single-route portfolio (`BaseComponent`). Services live in `domain/shared/services`. The motion layer is `MotionService`, the only place that creates Lenis or registers GSAP plugins. three.js is imported only by `technologies/tech-galaxy.scene.ts` via dynamic import. Project images are built by `scripts/images`; the CV PDFs by `scripts/cv`.
+Single-route portfolio (`BaseComponent`). Services live in `domain/shared/services`. The motion layer is `MotionService`, the only place that creates Lenis or registers GSAP plugins. The technologies section is a CSS 3D marquee driven by GSAP (no WebGL). Project images are built by `scripts/images`; the CV PDFs by `scripts/cv`.
 
 <!-- Describe the high-level architecture: main components, data flow, key boundaries.
      Update this when structure changes. -->
@@ -34,8 +34,6 @@ Single-route portfolio (`BaseComponent`). Services live in `domain/shared/servic
 |---------------|---------|---------|
 | gsap | ^3.15.1 | Timelines + ScrollTrigger scroll storytelling |
 | lenis | ^1.3.30 | Smooth scroll synced with ScrollTrigger |
-| three | ^0.187.0 | Lazy-loaded WebGL technologies scene (dynamic import only) |
-| @types/three | ^0.187.0 (dev) | TypeScript types for three |
 | ImageMagick + webp (brew, dev machine only) | latest | Mockup framing + WebP conversion script |
 | PyMuPDF (pip, local venv `scripts/cv/.venv`, not in package.json) | latest | CV PDF patch script |
 

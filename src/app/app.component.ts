@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { TranslationService } from './domain/shared/services/translation/translation.service';
@@ -7,7 +7,7 @@ import { MotionService } from './domain/shared/services/motion/motion.service';
 import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { LanguageSelectorComponent } from './domain/shared/components/language-selector/language-selector.component';
-import { ParticlesBackgroundComponent } from './domain/shared/components/particles-background/particles-background.component';
+import { AuroraBackgroundComponent } from './domain/shared/components/aurora-background/aurora-background.component';
 import { CustomCursorComponent } from './domain/shared/components/custom-cursor/custom-cursor.component';
 import { ScrollIndicatorComponent } from './domain/shared/components/scroll-indicator/scroll-indicator.component';
 
@@ -20,7 +20,7 @@ import { ScrollIndicatorComponent } from './domain/shared/components/scroll-indi
     FormsModule,
     RouterOutlet,
     LanguageSelectorComponent,
-    ParticlesBackgroundComponent,
+    AuroraBackgroundComponent,
     CustomCursorComponent,
     ScrollIndicatorComponent,
 ],
@@ -29,11 +29,8 @@ export class AppComponent implements OnInit, AfterViewInit {
   langState: string = 'es';
   theme: string = 'dark';
   loadingScreen: boolean = true;
-  scrollProgress: number = 0;
-
-  @ViewChild('particles') particlesComponent!: ParticlesBackgroundComponent;
-
-  private bgEl!: HTMLElement;
+  @ViewChild('progressBar', { static: true }) progressBar!: ElementRef<HTMLElement>;
+  @ViewChild('controls') controls?: ElementRef<HTMLElement>;
 
   constructor(
     private ngZone: NgZone,
@@ -52,30 +49,30 @@ export class AppComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.bgEl = document.querySelector('.bgEffect') as HTMLElement;
-    this.ngZone.runOutsideAngular(() => {
-      document.addEventListener('mousemove', (e: MouseEvent) => {
-        if (this.bgEl) {
-          this.bgEl.style.top = `${e.clientY - 350}px`;
-          this.bgEl.style.left = `${e.clientX - 350}px`;
-        }
-        if (this.particlesComponent) {
-          this.particlesComponent.onMouseMove(e.clientX, e.clientY);
-        }
-      });
-      document.addEventListener('mouseleave', () => {
-        if (this.particlesComponent) this.particlesComponent.onMouseLeave();
-      });
-    });
-
     // scroll progress bar
     this.ngZone.runOutsideAngular(() => {
-      window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
+      // ponytail: direct style write, rAF-throttled; no change detection per scroll event
+      let queued = false;
+      const bar = this.progressBar.nativeElement;
+      let lastY = window.scrollY;
+      const paint = (): void => {
+        queued = false;
+        const y = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        this.ngZone.run(() => { this.scrollProgress = progress; });
+        bar.style.transform = `scaleX(${docHeight > 0 ? y / docHeight : 0})`;
+        // mobile controls hide while scrolling down, return on scroll up (CSS scopes it to ≤1000px)
+        if (Math.abs(y - lastY) > 6) {
+          this.controls?.nativeElement.classList.toggle('is-hidden', y > lastY && y > 120);
+          lastY = y;
+        }
+      };
+      window.addEventListener('scroll', () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(paint);
+        }
       }, { passive: true });
+      paint();
     });
   }
 

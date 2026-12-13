@@ -80,7 +80,9 @@ export class ExperienceComponent implements OnInit, AfterViewInit, OnDestroy {
           gsap.from(card, {
             y: 40,
             opacity: 0,
-            transformPerspective: 800,
+            duration: 0.8,
+            ease: 'expo.out',
+            clearProps: 'transform,opacity', // hand the transform back to the tilt directive
             scrollTrigger: { trigger: item, start: 'top 85%', once: true },
           });
         }
@@ -105,5 +107,15 @@ export class ExperienceComponent implements OnInit, AfterViewInit, OnDestroy {
 
   getSkillColor(skill: string): string {
     return this.utilService.getIconColorForSkill(skill);
+  }
+
+  /** Role part of "Role ― Company, City". */
+  role(exp: Experience): string {
+    return exp.title.split('―')[0].trim();
+  }
+
+  /** Company/location part of "Role ― Company, City". */
+  place(exp: Experience): string {
+    return exp.title.split('―')[1]?.trim() ?? exp.company;
   }
 }

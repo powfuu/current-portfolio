@@ -1,0 +1,26 @@
+@if (open) {
+  <div class="chat-scrim" aria-hidden="true" (click)="toggle()"></div>
+  <div class="chat-panel" role="dialog" aria-modal="false" aria-label="everit.ai" data-lenis-prevent>
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <header class="panel-head">
+      <span class="chat-orb" aria-hidden="true"></span>
+      <div>
+        <p class="panel-title">everit<span>.ai</span></p>
+        <p class="panel-sub"><i aria-hidden="true"></i> online</p>
+      </div>
+      <button type="button" class="panel-close" aria-label="Close" (click)="toggle()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </header>
+    <app-chat-thread [compact]="true"></app-chat-thread>
+  </div>
+}
+<button type="button" class="chat-launcher" [class.is-open]="open" [attr.aria-expanded]="open"
+  aria-label="everit.ai" (click)="toggle()">
+  <span class="chat-orb" aria-hidden="true"></span>
+  @if (open) {
+    <svg class="launcher-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  }
+</button>

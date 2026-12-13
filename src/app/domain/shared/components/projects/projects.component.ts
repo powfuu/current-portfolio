@@ -86,23 +86,38 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     this.ctx?.revert();
   }
 
+  /** One entrance. Cards are already hidden (.is-pending), so this only plays forward. */
+  private reveal(g: { fromTo: Function }, els: ArrayLike<Element>): void {
+    const fresh = Array.from(els).filter(el => !el.hasAttribute('data-revealed'));
+    if (!fresh.length) return;
+    fresh.forEach(el => {
+      el.setAttribute('data-revealed', '');
+      el.classList.remove('is-pending');
+    });
+    g.fromTo(fresh,
+      { autoAlpha: 0, y: 16 },
+      {
+        autoAlpha: 1, y: 0,
+        stagger: 0.05, duration: 0.6, ease: 'power3.out', overwrite: 'auto',
+        clearProps: 'opacity,visibility,transform',
+      });
+  }
+
   /** Scroll-driven card entrance. clearProps hands `transform` back to the tilt directive. */
   private scheduleEntrance(): void {
     this.ctx?.revert();
     this.ctx = undefined;
     cancelAnimationFrame(this.rafId);
     this.rafId = requestAnimationFrame(() => {
+      if (this.destroyed || this.motion.mode() === 'reduced') return;
       const root = this.host.nativeElement;
+      const cards = root.querySelectorAll('.project-card');
+      if (!cards.length) return;
       this.ctx = this.motion.context(g => {
-        if (!root.querySelector('.project-card')) return;
-        ScrollTrigger.batch(root.querySelectorAll('.project-card'), {
-          start: 'top 88%',
+        ScrollTrigger.batch(cards, {
+          start: 'top 90%',
           once: true,
-          onEnter: els =>
-            g.from(els, {
-              y: 70, opacity: 0, rotateX: 10, transformPerspective: 900,
-              stagger: 0.08, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity',
-            }),
+          onEnter: batch => this.reveal(g, batch),
         });
       }, root);
     });
@@ -122,18 +137,13 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     this.pageCtx?.revert();
     this.pageCtx = this.motion.context(g => {
       g.to(cards, {
-        opacity: 0, y: -20, stagger: 0.03, duration: 0.25,
+        autoAlpha: 0, y: -10, stagger: 0.02, duration: 0.2, ease: 'power2.in',
         // GSAP ticks outside the zone: re-enter it so the swap renders, then animate the NEW cards.
         onComplete: () => this.ngZone.run(() => {
           if (this.destroyed) return;
           swap();
-          this.cdr.detectChanges(); // render the new page synchronously, then animate its nodes
-          const root = this.host.nativeElement;
-          this.pageCtx = this.motion.context(g2 => {
-            g2.from(root.querySelectorAll('.project-card'), {
-              y: 30, opacity: 0, stagger: 0.05, duration: 0.6, clearProps: 'transform,opacity',
-            });
-          }, root);
+          this.cdr.detectChanges(); // new cards mount already hidden (.is-pending)
+          this.reveal(g, this.host.nativeElement.querySelectorAll('.project-card'));
         }),
       });
     }, this.host.nativeElement);

@@ -1,23 +1,16 @@
-<app-particles-background #particles></app-particles-background>
+<app-aurora-background></app-aurora-background>
 <app-custom-cursor></app-custom-cursor>
 <app-scroll-indicator></app-scroll-indicator>
-<div class="grain-overlay"></div>
-<div class="bgEffect"></div>
-<div class="dot-grid"></div>
-<div class="scroll-progress-bar" [style.width.%]="scrollProgress"></div>
+<div class="scroll-progress-bar" #progressBar></div>
 @if (!loadingScreen) {
-  <div class="fixed-container">
+  <div class="fixed-container" #controls>
     <app-language-selector></app-language-selector>
-    <button (click)="toggleTheme($event)" class="theme-toggle">
-      @if (theme === 'light') {
-        <span>
-          <i class="fa-solid fa-sun"></i>
-        </span>
-      }
+    <button type="button" class="theme-toggle" (click)="toggleTheme($event)"
+      [attr.aria-label]="theme === 'dark' ? 'Light theme' : 'Dark theme'">
       @if (theme === 'dark') {
-        <span>
-          <i class="fa-solid fa-moon"></i>
-        </span>
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      } @else {
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
       }
     </button>
   </div>

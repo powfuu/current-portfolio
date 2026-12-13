@@ -21,4 +21,14 @@ describe('AppComponent', () => {
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
+
+  // cv-visual-v2-AC-3
+  it('renders the aurora background instead of particles and dot grid', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('app-aurora-background')).not.toBeNull();
+    expect(el.querySelector('app-particles-background')).toBeNull();
+    expect(el.querySelector('.dot-grid')).toBeNull();
+  });
 });

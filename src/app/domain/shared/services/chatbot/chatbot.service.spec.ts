@@ -42,4 +42,39 @@ describe('ChatbotService', () => {
     expect(answer).toContain('Capitole');
     expect(answer).not.toContain('December 2022 – Present');
   });
+
+  it('answers a named portfolio project from its own description', () => {
+    const answer = service.getResponse('¿Qué es FramePrompt?');
+    expect(answer).toContain('FramePrompt');
+    expect(answer).toContain('YAML');
+    expect(answer).not.toContain('no está en el CV');
+  });
+
+  it('answers the current employer with the CV description, not a generic essay', () => {
+    const answer = service.getResponse('¿Qué haces en Capitole?');
+    expect(answer).toContain('Capitole');
+    expect(answer).toContain('Software Analyst');
+    expect(answer).toContain('requisitos');
+  });
+
+  it('deepens the previous topic when the user asks for more', () => {
+    service.getResponse('Háblame de ctxflow');
+    const more = service.getResponse('cuéntame más');
+    expect(more).toContain('ctxflow');
+    expect(more.length).toBeGreaterThan(80);
+  });
+
+  it('answers the topic when the question starts with a greeting', () => {
+    const answer = service.getResponse('hola que IA utilizas');
+    expect(answer).toContain('Claude');
+    expect(answer).not.toContain('Qué te gustaría saber');
+  });
+
+  it('still greets when the message is only hello', () => {
+    expect(service.getResponse('hola')).toContain('IA de Everit');
+  });
+
+  it('does not invent an answer outside the CV', () => {
+    expect(service.getResponse('¿Cuál es su comida favorita?')).toContain('no está en el CV');
+  });
 });

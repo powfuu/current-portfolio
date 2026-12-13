@@ -1,27 +1,53 @@
 [
   {
-    "title": "Software Analyst ― Capitole Consulting",
+    "title": "Software Analyst ― Capitole Consulting, Madrid",
+    "company": "Capitole Consulting",
+    "logo": "assets/companies/capitole.webp",
+    "brand": "#2a3cbf",
     "date": "ENERO 2027, ACTUALIDAD",
-    "description": "Trabajo como Software Analyst en Capitole Consulting, analizando requisitos de negocio y técnicos, traduciéndolos en especificaciones funcionales y técnicas claras y colaborando estrechamente con los equipos de desarrollo para diseñar, validar y entregar soluciones de software escalables, aportando mi experiencia frontend en cada etapa del ciclo de vida del producto.",
+    "description": "Trabajo como Software Analyst en Capitole Consulting, en Madrid. Analizo requisitos de negocio y técnicos y los convierto en especificaciones funcionales y técnicas que el equipo de desarrollo puede implementar sin ambigüedades. Participo en el diseño de la solución, reviso su viabilidad técnica y acompaño su validación hasta la entrega.\n\nMi experiencia previa como Frontend Lead me permite valorar el impacto de cada decisión en el producto final. En mi día a día utilizo asistentes de IA (Claude, Cursor, ChatGPT) para documentar, revisar código y agilizar tareas repetitivas, siempre con criterio y revisión propia.",
     "skills": [
-      "Análisis de software",
-      "Análisis funcional",
       "Angular",
+      "Angular Standalone",
+      "RxJs",
+      "NgRx (Redux)",
       "TypeScript",
+      "JavaScript",
+      "Git",
+      "Jasmine/Karma",
       "API REST",
+      "Ionic",
+      "Capacitor",
+      "Cordova",
+      "Stencil.js",
+      "JSON",
+      "HTML/CSS/SCSS",
+      "jQuery",
+      "React",
+      "Keycloak",
+      "Web Components",
       "Jira/Confluence",
       "SCRUM",
-      "Git"
+      "MySQL",
+      "Jenkins",
+      "Android",
+      "Ionic Trapeze",
+      "SOLID",
+      "iOS/Swift"
     ],
     "links": [
       {
-        "label": "Sobre la empresa",
-        "url": "https://www.capitole-consulting.com/"
+        "label": "Acerca de la empresa",
+        "url": "https://www.capitole-consulting.com/",
+        "iconUrl": "assets/companies/capitole.webp"
       }
     ]
   },
   {
     "title": "Frontend Developer & Frontend Lead ― Profile Software Services, Madrid",
+    "company": "Profile Software Services",
+    "logo": "assets/companies/profile.webp",
+    "brand": "#fbb800",
     "description": "Trabajé como Frontend Developer & Frontend Lead para el cliente Mutua Madrileña aplicando mis conocimientos en la implementación de soluciones tecnológicas de Front, instruyendo a mis compañeros, analizando las mejores tecnologías para nuestro día a día, manteniendo y mejorando la estabilidad de los proyectos a mi cargo (7 proyectos) y añadiendo nuevas funcionalidades.\n\nTambién lideré la arquitectura de diversos proyectos y realicé las migraciones y actualizaciones de las tecnologías necesarias (Angular, Capacitor, Cordova, Ionic, jQuery).",
     "skills": [
       "Angular",
@@ -68,6 +94,9 @@
   },
   {
     "title": "Frontend Developer ― NORU, Quito",
+    "company": "NORU",
+    "logo": "assets/companies/noru.webp",
+    "brand": "#2f6f6a",
     "description": "Me especialicé en el desarrollo y mantenimiento de funcionalidades esenciales para las aplicaciones de escritorio y móviles híbridas en NORU. Tuve un papel fundamental en la dirección de la arquitectura Frontend de las plataformas que desarrollamos, asegurando su robustez y escalabilidad.\n\nParticipé en la construcción tanto de la plataforma de presentación como de la plataforma interna de la empresa y sus web components. Esta última plataforma permitía a profesores y alumnos acceder a su propio portal para realizar actividades y evaluaciones relacionadas con las asignaturas asignadas.",
     "skills": [
       "React",
@@ -96,6 +125,10 @@
   },
   {
     "title": "Instructor de Desarrollo de Software Jr ― Genius Plus, Quito",
+    "company": "Genius Plus",
+    "logo": "assets/companies/genius-plus.webp",
+    "logoCover": true,
+    "brand": "#f26a1b",
     "description": "Enseñé como profesor de desarrollo web Jr a principiantes, proporcionando una introducción completa de los fundamentos del desarrollo web y guiando a los estudiantes desde sus primeros pasos en esta área hasta conocer algún framework o tener los dominios básicos de una tecnología como React o Node.js con Express.js.",
     "skills": [
       "HTML/CSS/SCSS",
@@ -114,6 +147,9 @@
   },
   {
     "title": "Full Stack Developer ― Freelance & Personal Projects",
+    "company": "Freelance",
+    "icon": "ionLaptopOutline",
+    "brand": "#14b8a6",
     "description": "Aunque esto no es una experiencia en una empresa, me encantaría destacar que soy una persona apasionada por la informática y siempre me encuentro estudiando y realizando proyectos personales o para algún cliente privado que lo necesite, esto para mantenerme al día con las tecnologías modernas y siempre estar en constante movimiento.\n\nHe realizado alrededor de 50 proyectos a lo largo de los años, con un stack usual de Angular, React e Ionic (Capacitor o Cordova), y esto sin duda me ha hecho mejor desarrollador con el pasar del tiempo.",
     "skills": [
       "Angular",

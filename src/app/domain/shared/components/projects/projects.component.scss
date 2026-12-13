@@ -23,9 +23,9 @@
   border-radius: 14px;
   cursor: pointer;
   overflow: hidden;
-  border: 1px solid rgba(var(--primary-rgb), 0.08);
-  background: rgba(var(--primary-rgb), 0.02);
-  transition: opacity 0.45s, border-color 0.45s, box-shadow 0.45s;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  transition: border-color 0.45s, box-shadow 0.45s; // no opacity/transform: GSAP owns those
   display: flex;
   flex-direction: column;
   outline: none;
@@ -36,16 +36,17 @@
   }
 }
 
+// Hidden until the single reveal. Without this, GSAP from() paints the cards, hides them, then plays.
+:host-context(.motion-ready) .project-card.is-pending {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
 // ─── Hover: dim siblings (transform is owned by the tilt directive) ──────────
 
 @media (hover: hover) and (min-width: 600px) {
-  .projects-grid:hover .project-card {
-    opacity: 0.45;
-  }
-
-  .projects-grid:hover .project-card:hover,
-  .projects-grid:hover .project-card:focus-visible {
-    opacity: 1;
+  .project-card:hover,
+  .project-card:focus-visible {
     border-color: rgba(var(--primary-rgb), 0.25);
     box-shadow:
       0 20px 60px rgba(0, 0, 0, 0.3),
@@ -262,10 +263,16 @@
   gap: 6px;
   margin-top: 40px;
 
-  @media (max-width: 359px) {
+  // 8 controls (prev, 6 pages, next) must fit one row on phones
+  @media (max-width: 600px) {
     gap: 4px;
+    flex-wrap: nowrap;
 
-    .page-btn, .page-ellipsis { width: 34px; height: 34px; }
+    .page-btn, .page-ellipsis { width: 36px; height: 36px; }
+  }
+
+  @media (max-width: 359px) {
+    .page-btn, .page-ellipsis { width: 32px; height: 32px; }
   }
 }
 

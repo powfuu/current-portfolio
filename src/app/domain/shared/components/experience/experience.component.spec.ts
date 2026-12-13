@@ -11,7 +11,19 @@ import { ModalService } from '../../services/modal/modal.service';
 import { Experience } from '../../models/experience.model';
 
 const items = [0, 1, 2, 3, 4].map(
-  i => ({ title: `T${i}`, date: `D${i}`, description: 'd', skills: ['Angular'] }) as Experience
+  i =>
+    ({
+      title: `T${i}`,
+      company: `C${i}`,
+      date: `D${i}`,
+      description: 'd',
+      skills: ['Angular'],
+      ...(i < 2
+        ? { logo: `assets/companies/c${i}.webp`, brand: '#123456', logoCover: i === 1 }
+        : i === 3
+          ? { icon: 'ionLaptopOutline' }
+          : { monogram: `M${i}` }),
+    }) as Experience
 );
 
 describe('ExperienceComponent', () => {
@@ -54,6 +66,25 @@ describe('ExperienceComponent', () => {
     expect(li[0].classList).toContain('is-current');
     expect(li[0].querySelector('.current-badge')?.textContent?.trim()).toBe('Actual');
     expect(li[1].querySelector('.current-badge')).toBeNull();
+  });
+
+  // cv-visual-v2-AC-4
+  it('renders a company logo with alt, or a monogram when no logo', () => {
+    const li = (fixture.nativeElement as HTMLElement).querySelectorAll('.timeline-item');
+    const logo = li[0].querySelector('img.company-logo') as HTMLImageElement;
+    expect(logo.getAttribute('src')).toBe('assets/companies/c0.webp');
+    expect(logo.alt).toBe('C0');
+    expect(li[2].querySelector('img.company-logo')).toBeNull();
+    expect(li[2].querySelector('.company-monogram')?.textContent?.trim()).toBe('M2');
+  });
+
+  // cv-visual-v2-AC-4
+  it('fills the tile for cover logos and renders an icon when given one', () => {
+    const li = (fixture.nativeElement as HTMLElement).querySelectorAll('.timeline-item');
+    expect(li[0].querySelector('.company-tile')?.classList).not.toContain('is-cover');
+    expect(li[1].querySelector('.company-tile')?.classList).toContain('is-cover');
+    expect(li[3].querySelector('ng-icon.company-icon')).not.toBeNull();
+    expect(li[3].querySelector('.company-monogram')).toBeNull();
   });
 
   it('opens modal on Enter', () => {

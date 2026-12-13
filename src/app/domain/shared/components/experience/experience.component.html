@@ -6,19 +6,34 @@
       @for (exp of experience; track $index) {
         <li class="timeline-item" [class.is-current]="$first">
           <span class="node" aria-hidden="true"></span>
-          <div class="card glass-hover gradient-border" role="button" tabindex="0" [attr.aria-label]="exp.title"
-            appTiltOnHover [tiltIntensity]="4" [tiltScale]="1.02"
+          <div class="card spotlight" role="button" tabindex="0" [attr.aria-label]="exp.title"
+            appTiltOnHover [tiltIntensity]="2" [tiltScale]="1"
             (click)="openExperienceModal(exp)"
             (keydown.enter)="onCardKey($event, exp)"
             (keydown.space)="onCardKey($event, exp)">
-            <div class="date-content">
-              <p>{{exp.date}}</p>
-              @if ($first) {
-                <span class="current-badge">{{ (ui$ | async)?.current }}</span>
-              }
+            <div class="card-head">
+              <div class="company-tile" [class.is-monogram]="!exp.logo" [class.is-cover]="exp.logoCover"
+                [style.--brand]="exp.brand || null">
+                @if (exp.logo) {
+                  <img class="company-logo" [src]="exp.logo" [alt]="exp.company" width="40" height="40" loading="lazy" decoding="async" />
+                } @else if (exp.icon) {
+                  <ng-icon class="company-icon" [name]="exp.icon" aria-hidden="true"></ng-icon>
+                } @else {
+                  <span class="company-monogram" aria-hidden="true">{{ exp.monogram }}</span>
+                }
+              </div>
+              <div class="head-text">
+                <p class="title">{{ role(exp) }}</p>
+                <p class="company">{{ place(exp) }}</p>
+              </div>
+              <div class="date-content">
+                <p>{{ exp.date }}</p>
+                @if ($first) {
+                  <span class="current-badge"><i aria-hidden="true"></i>{{ (ui$ | async)?.current }}</span>
+                }
+              </div>
             </div>
             <div class="content">
-              <p class="title">{{exp.title}}</p>
               <p class="description">{{exp.description}}</p>
               <div class="skills-content">
                 @for (skill of exp.skills; track $index) {

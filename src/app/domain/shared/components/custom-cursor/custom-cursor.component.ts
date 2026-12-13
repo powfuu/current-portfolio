@@ -39,13 +39,15 @@ import { isPlatformBrowser } from '@angular/common';
       border-radius: 50%;
       background: var(--green, #64ffdb);
       pointer-events: none !important;
-      will-change: transform, opacity;
+      left: -3px;
+      top: -3px;
+      will-change: transform;
     }
 
     .cursor-dot {
       position: fixed;
       pointer-events: none !important;
-      will-change: left, top;
+      will-change: transform;
       top: 0;
       left: 0;
     }
@@ -149,7 +151,7 @@ export class CustomCursorComponent implements AfterViewInit, OnDestroy {
   @ViewChild('cursorRing') ringRef!: ElementRef<HTMLElement>;
   @ViewChild('trailWrap') trailWrapRef!: ElementRef<HTMLElement>;
 
-  private readonly TRAIL_LENGTH = 16;
+  private readonly TRAIL_LENGTH = 8;
   private trailDots: HTMLElement[] = [];
   private positions: { x: number; y: number }[] = [];
 
@@ -190,6 +192,7 @@ export class CustomCursorComponent implements AfterViewInit, OnDestroy {
         this.mouseY = e.clientY;
         this.positions.unshift({ x: e.clientX, y: e.clientY });
         if (this.positions.length > this.TRAIL_LENGTH) this.positions.pop();
+        this.wake();
 
         const target = e.target as HTMLElement;
         const hoverable = target.closest(
@@ -225,8 +228,13 @@ export class CustomCursorComponent implements AfterViewInit, OnDestroy {
         () => document.removeEventListener('mouseleave', onLeave),
       );
 
-      this.rafId = requestAnimationFrame(() => this.renderLoop());
+      this.wake();
     });
+  }
+
+  /** Loop runs only while the cursor or its trail is moving. */
+  private wake(): void {
+    if (!this.rafId) this.rafId = requestAnimationFrame(() => this.renderLoop());
   }
 
   private trailMaxOpacity(): number {
@@ -239,8 +247,7 @@ export class CustomCursorComponent implements AfterViewInit, OnDestroy {
       const el = document.createElement('div');
       el.className = 'trail-dot';
       el.style.opacity = String((1 - i / this.TRAIL_LENGTH) * this.trailMaxOpacity());
-      el.style.left = '-200px';
-      el.style.top = '-200px';
+      el.style.transform = 'translate3d(-200px, -200px, 0)';
       wrap.appendChild(el);
       return el;
     });
@@ -261,8 +268,7 @@ export class CustomCursorComponent implements AfterViewInit, OnDestroy {
 
     const dot = this.dotRef.nativeElement;
     // dot wrapper at exact mouse pos — zero lag on center
-    dot.style.left = this.mouseX + 'px';
-    dot.style.top = this.mouseY + 'px';
+    dot.style.transform = `translate3d(${this.mouseX}px, ${this.mouseY}px, 0)`;
     // ring offset = difference between ring lerp pos and mouse pos
     const ring = this.ringRef.nativeElement;
     ring.style.transform = `translate(calc(-50% + ${this.ringX - this.mouseX}px), calc(-50% + ${this.ringY - this.mouseY}px))`;
@@ -270,12 +276,18 @@ export class CustomCursorComponent implements AfterViewInit, OnDestroy {
     for (let i = 0; i < this.trailDots.length; i++) {
       const p = this.positions[i];
       if (p) {
-        this.trailDots[i].style.left = p.x + 'px';
-        this.trailDots[i].style.top = p.y + 'px';
+        this.trailDots[i].style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
       }
     }
 
-    this.rafId = requestAnimationFrame(() => this.renderLoop());
+    // collapse the trail toward the pointer; stop once everything has settled
+    this.positions.unshift({ x: this.mouseX, y: this.mouseY });
+    this.positions.pop();
+    const tail = this.positions[this.positions.length - 1];
+    const settled =
+      Math.abs(this.ringX - this.mouseX) + Math.abs(this.ringY - this.mouseY) < 0.5 &&
+      (!tail || Math.abs(tail.x - this.mouseX) + Math.abs(tail.y - this.mouseY) < 0.5);
+    this.rafId = settled ? 0 : requestAnimationFrame(() => this.renderLoop());
   }
 
   ngOnDestroy(): void {

@@ -1,10 +1,8 @@
 <div class="language-widget">
-  <div class="flag-display">
-    <img [src]="'assets/flags/' + currentLang + '.jpg'" [alt]="currentLang" class="current-flag-img">
-  </div>
-
   <div class="dropdown-container">
-    <div class="pill-trigger" (click)="toggleDropdown($event)">
+    <div class="pill-trigger" role="button" tabindex="0" aria-haspopup="listbox" [attr.aria-expanded]="isOpen"
+      (click)="toggleDropdown($event)" (keydown.enter)="toggleDropdown($event)">
+      <img [src]="'assets/flags/' + currentLang + '.jpg'" [alt]="currentLang" class="current-flag-img">
       <span class="current-code">{{ currentLang }}</span>
       <ng-icon name="ionChevronDown" class="chevron" [@rotateChevron]="isOpen ? 'rotated' : 'default'"></ng-icon>
     </div>

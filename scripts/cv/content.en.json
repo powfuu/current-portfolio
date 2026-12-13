@@ -1,24 +1,55 @@
 {
-  "headers": { "profile": "PROFILE", "experience": "EXPERIENCE", "contact": "CONTACT", "links": "LINKS", "skills": "SKILLS", "education": "EDUCATION" },
+  "headers": {
+    "profile": "PROFILE",
+    "experience": "EXPERIENCE",
+    "contact": "CONTACT",
+    "links": "LINKS",
+    "skills": "SKILLS",
+    "education": "EDUCATION"
+  },
   "subtitle": "FRONTEND ENGINEER",
-  "profile": "Frontend Engineer with around 6 years of experience developing web and hybrid mobile applications. Specialized in Angular, RxJs, JavaScript, TypeScript, React, Ionic, Capacitor, Cordova and NgRx (Redux). Extensive experience with Agile methodologies (SCRUM) and solid skills in project management, testing (TDD) and continuous integration (CI/CD with Jenkins). Proficient with management tools such as Jira and Confluence. English level B1. Fully self-taught and passionate about facing new challenges and solving problems creatively. Quick to adapt to new technologies and environments.",
+  "profile": "Frontend Engineer with around 6 years of experience developing web and hybrid mobile applications. Specialized in Angular, RxJs, JavaScript, TypeScript, React, Ionic, Capacitor, Cordova and NgRx (Redux). Extensive experience with Agile methodologies (SCRUM) and solid skills in project management, testing (TDD) and continuous integration (CI/CD with Jenkins). Proficient with management tools such as Jira and Confluence. Professional use of AI as a development companion (Claude Code, Cursor, ChatGPT, Gemini, agents and MCP) to be more productive without losing quality. English level B1. Fully self-taught and passionate about facing new challenges and solving problems creatively. Quick to adapt to new technologies and environments.",
   "skillApiRest": "REST API",
   "experience": [
-    { "title": "Software Analyst, Capitole Consulting", "date": "JANUARY 2027 — PRESENT",
-      "body": "I work as a Software Analyst at Capitole Consulting, analyzing business and technical requirements, translating them into clear functional and technical specifications, and working closely with development teams to design, validate and deliver scalable software solutions, bringing my frontend background to every stage of the product lifecycle.",
-      "stackLabel": "Stack:", "stack": "Software Analysis, Functional Analysis, Angular, TypeScript, REST API, Jira/Confluence, SCRUM, Git" },
-    { "title": "Frontend Developer & Frontend Lead, Profile Software Services, Madrid", "date": "DECEMBER 2022 — DECEMBER 2026",
+    {
+      "title": "Software Analyst, Capitole Consulting, Madrid",
+      "date": "JANUARY 2027 — PRESENT",
+      "body": "I work as a Software Analyst at Capitole Consulting in Madrid. I analyze business and technical requirements and turn them into functional and technical specifications the development team can implement without ambiguity. I take part in solution design, review its technical feasibility and follow its validation through to delivery. My background as a Frontend Lead helps me weigh the impact of each decision on the final product. Day to day I use AI assistants (Claude, Cursor, ChatGPT) to document, review code and speed up repetitive tasks, always with my own judgment and review.",
+      "stackLabel": "Stack:",
+      "stack": "Angular, Angular Standalone, RxJs, NgRx (Redux), TypeScript, JavaScript, Git, Jasmine/Karma, REST API, Ionic, Capacitor, Cordova, Stencil.js, JSON, HTML/CSS/SCSS, jQuery, React, Keycloak, Web Components, Jira/Confluence, SCRUM, MySQL, Jenkins, Android, Ionic Trapeze, SOLID, iOS/Swift"
+    },
+    {
+      "title": "Frontend Developer & Frontend Lead, Profile Software Services, Madrid",
+      "date": "DECEMBER 2022 — DECEMBER 2026",
       "body": "I worked as a Frontend Developer & Frontend Lead for the Mutua Madrileña client, applying my knowledge to implement frontend technology solutions, mentoring my teammates, evaluating the best technologies for our day-to-day work, maintaining and improving the stability of the projects in my charge (7 projects) and adding new features. I also led the architecture of several projects and carried out the necessary technology migrations and upgrades (Angular, Capacitor, Cordova, Ionic, jQuery).",
-      "stackLabel": "Stack:", "stack": "Angular, Angular Standalone, RxJs, NgRx (Redux), TypeScript, JavaScript, Git, Jasmine/Karma, REST API, Ionic, Capacitor, Cordova, Stencil.js, JSON, HTML/CSS/SCSS, jQuery, React, Keycloak, Web Components, Jira/Confluence, SCRUM, MySQL, Jenkins, Android, Ionic Trapeze, SOLID, iOS/Swift" },
-    { "title": "Frontend Developer, NORU, Quito", "date": "AUGUST 2019 — SEPTEMBER 2022",
+      "stackLabel": "Stack:",
+      "stack": "Angular, Angular Standalone, RxJs, NgRx (Redux), TypeScript, JavaScript, Git, Jasmine/Karma, REST API, Ionic, Capacitor, Cordova, Stencil.js, JSON, HTML/CSS/SCSS, jQuery, React, Keycloak, Web Components, Jira/Confluence, SCRUM, MySQL, Jenkins, Android, Ionic Trapeze, SOLID, iOS/Swift"
+    },
+    {
+      "title": "Frontend Developer, NORU, Quito",
+      "date": "AUGUST 2019 — SEPTEMBER 2022",
       "body": "I specialized in developing and maintaining essential features for NORU's desktop and hybrid mobile applications. I played a key role in steering the frontend architecture of the platforms we built, ensuring their robustness and scalability. I took part in building both the presentation platform and the company's internal platform and its web components. The latter allowed teachers and students to access their own portal to carry out activities and assessments related to their assigned subjects.",
-      "stackLabel": "Stack:", "stack": "React, Jest, Styled Components, Angular, Angular Material, PrimeNG, Bootstrap, RxJs, NgRx (Redux), TypeScript, JavaScript, Design Patterns, Git, Jasmine/Karma, Web Components, Ionic, REST API, Cordova, MySQL, HTML/CSS/SCSS, e2e & Cypress, SCRUM" },
-    { "title": "Software Development Instructor Jr, Genius Plus, Quito", "date": "FEBRUARY 2019 — JULY 2019",
+      "stackLabel": "Stack:",
+      "stack": "React, Jest, Styled Components, Angular, Angular Material, PrimeNG, Bootstrap, RxJs, NgRx (Redux), TypeScript, JavaScript, Design Patterns, Git, Jasmine/Karma, Web Components, Ionic, REST API, Cordova, MySQL, HTML/CSS/SCSS, e2e & Cypress, SCRUM"
+    },
+    {
+      "title": "Software Development Instructor Jr, Genius Plus, Quito",
+      "date": "FEBRUARY 2019 — JULY 2019",
       "body": "I taught web development to beginners as a junior instructor, providing a complete introduction to the fundamentals of web development and guiding students from their first steps in the field to getting to know a framework or mastering the basics of a technology such as React or Node.js with Express.js.",
-      "stackLabel": "Stack:", "stack": "HTML/CSS/SCSS, JavaScript, jQuery, Angular, Bootstrap, React, React Hooks, Node.js, Express.js, REST API, JSON" },
-    { "title": "Full Stack Developer, Freelance & Personal Projects", "date": "JANUARY 2016 — PRESENT",
+      "stackLabel": "Stack:",
+      "stack": "HTML/CSS/SCSS, JavaScript, jQuery, Angular, Bootstrap, React, React Hooks, Node.js, Express.js, REST API, JSON"
+    },
+    {
+      "title": "Full Stack Developer, Freelance & Personal Projects",
+      "date": "JANUARY 2016 — PRESENT",
       "body": "Although this is not experience at a company, I would like to highlight that I am passionate about computing and am always studying and working on personal projects, or for private clients who need them, to stay up to date with modern technologies and keep constantly moving. I have completed around 50 projects over the years, with a usual stack of Angular, React and Ionic (Capacitor or Cordova), and this has undoubtedly made me a better developer over time.",
-      "stackLabel": "Stack:", "stack": "Angular, Angular Standalone, RxJs, NgRx (Redux), Open AI (Artificial Intelligence) GPT 3+, DALL-E, TypeScript, JavaScript, Git, Jasmine/Karma, Bootstrap, Design Patterns, REST API, Ionic, Capacitor, Cordova, Stencil.js, JSON, HTML/CSS/SCSS, jQuery, React, Keycloak, Web Components, Jira/Confluence, SCRUM, MySQL, Jenkins, Android, Ionic Trapeze, iOS/Swift" }
+      "stackLabel": "Stack:",
+      "stack": "Angular, Angular Standalone, RxJs, NgRx (Redux), Open AI (Artificial Intelligence) GPT 3+, DALL-E, TypeScript, JavaScript, Git, Jasmine/Karma, Bootstrap, Design Patterns, REST API, Ionic, Capacitor, Cordova, Stencil.js, JSON, HTML/CSS/SCSS, jQuery, React, Keycloak, Web Components, Jira/Confluence, SCRUM, MySQL, Jenkins, Android, Ionic Trapeze, iOS/Swift"
+    }
   ],
-  "education": ["Computer Engineering Degree", "Course & Master Certifications", "Self-taught Education"]
+  "education": [
+    "Computer Engineering Degree",
+    "Course & Master Certifications",
+    "Self-taught Education"
+  ]
 }

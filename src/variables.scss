@@ -38,7 +38,7 @@
   --gradient-border: conic-gradient(from var(--angle, 0deg), var(--cyan), var(--green), var(--blue), var(--cyan));
 
   .dark {
-    --navy: #0f1729;
+    --navy: #060914;
     --navy-shadow-dark: #09142eeb;
     --light-navy: #082a69;
     --dark-slate: #495670;
@@ -51,11 +51,35 @@
     --primary-rgb: 100, 255, 219;
     --primary-rgb-glow: 100, 255, 219;
     --green-tint: rgba(100, 255, 219, 0.14);
-    --green-tint-opaque: rgba(29, 53, 94, 0.5);
-    --green-tint-opaque-semi: rgba(29, 53, 94, 0.75);
-    --glass-bg: rgba(15, 23, 42, 0.6);
+    --green-tint-opaque: #1a2744;
+    --green-tint-opaque-semi: #1e2d4d;
+    --glass-bg: #12182c;
     --glass-border: rgba(100, 255, 219, 0.08);
     --glass-highlight: rgba(255, 255, 255, 0.03);
+    --aurora-base: radial-gradient(ellipse at 50% -20%, #0d1530 0%, #060914 55%, #04060d 100%);
+    --aurora-1: #14b8a6;
+    --aurora-2: #6366f1;
+    --aurora-3: #0ea5e9;
+    --aurora-4: #c026d3;
+    --aurora-opacity: 0.42;
+    --aurora-blend: screen;
+    --aurora-line: rgba(148, 163, 184, 0.06);
+    --aurora-vignette: rgba(2, 4, 10, 0.72);
+    --spotlight: rgba(100, 255, 218, 0.09);
+    --grain-opacity: 0.035;
+    --surface: #12182c;
+    --surface-strong: #171e36;
+    // floating UI (chat panel, pickers): same blue-navy as the cards, lifted off the page
+    // same dark glass as the cards (.spotlight); panel kept near-opaque so text behind it never bleeds through
+    --surface-raised: linear-gradient(180deg, var(--surface-strong), var(--surface));
+    --surface-raised-hover: linear-gradient(180deg, #1c2440, #171e36);
+    --surface-panel: linear-gradient(180deg, #141b34, #10162a);
+    --stroke: rgba(148, 163, 184, 0.12);
+    --stroke-strong: rgba(148, 163, 184, 0.22);
+    --accent-violet: #818cf8;
+    --accent-pink: #e879f9;
+    --spot-card: rgba(100, 255, 218, 0.12);
+    --shadow-elevated: 0 24px 60px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(148, 163, 184, 0.08);
   }
 
   .light {
@@ -72,11 +96,33 @@
     --primary-rgb: 13, 148, 136;
     --primary-rgb-glow: 13, 148, 136;
     --green-tint: rgba(13, 148, 136, 0.08);
-    --green-tint-opaque: rgba(13, 148, 136, 0.1);
-    --green-tint-opaque-semi: rgba(13, 148, 136, 0.15);
-    --glass-bg: rgba(255, 255, 255, 0.7);
+    --green-tint-opaque: #e7f6f4;
+    --green-tint-opaque-semi: #d7f1ee;
+    --glass-bg: #ffffff;
     --glass-border: rgba(0, 0, 0, 0.08);
     --glass-highlight: rgba(255, 255, 255, 0.9);
+    --aurora-base: radial-gradient(ellipse at 50% -20%, #ffffff 0%, #f1f5fb 55%, #e9eef7 100%);
+    --aurora-1: #5eead4;
+    --aurora-2: #a5b4fc;
+    --aurora-3: #7dd3fc;
+    --aurora-4: #f0abfc;
+    --aurora-opacity: 0.58;
+    --aurora-blend: multiply;
+    --aurora-line: rgba(15, 23, 42, 0.05);
+    --aurora-vignette: rgba(226, 232, 240, 0.42);
+    --spotlight: rgba(13, 148, 136, 0.08);
+    --grain-opacity: 0.025;
+    --surface: #ffffff;
+    --surface-strong: #ffffff;
+    --surface-raised: #ffffff;
+    --surface-raised-hover: #ffffff;
+    --surface-panel: linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%);
+    --stroke: rgba(15, 23, 42, 0.08);
+    --stroke-strong: rgba(15, 23, 42, 0.16);
+    --accent-violet: #6366f1;
+    --accent-pink: #c026d3;
+    --spot-card: rgba(13, 148, 136, 0.1);
+    --shadow-elevated: 0 24px 50px -24px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.06);
   }
 }
 

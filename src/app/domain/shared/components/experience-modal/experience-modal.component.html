@@ -11,7 +11,19 @@
 
       <div class="panel-inner" data-lenis-prevent>
         <div class="panel-header">
-          <span class="panel-date">{{experience.date}}</span>
+          <div class="panel-company">
+            <span class="company-tile" [class.is-monogram]="!experience.logo" [class.is-cover]="experience.logoCover"
+              [style.--brand]="experience.brand || null">
+              @if (experience.logo) {
+                <img class="company-logo" [src]="experience.logo" [alt]="experience.company" width="32" height="32" />
+              } @else if (experience.icon) {
+                <ng-icon class="company-icon" [name]="experience.icon" aria-hidden="true"></ng-icon>
+              } @else {
+                <span class="company-monogram" aria-hidden="true">{{ experience.monogram }}</span>
+              }
+            </span>
+            <span class="panel-date">{{experience.date}}</span>
+          </div>
           <h1 class="panel-title">{{experience.title}}</h1>
           <div class="title-underline"></div>
         </div>

@@ -8,6 +8,7 @@ import { ExperienceComponent } from '../../shared/components/experience/experien
 import { AsyncPipe } from '@angular/common';
 import { SidebarComponent } from '../../shared/components/sidebar/sidebar.component';
 import { AiChatbotComponent } from '../../shared/components/ai-chatbot/ai-chatbot.component';
+import { ChatLauncherComponent } from '../../shared/components/chat-launcher/chat-launcher.component';
 @Component({
   selector: 'app-base',
   templateUrl: './base.component.html',
@@ -19,6 +20,7 @@ import { AiChatbotComponent } from '../../shared/components/ai-chatbot/ai-chatbo
     ProjectsComponent,
     TechnologiesComponent,
     AiChatbotComponent,
+    ChatLauncherComponent,
     AsyncPipe
 ],
 })

@@ -12,4 +12,6 @@ export interface Technologies {
   src: string;
   id: number;
   category: TechCategory;
+  /** Single-colour logo drawn in black: inverted on the dark theme so it stays visible. */
+  mono?: boolean;
 }

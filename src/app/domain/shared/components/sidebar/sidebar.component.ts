@@ -1,8 +1,10 @@
 import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, effect, inject, untracked } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Observable, catchError, map, of, switchMap } from 'rxjs';
 import { TranslationService } from '../../services/translation/translation.service';
+import { PortfolioService } from '../../services/portfolio/portfolio.service';
+import { CurrentRole, toCurrentRole } from '../../models/current-role';
 import { NgIcon } from '@ng-icons/core';
 import { MotionService } from '../../services/motion/motion.service';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -29,6 +31,8 @@ export class SidebarComponent implements OnInit, AfterViewInit, OnDestroy {
     this.lastEpoch = e;
     untracked(() => this.restartMotion());
   });
+  private portfolio = inject(PortfolioService);
+  current$!: Observable<CurrentRole | null>;
   cvUrl$!: Observable<string>;
   activeSection: string = 'about';
   description$!: Observable<string>;
@@ -46,6 +50,14 @@ export class SidebarComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.cvUrl$ = this.translationService.getCvUrl();
+    this.current$ = this.translationService.getLang().pipe(
+      switchMap(lang =>
+        this.portfolio.getExperience().pipe(
+          map(list => (list.length ? toCurrentRole(list[0], lang) : null)),
+          catchError(() => of(null))
+        )
+      )
+    );
     this.description$ = this.translationService.getDescription();
     this.about$ = this.translationService.getAboutSideBar();
     this.experience$ = this.translationService.getExperience();

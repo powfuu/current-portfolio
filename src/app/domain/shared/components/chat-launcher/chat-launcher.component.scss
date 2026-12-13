@@ -10,20 +10,20 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   cursor: pointer;
   color: #fff;
   background: #0b1226; // opaque backing so the page never shows through the orb
-  box-shadow: 0 14px 34px -10px rgba(var(--primary-rgb), 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 28px -12px rgba(var(--primary-rgb), 0.4), 0 0 0 1px rgba(255, 255, 255, 0.12);
   animation: launcherIn 0.7s 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s;
 
   .chat-orb {
-    --orb: 52px;
+    --orb: 44px;
   }
 
   &:hover {
@@ -58,19 +58,24 @@
 .chat-panel {
   position: absolute;
   right: 0;
-  bottom: 66px;
+  bottom: 58px; // launcher (44px) + 14px gap
   width: min(380px, calc(100vw - 32px));
   height: min(560px, calc(100dvh - 200px));
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 16px;
-  border-radius: 24px;
+  border-radius: 14px;
   background: var(--surface-panel);
   border: 1px solid var(--stroke);
   box-shadow: var(--shadow-elevated), inset 0 1px 0 var(--glass-highlight);
   transform-origin: 100% 100%;
-  animation: panelIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: panelIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  &.is-closing {
+    pointer-events: none;
+    animation: panelOut 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
 
   app-chat-thread {
     flex: 1;
@@ -91,10 +96,8 @@
   font-weight: 700;
 
   span {
-    background: linear-gradient(120deg, #f472b6, #c084fc 55%, #818cf8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--slate);
+    font-weight: 500;
   }
 }
 
@@ -140,6 +143,18 @@
   from { opacity: 0; transform: translateY(16px) scale(0.92); }
 }
 
+@keyframes panelOut {
+  to { opacity: 0; transform: translateY(12px) scale(0.94); }
+}
+
+@keyframes sheetOut {
+  to { transform: translateY(100%); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
 @keyframes sheetIn {
   from { transform: translateY(100%); }
 }
@@ -157,11 +172,11 @@
   }
 
   .chat-launcher {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
 
     .chat-orb {
-      --orb: 48px;
+      --orb: 42px;
     }
 
     &.is-open {
@@ -177,6 +192,8 @@
     z-index: 80;
     background: rgba(2, 6, 23, 0.6);
     animation: fadeIn 0.3s ease both;
+
+    &.is-closing { animation: fadeOut 0.22s ease forwards; }
   }
 
   .chat-panel {
@@ -187,10 +204,12 @@
     width: auto;
     height: 82dvh;
     padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
-    border-radius: 26px 26px 0 0;
+    border-radius: 16px 16px 0 0;
     border-bottom: 0;
     z-index: 81;
     animation: sheetIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    &.is-closing { animation: sheetOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards; }
   }
 
   .sheet-handle {

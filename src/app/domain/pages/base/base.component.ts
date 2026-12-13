@@ -45,9 +45,9 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
       this.ctx = this.motion.context(gsap => {
         const wipe = (pre: Element) =>
           gsap.fromTo(pre,
-            { clipPath: 'inset(0 0 100% 0)', y: 30 },
-            { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 1.1, ease: 'expo.out',
-              scrollTrigger: { trigger: pre, start: 'top 85%', once: true } });
+            { clipPath: 'inset(0 0 100% 0)', y: 12 },
+            { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 0.9, ease: 'expo.out',
+              scrollTrigger: { trigger: pre, start: 'top 97%', once: true } });
         // about content renders async: wipe when the <pre> appears
         const content = this.host.nativeElement.querySelector('.about-content');
         if (!content) return;
@@ -59,8 +59,8 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
         check();
         this.mo = new MutationObserver(check);
         this.mo.observe(content, { childList: true });
-        gsap.to(content, { yPercent: -6, ease: 'none',
-          scrollTrigger: { trigger: content, start: 'top bottom', end: 'bottom top', scrub: true } });
+        // no scroll-scrubbed parallax here: a text block drifting against the scroll
+        // reads as jitter while reading.
       }, this.host.nativeElement);
     });
   }

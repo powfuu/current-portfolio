@@ -78,12 +78,12 @@ export class ExperienceComponent implements OnInit, AfterViewInit, OnDestroy {
         });
         if (card) {
           gsap.from(card, {
-            y: 40,
+            y: 16,
             opacity: 0,
-            duration: 0.8,
+            duration: 0.6,
             ease: 'expo.out',
             clearProps: 'transform,opacity', // hand the transform back to the tilt directive
-            scrollTrigger: { trigger: item, start: 'top 85%', once: true },
+            scrollTrigger: { trigger: item, start: 'top 97%', once: true },
           });
         }
       });

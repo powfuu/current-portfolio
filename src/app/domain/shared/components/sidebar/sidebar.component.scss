@@ -52,6 +52,142 @@ header {
     }
   }
 
+  // ===== Current position: same presentation as the loader, no chrome =====
+  .current {
+    --brand: var(--green);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 1rem;
+    text-decoration: none;
+
+    &:hover {
+      .current-logo {
+        transform: rotate(-6deg) scale(1.06);
+        box-shadow: 0 8px 20px -6px var(--brand), inset 0 1px 0 #fff;
+      }
+
+      .current-role > span { color: var(--white); }
+
+      .current-arrow {
+        width: 14px;
+        margin-left: 0;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+  }
+
+  .current-logo {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(145deg, #fff, #e2e8f0);
+    box-shadow: 0 6px 16px -6px var(--brand), inset 0 1px 0 #fff;
+    transition: box-shadow 0.4s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    &.is-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .current-mono {
+    font-weight: 700;
+    color: #0b1020;
+  }
+
+  .current-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  // each line rises out of its own clip, like in the loader
+  .current-label,
+  .current-role {
+    overflow: hidden;
+    padding-bottom: 2px;
+    margin-bottom: -2px;
+
+    > span { display: block; }
+  }
+
+  .current-label > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 500 9.5px / 1.2 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+
+    i {
+      position: relative;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: var(--green);
+        animation: currentPing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+    }
+  }
+
+  .current-role > span {
+    font: 500 12.5px / 1.25 var(--font-sans);
+    color: var(--light-slate);
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+
+  .current-at {
+    color: var(--slate);
+    font-weight: 400;
+  }
+
+  .current-arrow {
+    flex: none;
+    align-self: flex-end;
+    width: 0;
+    height: 14px;
+    margin-left: -10px;
+    opacity: 0;
+    transform: translateX(-6px);
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: width 0.4s var(--ease), margin 0.4s var(--ease), opacity 0.3s, transform 0.4s var(--ease);
+  }
+
   p {
     font-size: var(--fz-xxs);
     color: var(--slate);
@@ -120,15 +256,18 @@ ul li:hover,
 a:focus-visible,
 footer {
   display: flex;
-  margin-top: 32px;
+  margin-top: 4px;
   align-items: center;
-  gap: 15px;
+  gap: 8px;
 
   .social-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    line-height: 0;
     border-radius: 50%;
     transition: background 0.4s, box-shadow 0.4s;
 
@@ -143,9 +282,10 @@ footer {
     }
 
     ng-icon {
+      display: block;
       transition: color 0.4s;
       color: var(--slate);
-      font-size: 26px;
+      font-size: 20px;
     }
 
     &:hover ng-icon,
@@ -155,7 +295,7 @@ footer {
   }
 
   #cv ng-icon {
-    font-size: 29px;
+    font-size: 20px;
   }
 }
 
@@ -433,4 +573,35 @@ footer {
       color: var(--green);
     }
   }
+}
+
+@keyframes currentPing {
+  75%, 100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+// ===== Current position entrance: plays once the intro has handed over,
+// staggered after the name and title (mirrors the loader presentation) =====
+:host-context(html[data-intro='done']) {
+  .current-logo {
+    animation: currentLogoIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s backwards;
+  }
+
+  .current-label > span {
+    animation: currentRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
+  }
+
+  .current-role > span {
+    animation: currentRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.52s backwards;
+  }
+}
+
+@keyframes currentLogoIn {
+  from { opacity: 0; transform: scale(0.5) rotate(-14deg); }
+}
+
+@keyframes currentRise {
+  from { transform: translateY(110%); }
 }

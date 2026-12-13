@@ -20,7 +20,7 @@ describe('MotionService', () => {
 
   afterEach(() => {
     service?.ngOnDestroy();
-    html.classList.remove('modal-open', 'motion-ready', 'lenis');
+    html.classList.remove('modal-open', 'motion-ready', 'lenis', 'wheel-scrolling');
   });
 
   it('ignores the OS reduced-motion preference: animations always run', () => {
@@ -33,6 +33,31 @@ describe('MotionService', () => {
     const ctx = service.context(fn);
     expect(fn).toHaveBeenCalled();
     expect(() => ctx.revert()).not.toThrow();
+  });
+
+  it('turns hover off while the wheel scrolls and back on with the first real mouse move', () => {
+    mockMatchMedia(false, false);
+    create();
+    service.init();
+    window.dispatchEvent(new WheelEvent('wheel', { deltaY: 100 }));
+    expect(html.classList.contains('wheel-scrolling')).toBeTrue();
+    // synthetic move fired by the browser after a scroll: no movement → stays off
+    window.dispatchEvent(new MouseEvent('mousemove', { movementX: 0, movementY: 0 }));
+    expect(html.classList.contains('wheel-scrolling')).toBeTrue();
+    window.dispatchEvent(new MouseEvent('mousemove', { movementX: 3, movementY: 1 }));
+    expect(html.classList.contains('wheel-scrolling')).toBeFalse();
+  });
+
+  it('keeps hover on when the wheel scrolls an inner scroller (chat log)', () => {
+    mockMatchMedia(false, false);
+    create();
+    service.init();
+    const log = document.createElement('div');
+    log.setAttribute('data-lenis-prevent', '');
+    document.body.appendChild(log);
+    log.dispatchEvent(new WheelEvent('wheel', { deltaY: 100, bubbles: true }));
+    expect(html.classList.contains('wheel-scrolling')).toBeFalse();
+    log.remove();
   });
 
   it('before init the mode is reduced and context does not run setup', () => {

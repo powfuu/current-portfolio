@@ -52,7 +52,7 @@ export function norm(input: string): string {
 }
 
 function shortName(title: string): string {
-  return title.split(/\s+[—–-]\s+/)[0].replace(/^@/, '').trim();
+  return title.split(/\s+[―—–-]\s+/)[0].replace(/^@/, '').trim();
 }
 
 function paras(text: string): string[] {

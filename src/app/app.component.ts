@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { TranslationService } from './domain/shared/services/translation/translation.service';
@@ -10,6 +10,7 @@ import { LanguageSelectorComponent } from './domain/shared/components/language-s
 import { AuroraBackgroundComponent } from './domain/shared/components/aurora-background/aurora-background.component';
 import { CustomCursorComponent } from './domain/shared/components/custom-cursor/custom-cursor.component';
 import { ScrollIndicatorComponent } from './domain/shared/components/scroll-indicator/scroll-indicator.component';
+import { IntroLoaderComponent } from './domain/shared/components/intro-loader/intro-loader.component';
 
 @Component({
     selector: 'app-root',
@@ -23,12 +24,14 @@ import { ScrollIndicatorComponent } from './domain/shared/components/scroll-indi
     AuroraBackgroundComponent,
     CustomCursorComponent,
     ScrollIndicatorComponent,
+    IntroLoaderComponent,
 ],
 })
 export class AppComponent implements OnInit, AfterViewInit {
   langState: string = 'es';
   theme: string = 'dark';
   loadingScreen: boolean = true;
+  showIntro: boolean = true;
   @ViewChild('progressBar', { static: true }) progressBar!: ElementRef<HTMLElement>;
   @ViewChild('controls') controls?: ElementRef<HTMLElement>;
 
@@ -36,7 +39,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     private ngZone: NgZone,
     private translationService: TranslationService,
     private utilService: UtilService,
-    private motion: MotionService
+    private motion: MotionService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
@@ -44,7 +48,6 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.initTheme();
     this.initLang();
     this.applyTheme(this.theme);
-    this.manageTimers();
     this.refreshTranslations();
   }
 
@@ -100,26 +103,30 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.utilService.setLang(this.langState as 'es' | 'en');
   }
 
-  manageTimers(): void {
-    setTimeout(() => {
-      document.querySelector('.logo')?.classList.add('finished');
-    }, 1570);
-    setTimeout(() => {
-      this.loadingScreen = false;
-      this.motion.init();
-      document.documentElement.dataset['intro'] = 'done';
-      document.dispatchEvent(new CustomEvent('app:intro'));
-      setTimeout(() => this.motion.refresh(), 0);
-    }, 1800);
+  /** The intro loader finished counting: mount the app under it while its iris opens. */
+  onIntroReveal(): void {
+    if (!this.loadingScreen) return;
+    this.loadingScreen = false;
+    this.motion.init();
+    document.documentElement.dataset['intro'] = 'done';
+    document.dispatchEvent(new CustomEvent('app:intro'));
+    setTimeout(() => this.motion.refresh(), 0);
   }
 
   toggleTheme(event: MouseEvent): void {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
-
-    if (!(document as any).startViewTransition) {
+    const root = document.documentElement;
+    const swap = () => {
       this.theme = newTheme;
       this.applyTheme(newTheme);
       localStorage.setItem('theme', newTheme);
+    };
+
+    // No View Transitions: cross-fade colours briefly instead of a hard cut.
+    if (!(document as any).startViewTransition) {
+      root.classList.add('theme-fade');
+      swap();
+      setTimeout(() => root.classList.remove('theme-fade'), 450);
       return;
     }
 
@@ -130,14 +137,17 @@ export class AppComponent implements OnInit, AfterViewInit {
       Math.max(y, window.innerHeight - y)
     );
 
+    // `theme-switching` kills CSS transitions while the snapshots are taken, so the
+    // new view is captured with its final colours instead of mid-fade (which made
+    // the page keep shifting once the reveal ended).
+    root.classList.add('theme-switching');
     const transition = (document as any).startViewTransition(() => {
-      this.theme = newTheme;
-      this.applyTheme(newTheme);
-      localStorage.setItem('theme', newTheme);
+      swap();
+      this.cdr.detectChanges();
     });
 
     transition.ready.then(() => {
-      document.documentElement.animate(
+      root.animate(
         {
           clipPath: [
             `circle(0px at ${x}px ${y}px)`,
@@ -145,12 +155,13 @@ export class AppComponent implements OnInit, AfterViewInit {
           ],
         },
         {
-          duration: 600,
-          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          duration: 650,
+          easing: 'cubic-bezier(0.45, 0, 0.2, 1)',
           pseudoElement: '::view-transition-new(root)',
         }
       );
     });
+    transition.finished.finally(() => root.classList.remove('theme-switching'));
   }
 
   private applyTheme(theme: string): void {

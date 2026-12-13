@@ -75,6 +75,6 @@ describe('ChatbotService', () => {
   });
 
   it('does not invent an answer outside the CV', () => {
-    expect(service.getResponse('¿Cuál es su comida favorita?')).toContain('no está en el CV');
+    expect(service.getResponse('¿Cuál es su comida favorita?')).toContain('no forma parte de su CV');
   });
 });

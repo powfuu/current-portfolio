@@ -116,4 +116,16 @@ describe('TechnologiesComponent', () => {
     const mobileCount = TECHS.filter(t => t.category === 'mobile').length;
     expect(dim).toBe(47 - mobileCount);
   });
+
+  it('keeps every marquee row flat so all pills can be hovered', () => {
+    const el = setup('full');
+    document.body.appendChild(el);
+    const rows = Array.from(el.querySelectorAll<HTMLElement>('.tech-row'));
+    expect(rows.length).toBeGreaterThan(1);
+    for (const row of rows) {
+      expect(getComputedStyle(row).transform).toBe('none');
+      expect(getComputedStyle(row).transformStyle).toBe('flat');
+    }
+    el.remove();
+  });
 });

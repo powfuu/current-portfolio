@@ -1,0 +1,36 @@
+<div class="intro" #root role="status" aria-live="polite" aria-label="Loading">
+  <div class="intro-inner" aria-hidden="true">
+    <div class="intro-mark">
+      <svg viewBox="0 0 64 64">
+        <circle class="ring" cx="32" cy="32" r="29" pathLength="100" />
+      </svg>
+      <span class="letter">E</span>
+    </div>
+
+    <div class="intro-body">
+      <p class="intro-name"><span>Everit Jhon</span></p>
+      <p class="intro-role"><span>Senior Frontend Engineer</span></p>
+
+      <div class="intro-current">
+        @if (current(); as c) {
+          <span class="ic-logo" [class.is-cover]="c.cover" [style.--brand]="c.brand || null">
+            @if (c.logo) {
+              <img [src]="c.logo" [alt]="c.company" width="20" height="20" decoding="async" />
+            } @else {
+              <b>{{ c.company.charAt(0) }}</b>
+            }
+          </span>
+          <span class="ic-text">
+            <span class="ic-label"><span><i></i>{{ c.label }}</span></span>
+            <span class="ic-role"><span>{{ c.role }} <em>{{ c.at }}</em> {{ c.company }}</span></span>
+          </span>
+        }
+      </div>
+
+      <div class="intro-progress">
+        <div class="track"><div class="bar" #bar></div></div>
+        <span class="count"><span #count>0</span>%</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -21,7 +21,7 @@
 
 ## Architecture
 
-Single-route portfolio (`BaseComponent`). Services live in `domain/shared/services`. The motion layer is `MotionService`, the only place that creates Lenis or registers GSAP plugins. The technologies section is a CSS 3D marquee driven by GSAP (no WebGL). Project images are built by `scripts/images`; the CV PDFs by `scripts/cv`.
+Single-route portfolio (`BaseComponent`). Services live in `domain/shared/services`. The motion layer is `MotionService`, the only place that creates Lenis or registers GSAP plugins; it also turns content hover off while the mouse wheel scrolls (`html.wheel-scrolling`, cleared on the next real mouse move). The technologies section is a flat CSS marquee driven by GSAP (no 3D transforms: they broke hit-testing; no WebGL). The everit.ai chat answers through `services/chatbot/chat-engine.ts`, a pure intent matcher grounded only in the CV and `assets/data`; `chat-engine.questions.ts` is its question battery and must stay green. Project images are built by `scripts/images`; the CV PDFs by `scripts/cv`.
 
 <!-- Describe the high-level architecture: main components, data flow, key boundaries.
      Update this when structure changes. -->

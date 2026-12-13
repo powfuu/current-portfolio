@@ -31,12 +31,30 @@ export class MotionService implements OnDestroy {
   private tick = (t: number) => this.lenis?.raf(t * 1000);
   private onMqChange = () => this.setup(true);
 
+  /**
+   * Wheel scrolling slides content under a still cursor, and the browser hovers
+   * whatever passes by (cards tilt, overlays flash). While the wheel drives the
+   * page, `html.wheel-scrolling` switches hover off; the first REAL mouse move
+   * (non-zero movement, unlike the synthetic moves fired after a scroll) brings
+   * it straight back, so hovers never feel dead.
+   */
+  private onWheel = (e: WheelEvent): void => {
+    // inner scrollers (chat log, modals) keep their own wheel handling
+    if ((e.target as Element | null)?.closest?.('[data-lenis-prevent]')) return;
+    document.documentElement.classList.add('wheel-scrolling');
+  };
+  private onMouseMove = (e: MouseEvent): void => {
+    if (e.movementX || e.movementY) document.documentElement.classList.remove('wheel-scrolling');
+  };
+
   init(): void {
     if (this.initialized) return;
     this.initialized = true;
     this.ngZone.runOutsideAngular(() => {
       this.pointerMq = this.mq('(pointer: coarse)');
       this.pointerMq?.addEventListener?.('change', this.onMqChange);
+      window.addEventListener('wheel', this.onWheel, { passive: true });
+      window.addEventListener('mousemove', this.onMouseMove, { passive: true });
       this.setup(false);
       this.sub = merge(
         this.modal.experienceModalStatus$,
@@ -91,8 +109,10 @@ export class MotionService implements OnDestroy {
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
     this.pointerMq?.removeEventListener?.('change', this.onMqChange);
+    window.removeEventListener('wheel', this.onWheel);
+    window.removeEventListener('mousemove', this.onMouseMove);
     this.teardownLenis();
-    document.documentElement.classList.remove('motion-ready', 'modal-open');
+    document.documentElement.classList.remove('motion-ready', 'modal-open', 'wheel-scrolling');
     this.initialized = false;
   }
 

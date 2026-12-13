@@ -22,17 +22,20 @@ import { TranslationService } from '../../services/translation/translation.servi
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="scroll-indicator" [class.visible]="progress > 1 || isDragging" aria-hidden="true">
-      <div class="section-toast" [class.show]="isDragging" [style.top.%]="progress">
-        <span class="toast-label">{{ toastLabel }}</span>
-      </div>
       <div class="track" #track
            (mousedown)="onTrackMouseDown($event)"
            (touchstart)="onTrackTouchStart($event)">
-        <div class="fill" [class.no-transition]="isDragging" [style.height.%]="progress"></div>
-        <div class="thumb" [class.no-transition]="isDragging" [class.is-dragging]="isDragging" [style.top.%]="progress"
-             (mousedown)="onThumbMouseDown($event)"
-             (touchstart)="onThumbTouchStart($event)">
-          <div class="thumb-dot"></div>
+        <div class="fill" [class.no-transition]="isDragging" [style.transform]="'scaleY(' + progress / 100 + ')'"></div>
+        <!-- the rail spans the track, so translateY(%) of the rail is % of the track: compositor-only movement -->
+        <div class="rail" [style.transform]="'translateY(' + progress + '%)'">
+          <div class="section-toast" [class.show]="isDragging">
+            <span class="toast-label">{{ toastLabel }}</span>
+          </div>
+          <div class="thumb" [class.no-transition]="isDragging" [class.is-dragging]="isDragging"
+               (mousedown)="onThumbMouseDown($event)"
+               (touchstart)="onThumbTouchStart($event)">
+            <div class="thumb-dot"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -80,18 +83,28 @@ import { TranslationService } from '../../services/translation/translation.servi
       border-radius: 10px;
       background: linear-gradient(180deg, var(--green), var(--cyan));
       box-shadow: 0 0 6px rgba(var(--primary-rgb), 0.5);
-      min-height: 4px;
-      will-change: height;
+      height: 100%;
+      transform-origin: 50% 0;
+      transform: scaleY(0);
+      will-change: transform;
+    }
+
+    .rail {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform;
     }
 
     .thumb {
       position: absolute;
+      top: 0;
       left: 50%;
       transform: translate(-50%, -50%);
       cursor: grab;
       touch-action: none;
       padding: 8px;
-      will-change: top;
+      pointer-events: auto;
     }
 
     .thumb:active {
@@ -161,6 +174,7 @@ import { TranslationService } from '../../services/translation/translation.servi
     /* ---- Section Toast ---- */
     .section-toast {
       position: absolute;
+      top: 0;
       right: calc(100% + 12px);
       transform: translateY(-50%) translateX(8px);
       opacity: 0;
@@ -182,12 +196,12 @@ import { TranslationService } from '../../services/translation/translation.servi
       text-transform: uppercase;
       color: var(--green);
       background: rgba(10, 25, 47, 0.8);
-      border: 1px solid rgba(100, 255, 218, 0.2);
+      border: 1px solid rgba(var(--primary-rgb), 0.2);
       border-right: 2px solid var(--green);
       padding: 5px 10px;
       border-radius: 4px 0 0 4px;
       backdrop-filter: blur(8px);
-      text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+      text-shadow: 0 0 10px rgba(var(--primary-rgb), 0.35);
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
     }
 

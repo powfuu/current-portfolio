@@ -15,13 +15,7 @@
     </button>
   </div>
   <router-outlet></router-outlet>
-} @else {
-  <ng-container>
-    <a class="logo">
-      <span class="start-ring"></span>
-      <span class="end-ring"></span>
-      <span class="ring-border"></span>
-      <span class="ring-text">E</span>
-    </a>
-  </ng-container>
+}
+@if (showIntro) {
+  <app-intro-loader (reveal)="onIntroReveal()" (done)="showIntro = false"></app-intro-loader>
 }

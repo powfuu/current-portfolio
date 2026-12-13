@@ -9,7 +9,7 @@
   flex-direction: column;
   gap: 18px;
   padding: 22px;
-  border-radius: 26px;
+  border-radius: 14px;
 }
 
 .hero-head {
@@ -31,10 +31,8 @@
   letter-spacing: -0.02em;
 
   span {
-    background: linear-gradient(120deg, #f472b6, #c084fc 55%, #818cf8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--slate);
+    font-weight: 500;
   }
 }
 
@@ -71,13 +69,9 @@
     margin-bottom: 40px;
   }
 
-  .chat-orb.is-lg {
-    --orb: 44px;
-  }
-
   .hero-chat {
     padding: 16px;
-    border-radius: 20px;
+    border-radius: 12px;
   }
 
   .hero-status {
@@ -89,10 +83,6 @@
 :host-context(html[data-intro='done']) {
   .hero-chat {
     animation: heroChatIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
-  }
-
-  .hero-head .chat-orb {
-    animation: orbPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s backwards;
   }
 
   .hero-meta,
@@ -108,10 +98,4 @@
   }
 }
 
-@keyframes orbPop {
-  from {
-    opacity: 0;
-    transform: scale(0) rotate(-120deg);
-  }
-}
 

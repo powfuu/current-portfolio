@@ -34,23 +34,23 @@
 .pill-trigger {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
+  gap: 6px;
+  height: 32px;
   background: transparent;
-  padding: 0 12px 0 5px;
+  padding: 0 8px 0 4px;
   border-radius: 999px;
   cursor: pointer;
   user-select: none;
   transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
   border: 1px solid transparent;
-  min-width: 60px;
+  min-width: 0;
 
   .current-flag-img {
-    width: 28px;
-    height: 28px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 0 0 2px var(--stroke-strong);
+    box-shadow: 0 0 0 1.5px var(--stroke-strong);
   }
 
   &:focus-visible {
@@ -73,7 +73,7 @@
 
   .current-code {
     color: var(--white);
-    font: 700 12px / 1 var(--font-mono);
+    font: 600 10.5px / 1 var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     transition: color 0.3s ease;
@@ -81,7 +81,7 @@
 
   .chevron {
     color: var(--slate);
-    font-size: 13px;
+    font-size: 11px;
     transition: color 0.3s ease;
     display: flex;
     align-items: center;
@@ -130,8 +130,8 @@
   }
 
   .item-flag {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     object-fit: cover;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);

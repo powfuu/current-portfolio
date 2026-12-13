@@ -1,7 +1,15 @@
 import {
   ChangeDetectionStrategy, Component, ElementRef, Input, ViewChild, effect, inject,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { ChatStateService } from '../../services/chat-state/chat-state.service';
+import { TranslationService } from '../../services/translation/translation.service';
+
+const COPY = {
+  es: { thinking: 'Pensando…', disclaimer: 'Asistente IA de Everit Jhon.' },
+  en: { thinking: 'Thinking…', disclaimer: 'Everit Jhon’s AI assistant.' },
+};
 
 /** Messages + suggestions + composer bound to the shared ChatStateService. */
 @Component({
@@ -17,6 +25,8 @@ export class ChatThreadComponent {
   @ViewChild('field', { static: true }) field!: ElementRef<HTMLInputElement>;
 
   readonly state = inject(ChatStateService);
+  /** Small UI strings in the active language. */
+  readonly copy = toSignal(inject(TranslationService).getLang().pipe(map(l => COPY[l])), { initialValue: COPY.es });
   draft = '';
 
   constructor() {

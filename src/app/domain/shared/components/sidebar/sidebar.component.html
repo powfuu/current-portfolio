@@ -8,6 +8,24 @@
   <header>
     <h1 data-anim="name">Everit Jhon Molero</h1>
     <h3 data-anim="title" class="role">Senior Frontend Engineer</h3>
+    @if ((current$ | async); as now) {
+      <a class="current" href="#experience"
+        [style.--brand]="now.brand || null"
+        (click)="$event.preventDefault(); scrollToSection('experience')">
+        <span class="current-logo" [class.is-cover]="now.cover">
+          @if (now.logo) {
+            <img [src]="now.logo" [alt]="now.company" width="22" height="22" decoding="async" />
+          } @else {
+            <span class="current-mono">{{ now.company.charAt(0) }}</span>
+          }
+        </span>
+        <span class="current-text">
+          <span class="current-label"><span><i aria-hidden="true"></i>{{ now.label }}</span></span>
+          <span class="current-role"><span>{{ now.role }} <span class="current-at">{{ now.at }}</span> {{ now.company }}</span></span>
+        </span>
+        <svg class="current-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg>
+      </a>
+    }
     @if ((description$ | async); as description) {
       <p data-anim="desc" class="typed-text">{{description}}</p>
     }

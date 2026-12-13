@@ -1,5 +1,7 @@
 import { signal } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ChatLauncherComponent } from './chat-launcher.component';
 import { ChatMessage, ChatStateService } from '../../services/chat-state/chat-state.service';
 
@@ -29,6 +31,8 @@ describe('ChatLauncherComponent', () => {
     TestBed.configureTestingModule({
       imports: [ChatLauncherComponent],
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
         {
           provide: ChatStateService,
           useValue: {
@@ -61,7 +65,7 @@ describe('ChatLauncherComponent', () => {
   });
 
   // cv-visual-v2-AC-6
-  it('opens a panel with the shared conversation, toggles aria-expanded and closes on Escape', () => {
+  it('opens a panel with the shared conversation, toggles aria-expanded and closes on Escape', fakeAsync(() => {
     expect(btn().getAttribute('aria-expanded')).toBe('false');
     btn().click();
     fixture.detectChanges();
@@ -72,7 +76,12 @@ describe('ChatLauncherComponent', () => {
     expect(panel.textContent).toContain('Bienvenido');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     fixture.detectChanges();
-    expect(el().querySelector('.chat-panel')).toBeNull();
+    // closes logically at once, but the panel stays to play its exit animation
     expect(btn().getAttribute('aria-expanded')).toBe('false');
-  });
+    expect(el().querySelector('.chat-panel')!.classList).toContain('is-closing');
+    tick(ChatLauncherComponent.CLOSE_MS);
+    fixture.detectChanges();
+    expect(el().querySelector('.chat-panel')).toBeNull();
+    tick(400);
+  }));
 });

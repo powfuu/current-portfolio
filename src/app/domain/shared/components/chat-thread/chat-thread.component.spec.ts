@@ -1,5 +1,7 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ChatThreadComponent } from './chat-thread.component';
 import { ChatMessage, ChatStateService } from '../../services/chat-state/chat-state.service';
 
@@ -24,9 +26,14 @@ describe('ChatThreadComponent', () => {
 
   beforeEach(() => {
     state = fakeState();
+    localStorage.setItem('lang', 'es');
     TestBed.configureTestingModule({
       imports: [ChatThreadComponent],
-      providers: [{ provide: ChatStateService, useValue: state }],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: ChatStateService, useValue: state },
+      ],
     });
     fixture = TestBed.createComponent(ChatThreadComponent);
     fixture.detectChanges();
@@ -58,5 +65,25 @@ describe('ChatThreadComponent', () => {
     input.dispatchEvent(new Event('input'));
     (el.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
     expect(state.ask).toHaveBeenCalledWith('hola');
+  });
+
+  it('renders the assistant as plain text under a name row and the user as a bubble', () => {
+    const el: HTMLElement = fixture.nativeElement;
+    const [bot, user] = Array.from(el.querySelectorAll('.msg'));
+    expect(bot.classList).toContain('is-bot');
+    expect(bot.querySelector('.who-name')!.textContent).toBe('everit.ai');
+    expect(bot.querySelector('.text')).not.toBeNull();
+    expect(bot.querySelector('.bubble')).toBeNull();
+    expect(user.classList).toContain('is-user');
+    expect(user.querySelector('.bubble')).not.toBeNull();
+    expect(el.querySelector('.disclaimer')!.textContent).toContain('Everit Jhon');
+    expect(el.querySelector('.disclaimer')!.textContent).not.toMatch(/equivoc/i);
+  });
+
+  it('shows a "thinking" placeholder while waiting for the first token', () => {
+    state.thinking.set(true);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('.is-thinking .shimmer')!.textContent).toBe('Pensando…');
   });
 });

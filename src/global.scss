@@ -311,6 +311,27 @@ div {
   z-index: 1;
 }
 
+// Theme switch: while both snapshots are taken nothing may be mid-transition,
+// otherwise the new view is captured half-way through a colour fade and then
+// keeps shifting after the reveal. (Nothing is hidden here: anything toggled
+// off for the capture pops back in when the reveal ends.)
+html.theme-switching {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+// Fallback without View Transitions: a short colour cross-fade.
+html.theme-fade {
+  *,
+  *::before,
+  *::after {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease !important;
+  }
+}
+
 ::view-transition-new(root) {
   z-index: 9999;
 }
@@ -350,7 +371,17 @@ div {
   border: 0;
 }
 
-// ===== AI ORB (hero, chat thread, launcher). Animates transform only. =====
+// ===== AI ORB (hero, chat thread, launcher) =====
+// The swirl is a conic gradient whose angle is animated through a registered
+// custom property, painted straight into the orb's own background. No rotating
+// child clipped by overflow:hidden: on some GPUs Chromium drops that clip for
+// composited children and the orb flashes square / jagged.
+@property --orb-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .chat-orb {
   --orb: 40px;
   position: relative;
@@ -358,33 +389,51 @@ div {
   width: var(--orb);
   height: var(--orb);
   border-radius: 50%;
-  overflow: hidden;
-  isolation: isolate;
-  background: radial-gradient(circle at 32% 28%, #fff 0, rgba(255, 255, 255, 0.55) 8%, transparent 30%),
-    radial-gradient(circle at 70% 75%, var(--accent-violet), transparent 60%),
-    radial-gradient(circle at 30% 70%, var(--green), transparent 65%),
+  background:
+    radial-gradient(circle at 32% 28%, #fff 0, rgba(255, 255, 255, 0.55) 8%, transparent 30%),
+    radial-gradient(circle at 70% 75%, rgba(129, 140, 248, 0.6), transparent 60%),
+    radial-gradient(circle at 30% 70%, rgba(var(--primary-rgb), 0.6), transparent 65%),
+    conic-gradient(from var(--orb-angle),
+      rgba(var(--primary-rgb), 0.55),
+      rgba(129, 140, 248, 0.45) 30%,
+      rgba(129, 140, 248, 0.45) 55%,
+      rgba(34, 211, 238, 0.45) 78%,
+      rgba(var(--primary-rgb), 0.55)),
     #0b1226;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, 0 8px 24px -6px rgba(var(--primary-rgb), 0.6);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, 0 8px 24px -6px rgba(var(--primary-rgb), 0.3);
+  animation: orbSpin 6s linear infinite;
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -25%;
-    z-index: -1;
-    background: conic-gradient(from 0deg, transparent, rgba(var(--primary-rgb), 0.7), var(--accent-pink), transparent 60%);
-    opacity: 0.75;
-    animation: orbSpin 6s linear infinite;
-    will-change: transform;
+  // small orbs live inside the masked, scrolling chat log: an outer shadow there
+  // gets rasterised into a square tile and shows as a dark box around the orb.
+  &.is-sm {
+    --orb: 28px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
   }
-
-  &.is-sm { --orb: 28px; }
   &.is-lg { --orb: 60px; }
-  &.is-thinking::before { animation-duration: 1.2s; }
+  &.is-thinking { animation-duration: 1.2s; }
 }
 
 @keyframes orbSpin {
-  to { transform: rotate(1turn); }
+  to { --orb-angle: 1turn; }
+}
+
+// ===== Wheel scrolling: no hover on content sliding under a still cursor =====
+// Set by MotionService on `wheel`, cleared by the first real mouse move, so it
+// never outlives the scroll gesture (see MotionService.onWheel).
+html.wheel-scrolling app-base .content {
+  pointer-events: none;
+}
+
+// ===== Anti-aliasing for rotated / 3D-tilted boxes =====
+// A transparent outline + hidden backface makes Chromium and Firefox smooth the
+// edges of transformed layers instead of leaving stair-stepped borders.
+[appTiltOnHover],
+.tech-pill,
+.company-tile {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  outline: 1px solid transparent;
 }
 
 // ===== Mobile chrome =====

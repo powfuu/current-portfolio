@@ -115,7 +115,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       if (!cards.length) return;
       this.ctx = this.motion.context(g => {
         ScrollTrigger.batch(cards, {
-          start: 'top 90%',
+          start: 'top 98%',
           once: true,
           onEnter: batch => this.reveal(g, batch),
         });

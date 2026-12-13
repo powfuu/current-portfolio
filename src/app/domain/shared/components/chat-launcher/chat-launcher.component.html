@@ -1,9 +1,9 @@
-@if (open) {
-  <div class="chat-scrim" aria-hidden="true" (click)="toggle()"></div>
-  <div class="chat-panel" role="dialog" aria-modal="false" aria-label="everit.ai" data-lenis-prevent>
+@if (rendered) {
+  <div class="chat-scrim" [class.is-closing]="closing" aria-hidden="true" (click)="toggle()"></div>
+  <div class="chat-panel" [class.is-closing]="closing" role="dialog" aria-modal="false" aria-label="everit.ai" data-lenis-prevent>
     <span class="sheet-handle" aria-hidden="true"></span>
     <header class="panel-head">
-      <span class="chat-orb" aria-hidden="true"></span>
+      <span class="chat-orb is-sm" aria-hidden="true"></span>
       <div>
         <p class="panel-title">everit<span>.ai</span></p>
         <p class="panel-sub"><i aria-hidden="true"></i> online</p>

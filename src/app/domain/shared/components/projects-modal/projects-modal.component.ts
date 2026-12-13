@@ -4,16 +4,16 @@ import { Observable, Subscription } from 'rxjs';
 import { Projects } from '../../models/projects.model';
 import { NgIcon } from '@ng-icons/core';
 import { AsyncPipe } from '@angular/common';
+import { TranslationService, UiText } from '../../services/translation/translation.service';
 import { UtilService } from '../../services/util/util.service';
 import { trigger, transition, style, animate, group, query, animateChild } from '@angular/animations';
-import { ParticlesBackgroundComponent } from '../particles-background/particles-background.component';
 
 @Component({
   selector: 'projects-modal',
   templateUrl: './projects-modal.component.html',
   styleUrls: ['./projects-modal.component.scss'],
   standalone: true,
-  imports: [NgIcon, AsyncPipe, ParticlesBackgroundComponent],
+  imports: [NgIcon, AsyncPipe],
   animations: [
     trigger('backdropFade', [
       transition(':enter', [
@@ -60,6 +60,7 @@ import { ParticlesBackgroundComponent } from '../particles-background/particles-
 export class ProjectsModalComponent implements OnInit, OnChanges, OnDestroy {
   @Input() project!: Projects;
   isModalOpen$!: Observable<boolean>;
+  ui$!: Observable<UiText>;
   currentImgIndex: number = 0;
   isLightboxOpen: boolean = false;
   private isOpen: boolean = false;
@@ -67,11 +68,13 @@ export class ProjectsModalComponent implements OnInit, OnChanges, OnDestroy {
 
   constructor(
     private modalService: ModalService,
-    private utilService: UtilService
+    private utilService: UtilService,
+    private translationService: TranslationService
   ) {}
 
   ngOnInit(): void {
     this.isModalOpen$ = this.modalService.projectsModalStatus$;
+    this.ui$ = this.translationService.getUiText();
     this.modalSub = this.isModalOpen$.subscribe(open => this.isOpen = open);
   }
 
@@ -105,6 +108,10 @@ export class ProjectsModalComponent implements OnInit, OnChanges, OnDestroy {
   currentHeroImg(): string {
     const imgs = this.allImages();
     return imgs[this.currentImgIndex] ?? this.project?.img;
+  }
+
+  imgSmall(path: string): string {
+    return this.utilService.imgSmall(path);
   }
 
   hasMultipleImages(): boolean {

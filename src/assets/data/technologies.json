@@ -2,236 +2,283 @@
   {
     "id": 0,
     "tech": "Angular",
-    "src": "https://angular.io/assets/images/logos/angular/angular.png"
+    "src": "https://angular.io/assets/images/logos/angular/angular.png",
+    "category": "frontend"
   },
   {
     "id": 1,
     "tech": "RxJs",
-    "src": "https://rxjs.dev/assets/images/logos/Rx_Logo_S.png"
+    "src": "https://rxjs.dev/assets/images/logos/Rx_Logo_S.png",
+    "category": "frontend"
   },
   {
     "id": 2,
     "tech": "NgRx",
-    "src": "https://seeklogo.com/images/N/ngrx-logo-D484A6B4B3-seeklogo.com.png"
+    "src": "https://seeklogo.com/images/N/ngrx-logo-D484A6B4B3-seeklogo.com.png",
+    "category": "frontend"
   },
   {
     "id": 3,
     "tech": "Redux",
-    "src": "https://raw.githubusercontent.com/reduxjs/redux/master/logo/logo.png"
+    "src": "https://raw.githubusercontent.com/reduxjs/redux/master/logo/logo.png",
+    "category": "frontend"
   },
   {
     "id": 4,
     "tech": "TypeScript",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Typescript_logo_2020.svg/768px-Typescript_logo_2020.svg.png"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Typescript_logo_2020.svg/768px-Typescript_logo_2020.svg.png",
+    "category": "frontend"
   },
   {
     "id": 5,
     "tech": "JavaScript",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png",
+    "category": "frontend"
   },
   {
     "id": 6,
     "tech": "Git",
-    "src": "https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png"
+    "src": "https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png",
+    "category": "tooling"
   },
   {
     "id": 7,
     "tech": "Angular Material",
-    "src": "https://lh3.googleusercontent.com/mI4R32FjvegRaf85deIwl3uVH692jHd5_hqeVJ80kTtL34OMMZlYY2j-aPqQyTgejY8"
+    "src": "https://lh3.googleusercontent.com/mI4R32FjvegRaf85deIwl3uVH692jHd5_hqeVJ80kTtL34OMMZlYY2j-aPqQyTgejY8",
+    "category": "frontend"
   },
   {
     "id": 8,
     "tech": "Jasmine",
-    "src": "https://upload.wikimedia.org/wikipedia/en/2/22/Logo_jasmine.svg"
+    "src": "https://upload.wikimedia.org/wikipedia/en/2/22/Logo_jasmine.svg",
+    "category": "testing"
   },
   {
     "id": 9,
     "tech": "Karma",
-    "src": "https://www.testautomatisierung.org/wp-content/uploads/Karma-Logo.png"
+    "src": "https://www.testautomatisierung.org/wp-content/uploads/Karma-Logo.png",
+    "category": "testing"
   },
   {
     "id": 40,
     "tech": "Cypress",
-    "src": "https://assets.streamlinehq.com/image/private/w_300,h_300,ar_1/f_auto/v1/icons/3/cypress-icon-moigrz5nimpd7rsob0bisu.png/cypress-icon-pg9bdlubveoefqouilbg.png?_a=DAJFJtWIZAAC"
+    "src": "https://assets.streamlinehq.com/image/private/w_300,h_300,ar_1/f_auto/v1/icons/3/cypress-icon-moigrz5nimpd7rsob0bisu.png/cypress-icon-pg9bdlubveoefqouilbg.png?_a=DAJFJtWIZAAC",
+    "category": "testing"
   },
   {
     "id": 10,
     "tech": "API REST",
-    "src": "https://miro.medium.com/v2/resize:fit:1200/1*J3G3akaMpUOLegw0p0qthA.png"
+    "src": "https://miro.medium.com/v2/resize:fit:1200/1*J3G3akaMpUOLegw0p0qthA.png",
+    "category": "backend"
   },
   {
     "id": 11,
     "tech": "Ionic",
-    "src": "https://ionicframework.com/img/meta/logo.png"
+    "src": "https://ionicframework.com/img/meta/logo.png",
+    "category": "mobile"
   },
   {
     "id": 12,
     "tech": "Capacitor",
-    "src": "https://capacitorjs.com/docs/img/v6/docs/capacitor-card.png"
+    "src": "https://capacitorjs.com/docs/img/v6/docs/capacitor-card.png",
+    "category": "mobile"
   },
   {
     "id": 13,
     "tech": "Cordova",
-    "src": "https://cordova.apache.org/static/img/cordova_bot.png"
+    "src": "https://cordova.apache.org/static/img/cordova_bot.png",
+    "category": "mobile"
   },
   {
     "id": 14,
     "tech": "Stencil.js",
-    "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRTBn02Ar0IDddSoeo52fQSehyyzPpvNTbg4gFr4uhm79LL9I6YZ0i4ccSUwSxDrZsKjU&usqp=CAU"
+    "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRTBn02Ar0IDddSoeo52fQSehyyzPpvNTbg4gFr4uhm79LL9I6YZ0i4ccSUwSxDrZsKjU&usqp=CAU",
+    "category": "frontend"
   },
   {
     "id": 41,
     "tech": "Arquitecture",
-    "src": "https://freesvg.org/img/1679490051folder-structure.png"
+    "src": "https://freesvg.org/img/1679490051folder-structure.png",
+    "category": "practices"
   },
   {
     "id": 15,
     "tech": "Web Components",
-    "src": "https://miro.medium.com/v2/resize:fit:1400/1*--69eZ7Mh28oE6udIATmMA.jpeg"
+    "src": "https://miro.medium.com/v2/resize:fit:1400/1*--69eZ7Mh28oE6udIATmMA.jpeg",
+    "category": "frontend"
   },
   {
     "id": 16,
     "tech": "HTML",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg",
+    "category": "frontend"
   },
   {
     "id": 17,
     "tech": "CSS",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg",
+    "category": "frontend"
   },
   {
     "id": 18,
     "tech": "SCSS",
-    "src": "https://sass-lang.com/assets/img/styleguide/seal-color.png"
+    "src": "https://sass-lang.com/assets/img/styleguide/seal-color.png",
+    "category": "frontend"
   },
   {
     "id": 19,
     "tech": "jQuery",
-    "src": "https://miro.medium.com/v2/resize:fit:450/1*NCDlcbPXpKNI2PrZHjv9pA.png"
+    "src": "https://miro.medium.com/v2/resize:fit:450/1*NCDlcbPXpKNI2PrZHjv9pA.png",
+    "category": "frontend"
   },
   {
     "id": 20,
     "tech": "React",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
+    "category": "frontend"
   },
   {
     "id": 21,
     "tech": "Keycloak",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/2/29/Keycloak_Logo.png"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/29/Keycloak_Logo.png",
+    "category": "backend"
   },
   {
     "id": 22,
     "tech": "Jira",
-    "src": "https://cdn.icon-icons.com/icons2/2699/PNG/512/atlassian_jira_logo_icon_170511.png"
+    "src": "https://cdn.icon-icons.com/icons2/2699/PNG/512/atlassian_jira_logo_icon_170511.png",
+    "category": "tooling"
   },
   {
     "id": 23,
     "tech": "Confluence",
-    "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIDEVCCZEsrl1Ua8T3NDKjuGrcS7p5vpVrMQ&s"
+    "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIDEVCCZEsrl1Ua8T3NDKjuGrcS7p5vpVrMQ&s",
+    "category": "tooling"
   },
   {
     "id": 24,
     "tech": "MySQL",
-    "src": "https://www.mysql.com/common/logos/logo-mysql-170x115.png"
+    "src": "https://www.mysql.com/common/logos/logo-mysql-170x115.png",
+    "category": "backend"
   },
   {
     "id": 25,
     "tech": "CI/CD",
-    "src": "https://trapeze.dev/assets/ideal-img/features-2.e969bde.116.png"
+    "src": "https://trapeze.dev/assets/ideal-img/features-2.e969bde.116.png",
+    "category": "tooling"
   },
   {
     "id": 26,
     "tech": "Jenkins",
-    "src": "https://www.jenkins.io/images/logos/jenkins/jenkins.svg"
+    "src": "https://www.jenkins.io/images/logos/jenkins/jenkins.svg",
+    "category": "tooling"
   },
   {
     "id": 27,
     "tech": "Android",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Android_robot.svg"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Android_robot.svg",
+    "category": "mobile"
   },
   {
     "id": 28,
     "tech": "Ionic Trapeze",
-    "src": "https://global.discourse-cdn.com/ionicframework/optimized/3X/a/2/a25c7d418ba56b5747a240473048677975956cba_2_500x500.png"
+    "src": "https://global.discourse-cdn.com/ionicframework/optimized/3X/a/2/a25c7d418ba56b5747a240473048677975956cba_2_500x500.png",
+    "category": "mobile"
   },
   {
     "id": 29,
     "tech": "SOLID",
-    "src": "https://media.licdn.com/dms/image/C4E12AQFNAv6SNpxoyA/article-cover_image-shrink_600_2000/0/1617798596409?e=2147483647&v=beta&t=lafOXhIq8G0N4sdhJs7-aMnL-iBZ_idYIX5opVObV3A"
+    "src": "https://media.licdn.com/dms/image/C4E12AQFNAv6SNpxoyA/article-cover_image-shrink_600_2000/0/1617798596409?e=2147483647&v=beta&t=lafOXhIq8G0N4sdhJs7-aMnL-iBZ_idYIX5opVObV3A",
+    "category": "practices"
   },
   {
     "id": 30,
     "tech": "iOS",
-    "src": "https://i.pinimg.com/474x/14/d8/7a/14d87a3887139e044ed629ae32107c1e.jpg"
+    "src": "https://i.pinimg.com/474x/14/d8/7a/14d87a3887139e044ed629ae32107c1e.jpg",
+    "category": "mobile"
   },
   {
     "id": 31,
     "tech": "Swift",
-    "src": "https://cdn.iconscout.com/icon/free/png-256/free-swift-2038869-1720082.png"
+    "src": "https://cdn.iconscout.com/icon/free/png-256/free-swift-2038869-1720082.png",
+    "category": "mobile"
   },
   {
     "id": 32,
     "tech": "Jest",
-    "src": "https://jestjs.io/img/jest.svg"
+    "src": "https://jestjs.io/img/jest.svg",
+    "category": "testing"
   },
   {
     "id": 33,
     "tech": "Responsive",
-    "src": "https://trapeze.dev/assets/ideal-img/features-1.bb39a37.80.png"
+    "src": "https://trapeze.dev/assets/ideal-img/features-1.bb39a37.80.png",
+    "category": "frontend"
   },
   {
     "id": 34,
     "tech": "Styled Components",
-    "src": "https://styled-components.com/logo.png"
+    "src": "https://styled-components.com/logo.png",
+    "category": "frontend"
   },
   {
     "id": 35,
     "tech": "PrimeNG",
-    "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOV9feQ5oTogp_Gua7j6l27fb9Zhvp40sBc10AwCLd_w&s"
+    "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOV9feQ5oTogp_Gua7j6l27fb9Zhvp40sBc10AwCLd_w&s",
+    "category": "frontend"
   },
   {
     "id": 36,
     "tech": "Bootstrap",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bootstrap_logo.svg"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bootstrap_logo.svg",
+    "category": "frontend"
   },
   {
     "id": 37,
     "tech": "Node.js",
-    "src": "https://nodejs.org/static/images/logo.svg"
+    "src": "https://nodejs.org/static/images/logo.svg",
+    "category": "backend"
   },
   {
     "id": 38,
     "tech": "Express.js",
-    "src": "https://miro.medium.com/v2/resize:fit:679/0*vq-JSMynSHUPXx70"
+    "src": "https://miro.medium.com/v2/resize:fit:679/0*vq-JSMynSHUPXx70",
+    "category": "backend"
   },
   {
     "id": 39,
     "tech": "JSON",
-    "src": "https://joinup.ec.europa.eu/sites/default/files/styles/wysiwyg_half_width/public/inline-images/json-logo.png?itok=B-9chNHT"
+    "src": "https://joinup.ec.europa.eu/sites/default/files/styles/wysiwyg_half_width/public/inline-images/json-logo.png?itok=B-9chNHT",
+    "category": "backend"
   },
   {
     "id": 50,
     "tech": "Claude AI",
-    "src": ""
+    "src": "",
+    "category": "ai"
   },
   {
     "id": 51,
     "tech": "Claude Code CLI",
-    "src": ""
+    "src": "",
+    "category": "ai"
   },
   {
     "id": 52,
     "tech": "GitHub Copilot",
-    "src": ""
+    "src": "",
+    "category": "ai"
   },
   {
     "id": 55,
     "tech": "Docker",
-    "src": ""
+    "src": "",
+    "category": "tooling"
   },
   {
     "id": 56,
     "tech": "Vercel",
-    "src": ""
+    "src": "",
+    "category": "tooling"
   }
 ]

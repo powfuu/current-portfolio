@@ -15,12 +15,6 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 18px;
   width: 90%;
-  transition: opacity 0.18s ease, transform 0.18s ease;
-
-  &.transitioning {
-    opacity: 0;
-    transform: translateY(8px);
-  }
 }
 
 // ─── Card ───────────────────────────────────────────────────────────────────
@@ -31,111 +25,80 @@
   overflow: hidden;
   border: 1px solid rgba(var(--primary-rgb), 0.08);
   background: rgba(var(--primary-rgb), 0.02);
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.45s, border-color 0.45s, box-shadow 0.45s;
   display: flex;
   flex-direction: column;
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
 }
 
-// ─── Hover: dim siblings, lift hovered ──────────────────────────────────────
+// ─── Hover: dim siblings (transform is owned by the tilt directive) ──────────
 
-@media screen and (min-width: 600px) {
+@media (hover: hover) and (min-width: 600px) {
   .projects-grid:hover .project-card {
-    opacity: 0.42;
-    filter: blur(0.6px);
-    transform: scale(0.99);
-    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0.45;
   }
 
-  .projects-grid:hover .project-card:hover {
+  .projects-grid:hover .project-card:hover,
+  .projects-grid:hover .project-card:focus-visible {
     opacity: 1;
-    filter: blur(0);
-    transform: scale(1.02) translateY(-5px);
-    border-color: rgba(var(--primary-rgb), 0.2);
+    border-color: rgba(var(--primary-rgb), 0.25);
     box-shadow:
       0 20px 60px rgba(0, 0, 0, 0.3),
-      0 0 30px rgba(var(--primary-rgb), 0.1),
-      inset 0 1px 0 rgba(var(--primary-rgb), 0.08);
+      0 0 30px rgba(var(--primary-rgb), 0.12);
   }
 }
 
-// ─── Image area ─────────────────────────────────────────────────────────────
+// ─── Stage: 16:10, image contained (phones stay whole), glow backdrop ───────
 
-.card-image-wrap {
+.card-stage {
   position: relative;
-  height: 165px;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  padding: 6%;
   overflow: hidden;
-  background: #070c18;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(var(--primary-rgb), 0.18), transparent 70%),
+    #070c18;
 
-  // Dot grid texture
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, rgba(var(--primary-rgb), 0.13) 1px, transparent 1px);
-    background-size: 20px 20px;
-    pointer-events: none;
-    z-index: 0;
+  img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
   }
 
-  // Radial glow behind the image — intensifies on hover
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 55%, rgba(var(--primary-rgb), 0.13) 0%, transparent 65%);
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.55;
-    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  // CSS browser chrome so SVG placeholders match the framed WebP shots
+  &.is-svg {
+    padding-top: calc(6% + 24px);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 24px;
+      border-radius: 8px 8px 0 0;
+      background:
+        radial-gradient(circle 4px at 14px 12px, #ff5f57 98%, transparent) no-repeat,
+        radial-gradient(circle 4px at 28px 12px, #febc2e 98%, transparent) no-repeat,
+        radial-gradient(circle 4px at 42px 12px, #28c840 98%, transparent) no-repeat,
+        rgba(255, 255, 255, 0.06);
+      z-index: 2;
+    }
   }
 }
 
-.project-card:hover .card-image-wrap::after {
-  opacity: 1;
-}
-
-.card-img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center center;
-  transform: scale(2.2);
-  transform-origin: center center;
-  transition:
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  display: block;
-  filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.8));
-}
-
-.project-card:hover .card-img {
-  transform: scale(1);
-  filter:
-    drop-shadow(0 0 20px rgba(var(--primary-rgb), 0.3))
-    drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
-}
-
-.card-img--top {
-  object-position: center top;
-  transform-origin: center top;
-}
-
-// Bottom fade from image into card body
-.card-image-gradient {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  background: linear-gradient(to bottom, transparent, rgba(7, 12, 24, 0.85));
-  pointer-events: none;
-  z-index: 2;
+.project-card:hover .card-stage img,
+.project-card:focus-visible .card-stage img {
+  transform: translateY(-2%) scale(1.04);
+  filter: drop-shadow(0 0 20px rgba(var(--primary-rgb), 0.3)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
 }
 
 // ─── Multi-image badge ───────────────────────────────────────────────────────
@@ -187,7 +150,8 @@
   transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-card:hover .card-overlay {
+.project-card:hover .card-overlay,
+.project-card:focus-visible .card-overlay {
   opacity: 1;
 }
 
@@ -294,8 +258,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 40px;
+
+  @media (max-width: 359px) {
+    gap: 4px;
+
+    .page-btn, .page-ellipsis { width: 34px; height: 34px; }
+  }
 }
 
 .page-btn {
@@ -379,30 +350,18 @@
 // ─── Responsive ─────────────────────────────────────────────────────────────
 
 @media screen and (max-width: 900px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-
-  .card-image-wrap {
-    height: 130px;
-  }
+  .projects-grid { gap: 14px; }
 }
 
 @media screen and (max-width: 600px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card-image-wrap {
-    height: 180px;
-  }
+  .projects-grid { grid-template-columns: 1fr; width: 100%; }
 }
 
 @media screen and (max-width: 1000px) {
-  .project-card:active {
-    background: var(--green-tint-opaque);
-    transform: scale(0.97);
-    .card-title { color: var(--green); }
-  }
+  .project-card:active { background: var(--green-tint-opaque); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-stage img, .project-card, .page-btn.active { transition: none; animation: none; }
+  .project-card:hover .card-stage img { transform: none; }
 }

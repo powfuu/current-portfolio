@@ -2,6 +2,8 @@ import { Component, NgZone, OnInit, AfterViewInit, ViewChild } from '@angular/co
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { TranslationService } from './domain/shared/services/translation/translation.service';
+import { UtilService } from './domain/shared/services/util/util.service';
+import { MotionService } from './domain/shared/services/motion/motion.service';
 import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { LanguageSelectorComponent } from './domain/shared/components/language-selector/language-selector.component';
@@ -35,7 +37,9 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   constructor(
     private ngZone: NgZone,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private utilService: UtilService,
+    private motion: MotionService
   ) {}
 
   ngOnInit() {
@@ -86,7 +90,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   changeStateLanguage(e: Event): void {
     const lang = (e.target as HTMLSelectElement).value;
-    localStorage.setItem('lang', lang);
+    this.utilService.setLang(lang as 'es' | 'en');
     this.refreshTranslations();
   }
 
@@ -95,10 +99,8 @@ export class AppComponent implements OnInit, AfterViewInit {
   }
 
   initLang(): void {
-    this.langState = localStorage.getItem('lang') || 'es';
-    if (!localStorage.getItem('lang')) {
-      localStorage.setItem('lang', 'es');
-    }
+    this.langState = this.utilService.lang();
+    this.utilService.setLang(this.langState as 'es' | 'en');
   }
 
   manageTimers(): void {
@@ -107,6 +109,10 @@ export class AppComponent implements OnInit, AfterViewInit {
     }, 1570);
     setTimeout(() => {
       this.loadingScreen = false;
+      this.motion.init();
+      document.documentElement.dataset['intro'] = 'done';
+      document.dispatchEvent(new CustomEvent('app:intro'));
+      setTimeout(() => this.motion.refresh(), 0);
     }, 1800);
   }
 

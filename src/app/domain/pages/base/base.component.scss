@@ -52,6 +52,13 @@
   }
 }
 
+@media screen and (max-width: 600px) {
+  .content {
+    width: auto;
+    margin: 0 16px;
+  }
+}
+
 @media screen and (max-width: 350px) {
   .base-container {
     width: 98%;

@@ -1,9 +1,11 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, effect, inject, untracked } from '@angular/core';
 import { NgClass, AsyncPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { TranslationService } from '../../services/translation/translation.service';
 import { NgIcon } from '@ng-icons/core';
+import { MotionService } from '../../services/motion/motion.service';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { GlitchTextDirective } from '../../directives/glitch-text.directive';
 
 @Component({
@@ -13,7 +15,22 @@ import { GlitchTextDirective } from '../../directives/glitch-text.directive';
   standalone: true,
   imports: [NgIcon, NgClass, AsyncPipe, GlitchTextDirective],
 })
-export class SidebarComponent implements OnInit {
+export class SidebarComponent implements OnInit, AfterViewInit, OnDestroy {
+  private motion = inject(MotionService);
+  private ngZone = inject(NgZone);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private ctx?: { revert(): void };
+  private triggers: ScrollTrigger[] = [];
+  private cleanups: (() => void)[] = [];
+  private destroyed = false;
+  private lastEpoch = 0;
+  private epochFx = effect(() => {
+    const e = this.motion.epoch();
+    if (e === this.lastEpoch) return;
+    this.lastEpoch = e;
+    untracked(() => this.restartMotion());
+  });
+  cvUrl$!: Observable<string>;
   activeSection: string = 'about';
   scrollToState: boolean = false;
   description$!: Observable<string>;
@@ -30,6 +47,7 @@ export class SidebarComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.cvUrl$ = this.translationService.getCvUrl();
     this.description$ = this.translationService.getDescription();
     this.about$ = this.translationService.getAboutSideBar();
     this.experience$ = this.translationService.getExperience();
@@ -44,35 +62,109 @@ export class SidebarComponent implements OnInit {
     ];
   }
 
+  ngAfterViewInit(): void {
+    this.motion.whenReady().then(() => {
+      if (this.destroyed || this.motion.mode() === 'reduced') return;
+      const root = document.documentElement;
+      if (root.dataset['intro'] === 'done') return this.startMotion();
+      const go = () => {
+        document.removeEventListener('app:intro', go);
+        clearTimeout(t);
+        if (!this.destroyed && !this.ctx) this.startMotion();
+      };
+      // ponytail: safety timeout if the loader never signals | upgrade: drop once app:intro is guaranteed
+      const t = setTimeout(go, 4000);
+      document.addEventListener('app:intro', go);
+      this.cleanups.push(() => { document.removeEventListener('app:intro', go); clearTimeout(t); });
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    this.cleanups.forEach(fn => fn());
+    this.triggers.forEach(t => t.kill());
+    this.ctx?.revert();
+  }
+
+  /** Reduced-motion changed mid-session: MotionService already reverted contexts and killed triggers; rebuild ours. */
+  private restartMotion(): void {
+    if (this.destroyed) return;
+    this.cleanups.forEach(fn => fn());
+    this.cleanups = [];
+    this.triggers.forEach(t => t.kill());
+    this.triggers = [];
+    this.ctx?.revert();
+    this.ctx = undefined;
+    this.host.nativeElement.querySelector('.sidebar-content')?.classList.remove('intro-done');
+    if (this.motion.mode() !== 'reduced') this.startMotion();
+  }
+
+  private startMotion(): void {
+    const el = this.host.nativeElement;
+    const wrap = el.querySelector('.sidebar-content');
+    const q = (n: string) => el.querySelectorAll(`[data-anim="${n}"]`);
+    this.ctx = this.motion.context(gsap => {
+      gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => wrap?.classList.add('intro-done') })
+        .fromTo(q('name'), { clipPath: 'inset(0 100% 0 0)', opacity: 1 }, { clipPath: 'inset(0 0% 0 0)', duration: 1 }, 0)
+        .fromTo(q('title'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.7 }, 0.2)
+        .fromTo(q('desc'), { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.8 }, 0.4)
+        .fromTo(q('nav'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.06, duration: 0.6 }, 0.5)
+        .fromTo(q('social'), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.05, duration: 0.6, ease: 'back.out(2)' }, 0.9);
+
+      if (window.matchMedia?.('(pointer: fine)').matches) {
+        el.querySelectorAll<HTMLElement>('.social-icon').forEach(icon => {
+          const x = gsap.quickTo(icon, 'x', { duration: 0.4, ease: 'power3' });
+          const y = gsap.quickTo(icon, 'y', { duration: 0.4, ease: 'power3' });
+          const move = (e: PointerEvent) => {
+            const r = icon.getBoundingClientRect();
+            const k = (v: number, c: number, s: number) => Math.max(-6, Math.min(6, ((v - c) / s) * 12));
+            x(k(e.clientX, r.left + r.width / 2, r.width));
+            y(k(e.clientY, r.top + r.height / 2, r.height));
+          };
+          const leave = () => { x(0); y(0); };
+          icon.addEventListener('pointermove', move);
+          icon.addEventListener('pointerleave', leave);
+          this.cleanups.push(() => {
+            icon.removeEventListener('pointermove', move);
+            icon.removeEventListener('pointerleave', leave);
+          });
+        });
+      }
+    }, el);
+
+    this.triggers = this.navItems.flatMap(({ id }) => {
+      const trigger = document.getElementById(id);
+      if (!trigger) return [];
+      return [ScrollTrigger.create({
+        trigger, start: 'top center', end: 'bottom center',
+        onToggle: s => s.isActive && this.ngZone.run(() => this.setActive(id)),
+      })];
+    });
+  }
+
+  private setActive(id: string) {
+    if (id === this.activeSection) return;
+    this.activeSection = id;
+    this.router.navigate([], { fragment: id });
+  }
+
   scrollToSection(sectionId: string) {
-    if (sectionId === 'about') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const targetElement = document.getElementById(sectionId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
-    }
+    this.motion.scrollTo(sectionId === 'about' ? 0 : '#' + sectionId);
   }
 
   scrollToInit() {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    this.motion.scrollTo(0);
   }
 
   @HostListener('window:scroll')
   onScroll() {
     this.scrollToState = window.scrollY > 100;
+    if (this.triggers.length && window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 50) return;
 
     const atBottom = (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50;
 
     if (atBottom) {
-      if (this.activeSection !== 'technologies') {
-        this.activeSection = 'technologies';
-        this.router.navigate([], { fragment: 'technologies' });
-      }
+      this.setActive('technologies');
       return;
     }
 
@@ -87,9 +179,6 @@ export class SidebarComponent implements OnInit {
     else if (above('projects')) active = 'projects';
     else if (above('experience')) active = 'experience';
 
-    if (active !== this.activeSection) {
-      this.activeSection = active;
-      this.router.navigate([], { fragment: active });
-    }
+    this.setActive(active);
   }
 }

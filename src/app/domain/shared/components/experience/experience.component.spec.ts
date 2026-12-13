@@ -1,15 +1,42 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { BehaviorSubject, of } from 'rxjs';
 
 import { ExperienceComponent } from './experience.component';
+import { TranslationService } from '../../services/translation/translation.service';
+import { ModalService } from '../../services/modal/modal.service';
+import { Experience } from '../../models/experience.model';
+
+const items = [0, 1, 2, 3, 4].map(
+  i => ({ title: `T${i}`, date: `D${i}`, description: 'd', skills: ['Angular'] }) as Experience
+);
 
 describe('ExperienceComponent', () => {
   let component: ExperienceComponent;
   let fixture: ComponentFixture<ExperienceComponent>;
+  let modal: ModalService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [ExperienceComponent]
-});
+      imports: [ExperienceComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideNoopAnimations(),
+        provideRouter([]),
+        {
+          provide: TranslationService,
+          useValue: {
+            getExperienceData: () => new BehaviorSubject(items),
+            getUiText: () => of({ current: 'Actual', technologies: 'TECNOLOGÍAS' }),
+          },
+        },
+      ],
+    });
+    modal = TestBed.inject(ModalService);
     fixture = TestBed.createComponent(ExperienceComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -17,5 +44,22 @@ describe('ExperienceComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  // cv-redesign-AC-10
+  it('renders 5 timeline items, first is current with badge', () => {
+    const el: HTMLElement = fixture.nativeElement;
+    const li = el.querySelectorAll('.timeline-item');
+    expect(li.length).toBe(5);
+    expect(li[0].classList).toContain('is-current');
+    expect(li[0].querySelector('.current-badge')?.textContent?.trim()).toBe('Actual');
+    expect(li[1].querySelector('.current-badge')).toBeNull();
+  });
+
+  it('opens modal on Enter', () => {
+    const spy = spyOn(modal, 'openExperienceModal');
+    const card = fixture.nativeElement.querySelector('.timeline-item [role=button]') as HTMLElement;
+    card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(spy).toHaveBeenCalled();
   });
 });

@@ -6,36 +6,36 @@
     <span class="ring-text">E</span>
   </a>
   <header>
-    <div class="profile-img-wrapper">
+    <div class="profile-img-wrapper" data-anim="title">
       <img src="assets/profile.jpeg" class="profile-img" alt="Everit Jhon">
     </div>
-    <h1 appGlitchText="Everit Jhon Molero" [glitchOnHover]="false"></h1>
-    <h3 class="important-light">Senior Frontend Engineer</h3>
+    <h1 data-anim="name" appGlitchText="Everit Jhon Molero" [glitchOnHover]="false"></h1>
+    <h3 data-anim="title" class="important-light">Senior Frontend Engineer</h3>
     @if ((description$ | async); as description) {
-      <p class="typed-text">{{description}}</p>
+      <p data-anim="desc" class="typed-text">{{description}}</p>
     }
     <main>
       <ul>
-        @for (item of navItems; track item.id; let i = $index) {
-          <li (click)="scrollToSection(item.id)"
+        @for (item of navItems; track item.id) {
+          <li data-anim="nav" (click)="scrollToSection(item.id)"
               [class.active]="activeSection === item.id"
-              [style.animation-delay]="(i * 100 + 200) + 'ms'">
+              >
             <div class="selector"></div>
             @if ((item.label$ | async); as label) {
-              <a [href]="'#' + item.id">{{label}}</a>
+              <a [href]="'#' + item.id" (click)="$event.preventDefault()">{{label}}</a>
             }
           </li>
         }
       </ul>
     </main>
     <footer>
-      <a href="https://www.linkedin.com/in/everit-jhon" target="_blank" class="social-icon">
+      <a href="https://www.linkedin.com/in/everit-jhon" target="_blank" class="social-icon" data-anim="social" aria-label="LinkedIn">
         <ng-icon name="ionLogoLinkedin"></ng-icon>
       </a>
-      <a href="mailto:everitjhon@gmail.com?subject=Contacto - Everit Jhon, Frontend Developer" target="_blank" class="social-icon">
+      <a href="mailto:everitjhon@gmail.com?subject=Contacto - Everit Jhon, Frontend Developer" target="_blank" class="social-icon" data-anim="social" aria-label="Email">
         <ng-icon name="ionMail"></ng-icon>
       </a>
-      <a id="cv" href="assets/cv.pdf" target="_blank" class="social-icon">
+      <a id="cv" [href]="cvUrl$ | async" target="_blank" rel="noopener" class="social-icon" data-anim="social" aria-label="CV PDF">
         <ng-icon name="ionDownload"></ng-icon>
       </a>
     </footer>

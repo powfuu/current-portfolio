@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { ModalService } from '../../services/modal/modal.service';
 import { Observable, Subscription } from 'rxjs';
+import { TranslationService, UiText } from '../../services/translation/translation.service';
 import { Experience } from '../../models/experience.model';
 import { NgIcon } from '@ng-icons/core';
 import { AsyncPipe } from '@angular/common';
@@ -37,15 +38,18 @@ import { trigger, transition, style, animate } from '@angular/animations';
 export class ExperienceModalComponent implements OnInit, OnDestroy {
   @Input() experience!: Experience;
   isModalOpen$!: Observable<boolean>;
+  ui$!: Observable<UiText>;
   private isOpen = false;
   private modalSub!: Subscription;
 
   constructor(
     private modalService: ModalService,
-    private utilService: UtilService
+    private utilService: UtilService,
+    private translationService: TranslationService
   ) {}
 
   ngOnInit(): void {
+    this.ui$ = this.translationService.getUiText();
     this.isModalOpen$ = this.modalService.experienceModalStatus$;
     this.modalSub = this.isModalOpen$.subscribe(open => this.isOpen = open);
   }

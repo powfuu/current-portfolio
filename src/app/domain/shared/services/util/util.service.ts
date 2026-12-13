@@ -6,12 +6,27 @@ import { Injectable } from '@angular/core';
 export class UtilService {
   constructor() {}
 
+  /** Single source of truth for the active language; anything but 'en' (incl. unset) is 'es'. */
+  lang(): 'es' | 'en' {
+    return localStorage.getItem('lang') === 'en' ? 'en' : 'es';
+  }
+
   langIsEs(): boolean {
-    return localStorage.getItem('lang') === 'es';
+    return this.lang() === 'es';
   }
 
   setLang(lang: 'es' | 'en'): void {
     localStorage.setItem('lang', lang);
+  }
+
+  imgSmall(path: string): string {
+    return path.endsWith('.webp') ? path.replace(/\.webp$/, '-sm.webp') : path;
+  }
+
+  imgSrcset(path: string): string | null {
+    return path.endsWith('.webp')
+      ? `${this.imgSmall(path)} 800w, ${path} 1600w`
+      : null;
   }
 
   getIconForSkill(skill: string): string {

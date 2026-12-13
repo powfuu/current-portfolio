@@ -1,4 +1,5 @@
-// ─── Backdrop ──────────────────────────────────────────────────────────────
+$ease: cubic-bezier(0.16, 1, 0.3, 1);
+$dots: radial-gradient(circle, rgba(var(--primary-rgb), 0.13) 1px, transparent 1px);
 
 .modal-backdrop {
   position: fixed;
@@ -6,10 +7,7 @@
   z-index: 9999;
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
-
-// ─── Wrap (flexbox centering + click-outside) ───────────────────────────────
 
 .modal-wrap {
   position: fixed;
@@ -22,130 +20,106 @@
   box-sizing: border-box;
 }
 
-// ─── Floating sheet ─────────────────────────────────────────────────────────
-
 .modal-sheet {
   position: relative;
   width: 100%;
   max-width: 860px;
   max-height: 90vh;
   border-radius: 20px;
-  overflow: hidden;
-  overflow-y: auto;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
   background: var(--glass-bg);
   backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
   border: 1px solid rgba(var(--primary-rgb), 0.14);
-  box-shadow:
-    0 40px 120px rgba(0, 0, 0, 0.65),
-    0 0 60px rgba(var(--primary-rgb), 0.07),
-    inset 0 1px 0 var(--glass-highlight);
-  will-change: transform;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.65), 0 0 60px rgba(var(--primary-rgb), 0.07), inset 0 1px 0 var(--glass-highlight);
   scrollbar-width: thin;
-  scrollbar-color: rgba(var(--primary-rgb), 0.15) transparent;
-
-  &::-webkit-scrollbar {
-    width: 4px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: rgba(var(--primary-rgb), 0.18);
-    border-radius: 4px;
-  }
+  scrollbar-color: rgba(var(--primary-rgb), 0.18) transparent;
 }
 
-// ─── Hero image ─────────────────────────────────────────────────────────────
-
+// Hero: 16:10 stage, image contained so phone shots stay whole
 .project-hero {
   position: relative;
   width: 100%;
-  height: 340px;
-  background: #070c18;
+  aspect-ratio: 16 / 10;
+  max-height: min(62vh, 560px);
+  display: grid;
+  place-items: center;
+  padding: 4%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(var(--primary-rgb), 0.2), transparent 65%),
+    $dots 0 0 / 22px 22px,
+    #070c18;
+}
+
+.hero-img {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.7));
+  cursor: zoom-in;
+}
+
+.hero-bottom-fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 80px;
+  background: linear-gradient(transparent, var(--navy));
+  pointer-events: none;
+}
+
+.hero-nav-btn, .lightbox-nav, .expand-btn, .close-btn, .lightbox-close {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  overflow: hidden;
-
-  // Dot grid
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, rgba(var(--primary-rgb), 0.13) 1px, transparent 1px);
-    background-size: 22px 22px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  // Radial glow center
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 55%, rgba(var(--primary-rgb), 0.11) 0%, transparent 65%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .hero-img-abs {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    filter: drop-shadow(0 4px 28px rgba(0, 0, 0, 0.8));
-    cursor: zoom-in;
-  }
-}
-
-// ─── Carousel nav buttons ───────────────────────────────────────────────────
-
-.hero-nav-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 3;
-  transition: 0.25s all cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
+  transition: 0.25s all $ease;
 
-  ng-icon {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 16px;
-  }
+  ng-icon { color: rgba(255, 255, 255, 0.9); font-size: 18px; }
 
   &:hover:not(:disabled) {
-    background: rgba(var(--primary-rgb), 0.35);
+    background: rgba(var(--primary-rgb), 0.3);
     border-color: var(--green);
     box-shadow: var(--glow-green);
   }
-
-  &:disabled {
-    opacity: 0.25;
-    cursor: default;
-  }
+  &:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  &:disabled { opacity: 0.25; cursor: default; }
 }
 
+.hero-nav-btn {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 40px;
+  height: 40px;
+  z-index: 3;
+}
 .hero-nav-prev { left: 12px; }
 .hero-nav-next { right: 12px; }
 
-// ─── Dot indicators ─────────────────────────────────────────────────────────
+.expand-btn, .close-btn {
+  position: absolute;
+  top: 18px;
+  width: 38px;
+  height: 38px;
+  z-index: 5;
+}
+.expand-btn { right: 64px; }
+.close-btn { right: 20px; &:hover { rotate: 90deg; } }
 
 .hero-dots {
   position: absolute;
   bottom: 14px;
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 0;
   display: flex;
   gap: 6px;
   z-index: 3;
@@ -154,26 +128,20 @@
 .hero-dot {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  padding: 0;
   border: none;
+  border-radius: 50%;
   background: rgba(255, 255, 255, 0.35);
   cursor: pointer;
   transition: 0.2s all;
-  padding: 0;
 
   &.active {
-    background: var(--green);
-    box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.6);
     width: 18px;
     border-radius: 4px;
-  }
-
-  &:hover:not(.active) {
-    background: rgba(255, 255, 255, 0.65);
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.6);
   }
 }
-
-// ─── Thumbnail strip ────────────────────────────────────────────────────────
 
 .hero-thumbs {
   display: flex;
@@ -183,117 +151,26 @@
   border-bottom: 1px solid rgba(var(--primary-rgb), 0.1);
   overflow-x: auto;
   scrollbar-width: none;
-
-  &::-webkit-scrollbar { display: none; }
 }
 
 .hero-thumb {
   flex-shrink: 0;
   width: 72px;
   height: 46px;
+  padding: 0;
   border-radius: 8px;
   overflow: hidden;
   border: 2px solid transparent;
-  cursor: pointer;
-  transition: 0.2s all cubic-bezier(0.16, 1, 0.3, 1);
-  padding: 0;
   background: rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: 0.2s all $ease;
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  &.active {
-    border-color: var(--green);
-    box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.4);
-  }
-
-  &:hover:not(.active) {
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: scale(1.05);
-  }
+  &.active { border-color: var(--green); box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.4); }
+  &:hover:not(.active) { border-color: rgba(255, 255, 255, 0.3); scale: 1.05; }
+  &:focus-visible { outline: 2px solid var(--green); }
 }
-
-// ─── Hero bottom fade ───────────────────────────────────────────────────────
-
-.hero-bottom-fade {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 80px;
-  background: linear-gradient(to bottom, transparent, var(--navy));
-  pointer-events: none;
-}
-
-
-// ─── Expand + Close buttons ─────────────────────────────────────────────────
-
-.expand-btn, .close-btn {
-  position: absolute;
-  top: 18px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(var(--primary-rgb), 0.18);
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
-  transition: 0.3s all cubic-bezier(0.16, 1, 0.3, 1);
-
-  ng-icon {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 18px;
-  }
-}
-
-.expand-btn {
-  right: 64px;
-
-  &:hover {
-    background: rgba(var(--primary-rgb), 0.18);
-    border-color: var(--green);
-    box-shadow: var(--glow-green);
-    transform: scale(1.1);
-  }
-}
-
-// ─── Close button ──────────────────────────────────────────────────────────
-
-.close-btn {
-  right: 20px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(var(--primary-rgb), 0.18);
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  transition: 0.3s all cubic-bezier(0.16, 1, 0.3, 1);
-
-  ng-icon {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 18px;
-  }
-
-  &:hover {
-    background: rgba(var(--primary-rgb), 0.18);
-    border-color: var(--green);
-    box-shadow: var(--glow-green);
-    transform: scale(1.1) rotate(90deg);
-  }
-}
-
-// ─── Content ────────────────────────────────────────────────────────────────
 
 .sheet-content {
   padding: 28px 36px 36px;
@@ -301,45 +178,28 @@
   flex-direction: column;
   gap: 20px;
 
-  // Stagger children
-  & > * {
-    opacity: 0;
-    animation: childReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  & > *:nth-child(1) { animation-delay: 0.15s; }
-  & > *:nth-child(2) { animation-delay: 0.22s; }
-  & > *:nth-child(3) { animation-delay: 0.29s; }
-  & > *:nth-child(4) { animation-delay: 0.36s; }
+  > * { opacity: 0; animation: childReveal 0.5s $ease forwards; }
+  > :nth-child(2) { animation-delay: 0.22s; }
+  > :nth-child(3) { animation-delay: 0.29s; }
+  > :nth-child(4) { animation-delay: 0.36s; }
 }
 
 @keyframes childReveal {
   from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
 
-// ─── Header row ─────────────────────────────────────────────────────────────
-
-.sheet-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
+.sheet-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 
 .sheet-title {
+  flex: 1;
   color: var(--white);
   font-size: clamp(15px, 2vw, 22px);
   font-weight: 700;
   line-height: 1.25;
-  flex: 1;
 }
 
-.sheet-actions {
-  display: flex;
-  gap: 8px;
-  flex-shrink: 0;
-  flex-wrap: wrap;
-}
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
 
 .visit-btn, .github-btn {
   display: inline-flex;
@@ -351,147 +211,74 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: 0.3s all cubic-bezier(0.16, 1, 0.3, 1);
+  transition: 0.3s all $ease;
 
-  ng-icon {
-    font-size: 16px;
-  }
+  ng-icon { font-size: 16px; }
+  &:hover { transform: translateY(-2px); }
 }
 
 .visit-btn {
   border: 1px solid rgba(var(--primary-rgb), 0.3);
   background: var(--green-tint);
   color: var(--green);
-
-  &:hover {
-    border-color: var(--green);
-    box-shadow: var(--glow-green);
-    transform: translateY(-2px);
-  }
+  &:hover { border-color: var(--green); box-shadow: var(--glow-green); }
 }
 
 .github-btn {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: var(--light-slate);
-
-  &:hover {
-    border-color: rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--white);
-    transform: translateY(-2px);
-  }
+  &:hover { border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1); color: var(--white); }
 }
-
-// ─── Divider ────────────────────────────────────────────────────────────────
 
 .sheet-divider {
   height: 1px;
-  background: linear-gradient(to right, rgba(var(--primary-rgb), 0.3), transparent);
-  border-radius: 1px;
   margin: -8px 0;
+  background: linear-gradient(to right, rgba(var(--primary-rgb), 0.3), transparent);
 }
 
-// ─── Description ────────────────────────────────────────────────────────────
-
 .sheet-description {
+  margin: 0;
   color: var(--light-slate);
   font-size: var(--fz-sm);
   line-height: 1.75;
   white-space: pre-line;
-  margin: 0;
 }
 
-// ─── Stack ──────────────────────────────────────────────────────────────────
-
-.sheet-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.sheet-stack { display: flex; flex-direction: column; gap: 12px; }
 
 .stack-label {
-  display: block;
   font-family: var(--font-mono);
   font-size: var(--fz-x);
   letter-spacing: 0.1em;
   color: var(--slate);
 }
 
-.stack-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
+.stack-grid { display: flex; flex-wrap: wrap; gap: 7px; }
 
 .tec {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--green-tint);
   padding: 6px 12px;
   border-radius: 24px;
+  background: var(--green-tint);
   transition: 0.25s all;
 
-  ng-icon {
-    font-size: var(--fz-md);
-    flex-shrink: 0;
-  }
-
-  p {
-    color: var(--green);
-    font-size: var(--fz-x);
-    margin: 0;
-    line-height: 1;
-  }
-
-  &:hover {
-    box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.3);
-    transform: translateY(-1px);
-  }
+  ng-icon { font-size: var(--fz-md); flex-shrink: 0; }
+  p { margin: 0; color: var(--green); font-size: var(--fz-x); line-height: 1; }
+  &:hover { box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.3); transform: translateY(-1px); }
 }
-
-// ─── Responsive ─────────────────────────────────────────────────────────────
 
 @media screen and (max-width: 700px) {
-  .modal-wrap {
-    padding: 0;
-    align-items: stretch;
-  }
-
-  .modal-sheet {
-    max-width: 100%;
-    max-height: 100%;
-    height: 100dvh;
-    border-radius: 0;
-  }
-
-  .project-hero {
-    height: 260px;
-    flex-shrink: 0;
-  }
-
-  .sheet-content {
-    padding: 22px 22px 36px;
-    flex: 1;
-  }
-
-  .sheet-header {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .visit-btn {
-    align-self: flex-start;
-  }
-
-  .expand-btn {
-    right: 64px;
-  }
+  .modal-wrap { padding: 0; align-items: stretch; }
+  .modal-sheet { max-width: 100%; max-height: 100%; height: 100dvh; border-radius: 0; }
+  .project-hero { max-height: 40vh; }
+  .sheet-content { padding: 22px 22px 36px; }
+  .sheet-header { flex-direction: column; gap: 12px; }
 }
 
-// ─── Lightbox ───────────────────────────────────────────────────────────────
-
+// Lightbox
 .lightbox-wrap {
   position: fixed;
   inset: 0;
@@ -502,34 +289,15 @@
   padding: 32px 80px;
   box-sizing: border-box;
   cursor: zoom-out;
-  background: #070c18;
   overflow: hidden;
-
-  // Dot grid — mismo patrón que el hero del modal
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, rgba(var(--primary-rgb), 0.13) 1px, transparent 1px);
-    background-size: 22px 22px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  // Radial glow central
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 50%, rgba(var(--primary-rgb), 0.1) 0%, transparent 65%);
-    pointer-events: none;
-    z-index: 0;
-  }
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(var(--primary-rgb), 0.1), transparent 65%),
+    $dots 0 0 / 22px 22px,
+    #070c18;
 }
 
 .lightbox-img-wrap {
   position: relative;
-  z-index: 2;
   width: calc(100% - 160px);
   height: calc(100vh - 64px);
   display: flex;
@@ -542,136 +310,53 @@
   position: absolute;
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
   object-fit: contain;
   border-radius: 10px;
 }
 
 .lightbox-nav {
   position: fixed;
-  z-index: 999999;
+  z-index: 9999999;
   top: 50%;
-  transform: translateY(-50%);
+  translate: 0 -50%;
   width: 52px;
   height: 52px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(10px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999999;
-  cursor: pointer;
-  transition: 0.25s all cubic-bezier(0.16, 1, 0.3, 1);
-
-  ng-icon {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 22px;
-  }
-
-  &:hover:not(:disabled) {
-    background: rgba(var(--primary-rgb), 0.3);
-    border-color: var(--green);
-    box-shadow: var(--glow-green);
-    transform: translateY(-50%) scale(1.08);
-  }
-
-  &:disabled {
-    opacity: 0.2;
-    cursor: default;
-  }
+  ng-icon { font-size: 22px; }
 }
-
 .lightbox-nav-prev { left: 24px; }
 .lightbox-nav-next { right: 24px; }
 
-@media screen and (max-width: 600px) {
-  .lightbox-wrap {
-    padding: 56px 0 0;
-  }
-
-  .lightbox-img-wrap {
-    width: 100%;
-    height: calc(100vh - 56px);
-  }
-
-  .lightbox-nav {
-    width: 40px;
-    height: 40px;
-
-    ng-icon { font-size: 18px; }
-  }
-
-  .lightbox-nav-prev { left: 6px; }
-  .lightbox-nav-next { right: 6px; }
-
-  .lightbox-close {
-    top: 12px;
-    right: 12px;
-    width: 38px;
-    height: 38px;
-  }
-}
-
 .lightbox-close {
   position: fixed;
-  z-index: 999999;
+  z-index: 9999999;
   top: 20px;
   right: 24px;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(var(--primary-rgb), 0.25);
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999999;
-  transition: 0.3s all cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-
-  ng-icon {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 20px;
-  }
-
-  &:hover {
-    background: rgba(var(--primary-rgb), 0.2);
-    border-color: var(--green);
-    box-shadow: var(--glow-green);
-    transform: scale(1.1) rotate(90deg);
-  }
+  &:hover { rotate: 90deg; }
 }
 
-// ─── Light mode overrides ────────────────────────────────────────────────────
+@media screen and (max-width: 600px) {
+  .lightbox-wrap { padding: 56px 0 0; }
+  .lightbox-img-wrap { width: 100%; height: calc(100vh - 56px); }
+  .lightbox-nav { width: 40px; height: 40px; }
+  .lightbox-nav-prev { left: 6px; }
+  .lightbox-nav-next { right: 6px; }
+  .lightbox-close { top: 12px; right: 12px; width: 38px; height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-content > * { animation: none; opacity: 1; }
+  .hero-nav-btn, .hero-thumb, .close-btn, .lightbox-close { transition: none; }
+}
 
 :host-context(.light) {
   .github-btn {
     border-color: var(--dark-slate);
     background: transparent;
     color: var(--slate);
-
-    &:hover {
-      border-color: var(--green);
-      background: var(--green-tint);
-      color: var(--important);
-      box-shadow: none;
-    }
+    &:hover { border-color: var(--green); background: var(--green-tint); color: var(--important); }
   }
-
-  .hero-thumbs {
-    background: rgba(var(--primary-rgb), 0.05);
-    border-bottom-color: rgba(var(--primary-rgb), 0.1);
-  }
-
-  .hero-thumb {
-    background: rgba(var(--primary-rgb), 0.07);
-
-    &:hover:not(.active) {
-      border-color: rgba(var(--primary-rgb), 0.4);
-    }
-  }
+  .hero-thumbs { background: rgba(var(--primary-rgb), 0.05); }
+  .hero-thumb { background: rgba(var(--primary-rgb), 0.07); }
 }

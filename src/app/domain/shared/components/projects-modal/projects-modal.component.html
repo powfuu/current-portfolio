@@ -2,28 +2,27 @@
   <div class="modal-backdrop" (click)="closeModal()" @backdropFade></div>
 
   <div class="modal-wrap" (click)="closeModal()" @sheetReveal>
-    <div class="modal-sheet" (click)="$event.stopPropagation()">
+    <div class="modal-sheet" data-lenis-prevent role="dialog" aria-modal="true" [attr.aria-label]="project.title" (click)="$event.stopPropagation()">
 
       <!-- Hero image -->
       <div class="project-hero">
-        <img loading="lazy"
-             [class]="'hero-img-abs ' + project.className"
+        <img class="hero-img" width="1600" height="1000" decoding="async"
              [@imageFade]="currentImgIndex"
              [src]="currentHeroImg()"
              [alt]="project.title"
              (click)="openLightbox()" />
 
         @if (hasMultipleImages()) {
-          <button class="hero-nav-btn hero-nav-prev" (click)="prevImage()" [disabled]="currentImgIndex === 0" aria-label="Previous image">
+          <button class="hero-nav-btn hero-nav-prev" (click)="prevImage()" [disabled]="currentImgIndex === 0" [attr.aria-label]="(ui$ | async)?.prevImage">
             <ng-icon name="ionChevronBack"></ng-icon>
           </button>
-          <button class="hero-nav-btn hero-nav-next" (click)="nextImage()" [disabled]="currentImgIndex === allImages().length - 1" aria-label="Next image">
+          <button class="hero-nav-btn hero-nav-next" (click)="nextImage()" [disabled]="currentImgIndex === allImages().length - 1" [attr.aria-label]="(ui$ | async)?.nextImage">
             <ng-icon name="ionChevronForward"></ng-icon>
           </button>
 
           <div class="hero-dots">
             @for (img of allImages(); track img; let i = $index) {
-              <button class="hero-dot" [class.active]="i === currentImgIndex" (click)="setImage(i)" [attr.aria-label]="'Image ' + (i + 1)"></button>
+              <button class="hero-dot" [class.active]="i === currentImgIndex" (click)="setImage(i)" [attr.aria-label]="((ui$ | async)?.imageN ?? '') + ' ' + (i + 1)"></button>
             }
           </div>
         }
@@ -34,18 +33,18 @@
       @if (hasMultipleImages()) {
         <div class="hero-thumbs">
           @for (img of allImages(); track img; let i = $index) {
-            <button class="hero-thumb" [class.active]="i === currentImgIndex" (click)="setImage(i)" [attr.aria-label]="'View image ' + (i + 1)">
-              <img [src]="img" [alt]="project.title + ' ' + (i + 1)" loading="lazy" />
+            <button class="hero-thumb" [class.active]="i === currentImgIndex" (click)="setImage(i)" [attr.aria-label]="project.title + ' ' + (i + 1)">
+              <img [src]="imgSmall(img)" [alt]="project.title + ' ' + (i + 1)" width="144" height="92" loading="lazy" decoding="async" />
             </button>
           }
         </div>
       }
 
       <!-- Expand + Close buttons -->
-      <button class="expand-btn" (click)="openLightbox()" aria-label="Expand image">
+      <button class="expand-btn" (click)="openLightbox()" [attr.aria-label]="(ui$ | async)?.expandImage">
         <ng-icon name="ionExpandOutline"></ng-icon>
       </button>
-      <button class="close-btn" (click)="closeModal()" aria-label="Close">
+      <button class="close-btn" (click)="closeModal()" [attr.aria-label]="(ui$ | async)?.close">
         <ng-icon name="ionClose"></ng-icon>
       </button>
 
@@ -58,7 +57,7 @@
             @if (project.url) {
               <a class="visit-btn" [href]="project.url" target="_blank" rel="noopener noreferrer">
                 <ng-icon name="ionGlobeOutline"></ng-icon>
-                Visitar
+                {{ (ui$ | async)?.visit }}
               </a>
             }
             @if (project.githubUrl) {
@@ -75,7 +74,7 @@
         <p class="sheet-description">{{project.description}}</p>
 
         <div class="sheet-stack">
-          <span class="stack-label">STACK</span>
+          <span class="stack-label">{{ (ui$ | async)?.stack }}</span>
           <div class="stack-grid">
             @for (tec of project.stack; track trackByFn($index, tec)) {
               <div class="tec">
@@ -107,18 +106,18 @@
         <button class="lightbox-nav lightbox-nav-prev"
                 (click)="$event.stopPropagation(); prevImage()"
                 [disabled]="currentImgIndex === 0"
-                aria-label="Previous image">
+                [attr.aria-label]="(ui$ | async)?.prevImage">
           <ng-icon name="ionChevronBack"></ng-icon>
         </button>
         <button class="lightbox-nav lightbox-nav-next"
                 (click)="$event.stopPropagation(); nextImage()"
                 [disabled]="currentImgIndex === allImages().length - 1"
-                aria-label="Next image">
+                [attr.aria-label]="(ui$ | async)?.nextImage">
           <ng-icon name="ionChevronForward"></ng-icon>
         </button>
       }
 
-      <button class="lightbox-close" (click)="closeLightbox()" aria-label="Close fullscreen">
+      <button class="lightbox-close" (click)="closeLightbox()" [attr.aria-label]="(ui$ | async)?.closeFullscreen">
         <ng-icon name="ionClose"></ng-icon>
       </button>
     </div>

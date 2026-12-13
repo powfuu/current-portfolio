@@ -1,19 +1,23 @@
 <div class="projects-container">
   @if ((projectsText$ | async); as projectsText) {
-    <h2 class="head-title" appRevealOnScroll revealDirection="left">{{projectsText}}</h2>
+    <h2 class="head-title">{{projectsText}}</h2>
   }
 
-  <div class="projects-grid" [class.transitioning]="isTransitioning">
-    @for (p of paginatedProjects(); track p.title; let i = $index) {
-      <div
+  <div class="projects-grid">
+    @for (p of paginatedProjects(); track p.title) {
+      <article
         class="project-card gradient-border"
-        appRevealOnScroll revealDirection="up" [revealDelay]="i * 70"
+        role="button" tabindex="0"
         appTiltOnHover [tiltIntensity]="5" [tiltScale]="1.02"
-        (click)="openProjectsModal(p)">
+        [attr.aria-label]="p.title"
+        (click)="openProjectsModal(p)"
+        (keydown.enter)="openProjectsModal(p)"
+        (keydown.space)="$event.preventDefault(); openProjectsModal(p)">
 
-        <div class="card-image-wrap">
-          <img loading="lazy" [src]="p.imgs?.[0] ?? p.img" [alt]="p.title"
-               [class]="isTopAligned(p.id) ? 'card-img card-img--top' : 'card-img'" />
+        <div class="card-stage" [class.is-svg]="isSvg(cover(p))">
+          <img [src]="isSvg(cover(p)) ? cover(p) : imgSmall(cover(p))" [attr.srcset]="imgSrcset(cover(p))"
+               sizes="(max-width: 600px) 92vw, (max-width: 1400px) 45vw, 560px"
+               width="800" height="500" loading="lazy" decoding="async" [alt]="p.title" />
           @if (p.imgs && p.imgs.length > 1) {
             <div class="card-img-count">
               <ng-icon name="ionImagesOutline"></ng-icon>
@@ -21,10 +25,9 @@
             </div>
           }
           <div class="card-overlay">
-            <span class="overlay-label">Ver proyecto</span>
+            <span class="overlay-label">{{ (ui$ | async)?.viewProject }}</span>
             <ng-icon name="ionChevronForward" class="overlay-icon"></ng-icon>
           </div>
-          <div class="card-image-gradient"></div>
         </div>
 
         <div class="card-body">
@@ -43,7 +46,7 @@
             }
           </div>
         </div>
-      </div>
+      </article>
     }
   </div>
 

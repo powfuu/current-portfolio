@@ -1,13 +1,14 @@
-import { Component, OnInit, OnDestroy, signal, computed } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, OnDestroy, signal, computed, inject, NgZone, ChangeDetectorRef } from '@angular/core';
 import { Subscription, Observable } from 'rxjs';
 import { Projects } from '../../models/projects.model';
 import { ModalService } from '../../services/modal/modal.service';
-import { TranslationService } from '../../services/translation/translation.service';
+import { TranslationService, UiText } from '../../services/translation/translation.service';
 import { ProjectsModalComponent } from '../projects-modal/projects-modal.component';
 import { AsyncPipe } from '@angular/common';
 import { UtilService } from '../../services/util/util.service';
 import { NgIcon } from '@ng-icons/core';
-import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
+import { MotionService } from '../../services/motion/motion.service';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TiltOnHoverDirective } from '../../directives/tilt-on-hover.directive';
 
 @Component({
@@ -15,10 +16,18 @@ import { TiltOnHoverDirective } from '../../directives/tilt-on-hover.directive';
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.scss'],
   standalone: true,
-  imports: [ProjectsModalComponent, AsyncPipe, NgIcon, RevealOnScrollDirective, TiltOnHoverDirective],
+  imports: [ProjectsModalComponent, AsyncPipe, NgIcon, TiltOnHoverDirective],
 })
-export class ProjectsComponent implements OnInit, OnDestroy {
-  isTransitioning = false;
+export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
+  private motion = inject(MotionService);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private ngZone = inject(NgZone);
+  private cdr = inject(ChangeDetectorRef);
+  private ctx?: { revert(): void };
+  private pageCtx?: { revert(): void };
+  private destroyed = false;
+  private rafId = 0;
+  ui$!: Observable<UiText>;
   projectsText$!: Observable<string>;
   projectSelected!: Projects;
 
@@ -54,24 +63,80 @@ export class ProjectsComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.projectsText$ = this.translationService.getProjectsText();
+    this.ui$ = this.translationService.getUiText();
     this.sub = this.translationService.getProjectsData().subscribe(projects => {
       this.allProjects.set(projects);
       this.currentPage.set(1);
+      if (this.viewReady) this.scheduleEntrance();
     });
   }
 
+  private viewReady = false;
+
+  ngAfterViewInit(): void {
+    this.viewReady = true;
+    this.scheduleEntrance();
+  }
+
   ngOnDestroy(): void {
+    this.destroyed = true;
     this.sub?.unsubscribe();
+    this.pageCtx?.revert();
+    cancelAnimationFrame(this.rafId);
+    this.ctx?.revert();
+  }
+
+  /** Scroll-driven card entrance. clearProps hands `transform` back to the tilt directive. */
+  private scheduleEntrance(): void {
+    this.ctx?.revert();
+    this.ctx = undefined;
+    cancelAnimationFrame(this.rafId);
+    this.rafId = requestAnimationFrame(() => {
+      const root = this.host.nativeElement;
+      this.ctx = this.motion.context(g => {
+        if (!root.querySelector('.project-card')) return;
+        ScrollTrigger.batch(root.querySelectorAll('.project-card'), {
+          start: 'top 88%',
+          once: true,
+          onEnter: els =>
+            g.from(els, {
+              y: 70, opacity: 0, rotateX: 10, transformPerspective: 900,
+              stagger: 0.08, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity',
+            }),
+        });
+      }, root);
+    });
   }
 
   changePage(page: number): void {
     if (page < 1 || page > this.totalPages() || page === this.currentPage()) return;
-    this.isTransitioning = true;
-    setTimeout(() => {
+    const swap = () => {
       this.currentPage.set(page);
-      this.isTransitioning = false;
-      document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 180);
+      this.motion.scrollTo('#projects');
+    };
+    const cards = this.host.nativeElement.querySelectorAll('.project-card');
+    if (this.motion.mode() === 'reduced' || !cards.length) {
+      swap();
+      return;
+    }
+    this.pageCtx?.revert();
+    this.pageCtx = this.motion.context(g => {
+      g.to(cards, {
+        opacity: 0, y: -20, stagger: 0.03, duration: 0.25,
+        // GSAP ticks outside the zone: re-enter it so the swap renders, then animate the NEW cards.
+        onComplete: () => this.ngZone.run(() => {
+          if (this.destroyed) return;
+          swap();
+          this.cdr.detectChanges(); // render the new page synchronously, then animate its nodes
+          const root = this.host.nativeElement;
+          this.pageCtx = this.motion.context(g2 => {
+            g2.from(root.querySelectorAll('.project-card'), {
+              y: 30, opacity: 0, stagger: 0.05, duration: 0.6, clearProps: 'transform,opacity',
+            });
+          }, root);
+        }),
+      });
+    }, this.host.nativeElement);
   }
 
   openProjectsModal(project: Projects): void {
@@ -79,10 +144,20 @@ export class ProjectsComponent implements OnInit, OnDestroy {
     this.modalService.openProjectsModal();
   }
 
-  private readonly topAlignedIds = new Set([112, 113, 115]);
+  cover(p: Projects): string {
+    return p.imgs?.[0] ?? p.img;
+  }
 
-  isTopAligned(id: number): boolean {
-    return this.topAlignedIds.has(id);
+  isSvg(path: string): boolean {
+    return path.endsWith('.svg');
+  }
+
+  imgSmall(path: string): string {
+    return this.utilService.imgSmall(path);
+  }
+
+  imgSrcset(path: string): string | null {
+    return this.utilService.imgSrcset(path);
   }
 
   getSkillIcon(skill: string): string {

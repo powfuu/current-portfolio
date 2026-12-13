@@ -1,34 +1,40 @@
 <div class="experience-container">
   @if ((experience$ | async); as experience) {
-    <div class="experience-content">
-      <div class="timeline-line"></div>
-      @for (exp of experience; track exp; let i = $index) {
-        <div (click)="openExperienceModal(exp)" class="experience glass-hover gradient-border"
-          appRevealOnScroll revealDirection="up" [revealDelay]="i * 80"
-          appTiltOnHover [tiltIntensity]="4" [tiltScale]="1.02"
-          [class.notselected]="isHovered !== exp.title" (mouseenter)="isHovered = exp.title"
-          (mouseleave)="isHovered = null">
-          <div class="scan-line"></div>
-          <div class="timeline-dot"></div>
-          <div class="date-content">
-            <p>{{exp.date}}</p>
-          </div>
-          <div class="content">
-            <p class="title">{{exp.title}}</p>
-            <p class="description">{{exp.description}}</p>
-            <div class="skills-content">
-              @for (skill of exp.skills; track trackByFn($index, skill)) {
-                <div class="skill">
-                  @if (getSkillIcon(skill)) {
-                    <ng-icon [name]="getSkillIcon(skill)" [color]="getSkillColor(skill)"></ng-icon>
-                  }
-                  <p>{{skill}}</p>
-                </div>
+    <div class="timeline-wrap">
+    <div class="timeline-progress" aria-hidden="true"></div>
+    <ol class="timeline">
+      @for (exp of experience; track $index) {
+        <li class="timeline-item" [class.is-current]="$first">
+          <span class="node" aria-hidden="true"></span>
+          <div class="card glass-hover gradient-border" role="button" tabindex="0" [attr.aria-label]="exp.title"
+            appTiltOnHover [tiltIntensity]="4" [tiltScale]="1.02"
+            (click)="openExperienceModal(exp)"
+            (keydown.enter)="onCardKey($event, exp)"
+            (keydown.space)="onCardKey($event, exp)">
+            <div class="date-content">
+              <p>{{exp.date}}</p>
+              @if ($first) {
+                <span class="current-badge">{{ (ui$ | async)?.current }}</span>
               }
             </div>
+            <div class="content">
+              <p class="title">{{exp.title}}</p>
+              <p class="description">{{exp.description}}</p>
+              <div class="skills-content">
+                @for (skill of exp.skills; track $index) {
+                  <div class="skill">
+                    @if (getSkillIcon(skill)) {
+                      <ng-icon [name]="getSkillIcon(skill)" [color]="getSkillColor(skill)"></ng-icon>
+                    }
+                    <p>{{skill}}</p>
+                  </div>
+                }
+              </div>
+            </div>
           </div>
-        </div>
+        </li>
       }
+    </ol>
     </div>
   }
 </div>

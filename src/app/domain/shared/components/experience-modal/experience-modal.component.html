@@ -9,7 +9,7 @@
         <ng-icon name="ionClose"></ng-icon>
       </button>
 
-      <div class="panel-inner">
+      <div class="panel-inner" data-lenis-prevent>
         <div class="panel-header">
           <span class="panel-date">{{experience.date}}</span>
           <h1 class="panel-title">{{experience.title}}</h1>
@@ -34,7 +34,7 @@
         }
 
         <div class="panel-skills">
-          <span class="skills-label">TECNOLOGÍAS</span>
+          <span class="skills-label">{{ (ui$ | async)?.technologies }}</span>
           <div class="skills-content">
             @for (skill of experience.skills; track trackByFn($index, skill)) {
               <div class="skill">

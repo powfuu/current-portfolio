@@ -9,163 +9,139 @@
   margin: 25px 0 40px;
 }
 
-// ===== MARQUEE WRAPPER =====
-// overflow: visible so hover lift isn't clipped; mask only horizontal
-
-.marquee-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 10px 0;
-  overflow-x: hidden;
-  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-}
-
-.marquee-row {
-  overflow: visible;
+// ===== GALAXY =====
+.tech-galaxy-host {
+  position: relative;
   width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 520px;
+  margin: 0 auto 40px;
+  border-radius: 24px;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(var(--primary-rgb), 0.1), transparent 70%);
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
 }
 
-.marquee-track {
+.tech-galaxy-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+  pointer-events: none;
+}
+
+// ===== GROUPS =====
+.tech-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px 32px;
+}
+
+.tech-group h3 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.tech-chips {
   display: flex;
-  gap: 14px;
-  width: max-content;
-  will-change: transform;
-  animation: marquee-ltr linear infinite;
-
-  &.reverse {
-    animation-name: marquee-rtl;
-  }
-
-  &:hover {
-    animation-play-state: paused;
-  }
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-@keyframes marquee-ltr {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes marquee-rtl {
-  0%   { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-// ===== TECH CARD =====
-
-.tech-card {
+.tech-chip {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 20px;
-  border-radius: 12px;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
   border: 1px solid rgba(var(--primary-rgb), 0.12);
   background: rgba(10, 25, 47, 0.82);
-  white-space: nowrap;
-  cursor: default;
-  flex-shrink: 0;
-  transition:
-    border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    background   0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow   0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    transform    0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 
-  &:hover {
+  &:hover,
+  &.is-highlighted {
     border-color: rgba(var(--primary-rgb), 0.6);
     background: rgba(var(--primary-rgb), 0.07);
-    box-shadow:
-      0 0 20px rgba(var(--primary-rgb), 0.16),
-      0 6px 24px rgba(0, 0, 0, 0.35),
-      inset 0 1px 0 rgba(var(--primary-rgb), 0.15);
-    transform: translateY(-5px) scale(1.03);
-
-    .tech-name        { color: var(--green); }
-    img               { filter: drop-shadow(0 0 7px rgba(var(--primary-rgb), 0.45)); }
-    .tech-icon        { filter: drop-shadow(0 0 7px currentColor); }
-    .tech-fallback-icon {
-      color: var(--green);
-      border-color: rgba(var(--primary-rgb), 0.5);
-      box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.3);
-    }
   }
+
+  &.is-highlighted {
+    animation: chip-ring 1.2s ease-out;
+  }
+}
+
+@keyframes chip-ring {
+  0% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.7); }
+  100% { box-shadow: 0 0 0 14px rgba(var(--primary-rgb), 0); }
 }
 
 .tech-icon {
-  font-size: 26px;
+  font-size: 20px;
   display: flex;
   flex-shrink: 0;
-  transition: filter 0.28s ease;
 }
 
 img {
-  height: 26px;
-  max-width: 52px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
   flex-shrink: 0;
-  transition: filter 0.28s ease;
 }
 
 .tech-fallback-icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
   background: rgba(var(--primary-rgb), 0.08);
-  border: 1px solid rgba(var(--primary-rgb), 0.18);
   color: var(--light-slate);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .tech-name {
   color: var(--light-slate);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: color 0.28s ease;
 }
-
-// ===== LIGHT MODE =====
 
 :host-context(.light) {
-  .tech-card {
+  .tech-chip {
     background: rgba(241, 245, 249, 0.95);
     border-color: rgba(13, 148, 136, 0.14);
-
-    &:hover {
-      border-color: rgba(13, 148, 136, 0.65);
-      background: rgba(13, 148, 136, 0.06);
-      box-shadow: 0 0 20px rgba(13, 148, 136, 0.15), 0 6px 24px rgba(0,0,0,0.08), inset 0 1px 0 rgba(13,148,136,0.15);
-      transform: translateY(-5px) scale(1.03);
-      .tech-name { color: var(--important); }
-      img { filter: drop-shadow(0 0 7px rgba(13, 148, 136, 0.45)); }
-    }
+    &:hover, &.is-highlighted { border-color: rgba(13, 148, 136, 0.65); background: rgba(13, 148, 136, 0.06); }
   }
   .tech-name { color: var(--slate); }
-  .tech-fallback-icon { background: rgba(13,148,136,0.07); border-color: rgba(13,148,136,0.18); }
 }
 
-// ===== RESPONSIVE =====
-
-@media (max-width: 1000px) {
-  .marquee-wrapper { gap: 14px; }
-  .tech-card { padding: 9px 15px; gap: 8px; }
-  .tech-icon { font-size: 22px; }
-  img { height: 22px; max-width: 44px; }
-  .tech-name { font-size: 12px; }
+@media (max-width: 767px) {
+  .tech-galaxy-host { aspect-ratio: auto; height: 360px; }
 }
 
 @media (max-width: 500px) {
   .technologies-container { padding-top: 40px; }
-  .marquee-wrapper { gap: 10px; }
-  .tech-card { padding: 8px 12px; gap: 7px; }
-  .tech-icon { font-size: 20px; }
-  img { height: 20px; max-width: 38px; }
-  .tech-name { font-size: 11px; }
+  .tech-groups { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-chip { transition: none; &.is-highlighted { animation: none; } }
 }

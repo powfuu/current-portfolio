@@ -1,3 +1,4 @@
+// cv-redesign-AC-14
 describe('Prueba de portfolio', () => {
   beforeEach(() => {
     cy.visit('http://localhost:4200/#about');
@@ -13,8 +14,11 @@ describe('Prueba de portfolio', () => {
     cy.get('[href="https://www.linkedin.com/in/everit-jhon"]').click();
   });
 
-  it('validar que el link de PDF cv ', () => {
-    cy.get('#cv > ng-icon >svg >path ').click({ force: true });
+  it('validar que el link de PDF cv sigue el idioma', () => {
+    cy.get('#cv').should('have.attr', 'href').and('match', /assets\/cv-es\.pdf$/);
+    cy.get('.pill-trigger').click();
+    cy.get('.menu-item').contains('en').click();
+    cy.get('#cv').should('have.attr', 'href').and('match', /assets\/cv-en\.pdf$/);
   });
 
   it('validar que el link de enviar correo abra ', () => {
@@ -31,20 +35,41 @@ describe('Prueba de portfolio', () => {
   });
 
   it('validar la navegacion del menu', () => {
-    //Prueba de tec
-    cy.get(':nth-child(4) > a').click();
-    cy.get('.technologies-content').should('be.visible');
+    cy.get('li[data-anim="nav"] a[href="#technologies"]').click({ force: true });
+    cy.get('.technologies-container').should('exist');
 
-    //Prueba de proyectos
-    cy.get('ul > :nth-child(3) > a').click();
-    cy.get('.projects-content').should('be.visible');
+    cy.get('li[data-anim="nav"] a[href="#projects"]').click({ force: true });
+    cy.get('.projects-container').should('exist');
 
-    //prueba de experiencia
-    cy.get(':nth-child(2) > a').click();
-    cy.get('.experience-content').should('be.visible');
+    cy.get('li[data-anim="nav"] a[href="#experience"]').click({ force: true });
+    cy.get('.timeline-item').should('exist');
 
-    // prueba de acerca de mi
-    cy.get('ul > :nth-child(1) > a').click();
-    cy.get('pre').should('be.visible');
+    cy.get('li[data-anim="nav"] a[href="#about"]').click({ force: true });
+    cy.get('#about').should('exist');
+  });
+
+  // cv-redesign-AC-6
+  it('hover/tilt inline transform survives on revealed cards (.revealed no longer !important)', () => {
+    cy.document().then((doc) => {
+      const el = doc.createElement('div');
+      el.className = 'reveal revealed';
+      el.style.transition = 'none';
+      el.style.transform = 'translateX(17px)';
+      doc.body.appendChild(el);
+      cy.window().should((win) => {
+        expect(win.getComputedStyle(el).transform).to.eq('matrix(1, 0, 0, 1, 17, 0)');
+      });
+      cy.then(() => el.remove());
+    });
+  });
+
+  // cv-redesign-AC-14
+  it('scroll progress bar y custom cursor existen y el chatbot responde', () => {
+    cy.get('app-scroll-indicator').should('exist');
+    cy.get('app-custom-cursor').should('exist');
+    cy.get('.chatbot-container').scrollIntoView();
+    cy.get('.chatbot-container input').type('hola{enter}');
+    cy.get('.message.user').should('exist');
+    cy.get('.message.bot').should('have.length.at.least', 1);
   });
 });

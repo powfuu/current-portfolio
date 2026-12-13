@@ -1,10 +1,83 @@
 import { Injectable } from '@angular/core';
 import { UtilService } from '../util/util.service';
-import { BehaviorSubject, first, forkJoin, Observable, take } from 'rxjs';
+import {
+  BehaviorSubject,
+  distinctUntilChanged,
+  first,
+  forkJoin,
+  map,
+  Observable,
+  take,
+} from 'rxjs';
 import { Experience } from '../../models/experience.model';
 import { Projects } from '../../models/projects.model';
 import { PortfolioService } from '../portfolio/portfolio.service';
-import { Technologies } from '../../models/technologies.model';
+import { TechCategory, Technologies } from '../../models/technologies.model';
+
+export interface UiText {
+  viewProject: string;
+  visit: string;
+  stack: string;
+  technologies: string;
+  current: string;
+  dragHint: string;
+  imageN: string;
+  prevImage: string;
+  nextImage: string;
+  expandImage: string;
+  close: string;
+  closeFullscreen: string;
+  categories: Record<TechCategory, string>;
+}
+
+const UI_TEXT: Record<'es' | 'en', UiText> = {
+  es: {
+    viewProject: 'Ver proyecto',
+    visit: 'Visitar',
+    stack: 'STACK',
+    technologies: 'TECNOLOGÍAS',
+    current: 'Actual',
+    dragHint: 'Arrastra para explorar',
+    imageN: 'Imagen',
+    prevImage: 'Imagen anterior',
+    nextImage: 'Imagen siguiente',
+    expandImage: 'Ampliar imagen',
+    close: 'Cerrar',
+    closeFullscreen: 'Cerrar pantalla completa',
+    categories: {
+      frontend: 'Frontend',
+      mobile: 'Móvil',
+      backend: 'Backend y datos',
+      testing: 'Testing',
+      tooling: 'Herramientas y DevOps',
+      ai: 'IA',
+      practices: 'Arquitectura y prácticas',
+    },
+  },
+  en: {
+    viewProject: 'View project',
+    visit: 'Visit',
+    stack: 'STACK',
+    technologies: 'TECHNOLOGIES',
+    current: 'Current',
+    dragHint: 'Drag to explore',
+    imageN: 'Image',
+    prevImage: 'Previous image',
+    nextImage: 'Next image',
+    expandImage: 'Expand image',
+    close: 'Close',
+    closeFullscreen: 'Close fullscreen',
+    categories: {
+      frontend: 'Frontend',
+      mobile: 'Mobile',
+      backend: 'Backend & Data',
+      testing: 'Testing',
+      tooling: 'Tooling & DevOps',
+      ai: 'AI',
+      practices: 'Architecture & Practices',
+    },
+  },
+};
 
 @Injectable({
   providedIn: 'root',
@@ -17,6 +90,8 @@ export class TranslationService {
   experience$: BehaviorSubject<string> = new BehaviorSubject<string>('');
   projects$: BehaviorSubject<string> = new BehaviorSubject<string>('');
   technologies$: BehaviorSubject<string> = new BehaviorSubject<string>('');
+  lang$: BehaviorSubject<'es' | 'en'>;
+  uiText$: BehaviorSubject<UiText>;
   experienceData$: BehaviorSubject<Experience[]> = new BehaviorSubject<
     Experience[]
   >([]);
@@ -30,13 +105,35 @@ export class TranslationService {
   constructor(
     private utilService: UtilService,
     private portfolioService: PortfolioService
-  ) {}
+  ) {
+    const lang = this.utilService.lang();
+    this.lang$ = new BehaviorSubject<'es' | 'en'>(lang);
+    this.uiText$ = new BehaviorSubject<UiText>(UI_TEXT[lang]);
+  }
 
   refreshTranslations(): void {
+    const lang = this.utilService.lang();
+    this.lang$.next(lang);
+    this.uiText$.next(UI_TEXT[lang]);
     this.refreshAbout();
     this.refreshSideBar();
     this.refreshData();
     this.refreshProjectsTexts();
+  }
+
+  getLang(): Observable<'es' | 'en'> {
+    return this.lang$;
+  }
+
+  getCvUrl(): Observable<string> {
+    return this.lang$.pipe(
+      map((l) => `assets/cv-${l}.pdf`),
+      distinctUntilChanged()
+    );
+  }
+
+  getUiText(): Observable<UiText> {
+    return this.uiText$;
   }
 
   getExperienceData(): Observable<Experience[]> {

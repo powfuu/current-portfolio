@@ -1,7 +1,28 @@
 [
   {
+    "title": "Software Analyst ― Capitole Consulting",
+    "date": "ENERO 2027, ACTUALIDAD",
+    "description": "Trabajo como Software Analyst en Capitole Consulting, analizando requisitos de negocio y técnicos, traduciéndolos en especificaciones funcionales y técnicas claras y colaborando estrechamente con los equipos de desarrollo para diseñar, validar y entregar soluciones de software escalables, aportando mi experiencia frontend en cada etapa del ciclo de vida del producto.",
+    "skills": [
+      "Análisis de software",
+      "Análisis funcional",
+      "Angular",
+      "TypeScript",
+      "API REST",
+      "Jira/Confluence",
+      "SCRUM",
+      "Git"
+    ],
+    "links": [
+      {
+        "label": "Sobre la empresa",
+        "url": "https://www.capitole-consulting.com/"
+      }
+    ]
+  },
+  {
     "title": "Frontend Developer & Frontend Lead ― Profile Software Services, Madrid",
-    "description": "Trabajo actualmente como Frontend Developer & Frontend Lead para el cliente de Mutua Madrileña aplicando mis conocimientos para la implementación de soluciones tecnológicas de Front, instruir a mis compañeros, analizar las mejores tecnologías para aplicar en nuestro día a día, mantener & mejorar la estabilidad de los proyectos en los que me encuentro trabajando (7 proyectos) y agregar nuevas funcionalidades en estos proyectos.\n\nTambién he tenido el papel de llevar a cabo la arquitectura de diversos proyectos y realizar las migraciones & actualizaciones de las tecnologías necesarias (Angular, Capacitor, Cordova, Ionic, jQuery)",
+    "description": "Trabajé como Frontend Developer & Frontend Lead para el cliente Mutua Madrileña aplicando mis conocimientos en la implementación de soluciones tecnológicas de Front, instruyendo a mis compañeros, analizando las mejores tecnologías para nuestro día a día, manteniendo y mejorando la estabilidad de los proyectos a mi cargo (7 proyectos) y añadiendo nuevas funcionalidades.\n\nTambién lideré la arquitectura de diversos proyectos y realicé las migraciones y actualizaciones de las tecnologías necesarias (Angular, Capacitor, Cordova, Ionic, jQuery).",
     "skills": [
       "Angular",
       "Angular Standalone",
@@ -31,10 +52,18 @@
       "SOLID",
       "iOS/Swift"
     ],
-    "date": "DICIEMBRE 2022, PRESENT",
+    "date": "DICIEMBRE 2022, DICIEMBRE 2026",
     "links": [
-      { "label": "Acerca de la empresa", "url": "https://profile.es/en/", "iconUrl": "https://profile.es/wp-content/media/cropped-favicon-32x32.png" },
-      { "label": "Acerca del cliente", "url": "https://www.mutua.es/", "iconUrl": "https://www.mutua.es/digital/recursos/img/favicon.ico" }
+      {
+        "label": "Acerca de la empresa",
+        "url": "https://profile.es/en/",
+        "iconUrl": "https://profile.es/wp-content/media/cropped-favicon-32x32.png"
+      },
+      {
+        "label": "Acerca del cliente",
+        "url": "https://www.mutua.es/",
+        "iconUrl": "https://www.mutua.es/digital/recursos/img/favicon.ico"
+      }
     ]
   },
   {
@@ -117,6 +146,6 @@
       "Ionic Trapeze",
       "iOS/Swift"
     ],
-    "date": "ENERO 2016, PRESENT"
+    "date": "ENERO 2016, ACTUALIDAD"
   }
 ]

@@ -1,224 +1,109 @@
 .experience-container {
   padding-top: 35px;
+  overflow-x: clip;
 }
 
-.experience-content {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.timeline-wrap {
+  box-sizing: border-box;
   width: 90%;
   position: relative;
 }
 
-// ─── Timeline line ─────────────────────────────────────────────────────────
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
-.timeline-line {
+// Rail + scroll-driven fill
+.timeline-wrap::before,
+.timeline-progress {
+  content: '';
   position: absolute;
   left: -20px;
   top: 0;
   bottom: 0;
   width: 2px;
-  overflow: hidden;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(var(--primary-rgb), 0.2) 12%,
-    var(--green) 45%,
-    var(--cyan) 65%,
-    rgba(var(--primary-rgb), 0.2) 88%,
-    transparent 100%
-  );
   border-radius: 2px;
-
-  // Persistent glow layer
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: inherit;
-    filter: blur(7px);
-    opacity: 0.38;
-    border-radius: 2px;
-  }
-
-  // Traveling spark
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -4px;
-    width: 10px;
-    height: 80px;
-    background: linear-gradient(to bottom, transparent, var(--green), var(--cyan), transparent);
-    animation: timelinePulse 2.4s ease-in-out infinite;
-    border-radius: 6px;
-    filter: blur(3px);
-  }
 }
 
-@keyframes timelinePulse {
-  0% {
-    top: -80px;
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    top: calc(100% + 80px);
-    opacity: 0;
-  }
+.timeline-wrap::before {
+  background: rgba(var(--primary-rgb), 0.15);
 }
 
-// ─── Timeline dot ──────────────────────────────────────────────────────────
+.timeline-progress {
+  background: linear-gradient(to bottom, var(--green), var(--cyan));
+  box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.5);
+  transform-origin: top;
+  z-index: 1;
+}
 
-.timeline-dot {
+.timeline-item {
+  position: relative;
+}
+
+.node {
   position: absolute;
-  left: -24px;
+  left: -26px;
   top: 24px;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
   border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.6), 0 0 20px rgba(var(--primary-rgb), 0.3);
+  border: 2px solid rgba(var(--primary-rgb), 0.45);
+  background: var(--bg, #0a0a0a);
   z-index: 2;
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -5px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(var(--primary-rgb), 0.5);
-    animation: dotRing 2.6s ease-out infinite;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -9px;
-    border-radius: 50%;
-    border: 1px solid rgba(var(--primary-rgb), 0.22);
-    animation: dotRing 2.6s 0.9s ease-out infinite;
-  }
+  transition: background 0.4s, box-shadow 0.4s, border-color 0.4s, transform 0.4s;
 }
 
-@keyframes dotRing {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(3);
-    opacity: 0;
-  }
+.is-active .node {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.8), 0 0 22px rgba(var(--primary-rgb), 0.35);
+  transform: scale(1.15);
 }
 
-// ─── Experience card ────────────────────────────────────────────────────────
-
-.experience {
+.card {
   display: flex;
   gap: 10px;
-  flex-direction: row;
   border-radius: 12px;
   cursor: pointer;
   padding: 20px 25px;
-  position: relative;
   border: 1px solid rgba(var(--primary-rgb), 0.06);
   background: rgba(var(--primary-rgb), 0.015);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
+  transition: border-color 0.4s, background 0.4s, box-shadow 0.4s, opacity 0.4s;
 
-// ─── Scan shimmer ───────────────────────────────────────────────────────────
-
-.scan-line {
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  background: linear-gradient(
-    108deg,
-    transparent 0%,
-    transparent 36%,
-    rgba(var(--primary-rgb), 0.05) 43%,
-    rgba(255, 255, 255, 0.014) 50%,
-    rgba(var(--primary-rgb), 0.05) 57%,
-    transparent 64%,
-    transparent 100%
-  );
-  background-size: 270% 100%;
-  background-position: 260% 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s;
-  animation: scanSlide 3.2s linear infinite paused;
-}
-
-.experience:hover .scan-line {
-  opacity: 1;
-  animation-play-state: running;
-}
-
-@keyframes scanSlide {
-  0% {
-    background-position: 260% 0;
-  }
-  100% {
-    background-position: -100% 0;
+  &:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
   }
 }
 
-// ─── Hover interactions ─────────────────────────────────────────────────────
-
-@media screen and (min-width: 600px) {
-  .experience:hover {
-    transform: scale(1.03) translateY(-5px);
+@media (hover: hover) and (min-width: 600px) {
+  .card:hover {
     border-color: rgba(var(--primary-rgb), 0.18);
     background: rgba(var(--primary-rgb), 0.05);
-    box-shadow:
-      0 25px 70px rgba(0, 0, 0, 0.3),
-      0 0 40px rgba(var(--primary-rgb), 0.1),
-      inset 0 1px 0 rgba(var(--primary-rgb), 0.08),
-      inset 0 -1px 0 rgba(var(--primary-rgb), 0.04);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3), 0 0 40px rgba(var(--primary-rgb), 0.1);
 
-    .content .title {
+    .title {
       color: var(--green);
-      text-shadow: 0 0 20px rgba(var(--primary-rgb), 0.4);
     }
-
     .date-content p {
       color: var(--white);
     }
-
-    .timeline-dot {
-      transform: scale(1.8);
-      box-shadow: 0 0 24px rgba(var(--primary-rgb), 0.9), 0 0 48px rgba(var(--primary-rgb), 0.4);
-    }
-
-  }
-
-  .experience-content:hover .experience {
-    opacity: 0.18;
-    filter: blur(1.5px);
-    transform: scale(0.97) translateY(2px);
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .experience-content:hover .experience:hover {
-    opacity: 1;
-    filter: blur(0);
-    transform: scale(1.03) translateY(-5px);
-    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
-
-// ─── Date ───────────────────────────────────────────────────────────────────
 
 .date-content {
   min-width: 120px;
   margin-top: 3.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 
   p {
     color: var(--light-slate);
@@ -226,13 +111,28 @@
     font-family: var(--font-mono);
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    flex-wrap: nowrap;
     font-weight: 500;
-    transition: 0.4s all;
+    transition: color 0.4s;
   }
 }
 
-// ─── Content ────────────────────────────────────────────────────────────────
+.current-badge {
+  font-family: var(--font-mono);
+  font-size: var(--fz-x);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green);
+  background: var(--green-tint);
+  border: 1px solid rgba(var(--primary-rgb), 0.35);
+  padding: 2px 10px;
+  border-radius: 30px;
+  animation: badgePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(var(--primary-rgb), 0); }
+  50% { box-shadow: 0 0 14px rgba(var(--primary-rgb), 0.55); }
+}
 
 .content {
   display: flex;
@@ -242,7 +142,7 @@
   .title {
     color: var(--white);
     font-size: var(--fz-xs);
-    transition: 0.3s all;
+    transition: color 0.3s;
   }
 
   .description {
@@ -252,12 +152,9 @@
   }
 }
 
-// ─── Skills ─────────────────────────────────────────────────────────────────
-
 .skills-content {
   display: flex;
   margin-top: 8px;
-  flex-direction: row;
   flex-wrap: wrap;
   gap: 5px;
 
@@ -268,12 +165,6 @@
     background: var(--green-tint);
     padding: 6px 12px;
     border-radius: 30px;
-    transition: 0.3s all cubic-bezier(0.16, 1, 0.3, 1);
-
-    &:hover {
-      box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.3);
-      transform: translateY(-1px);
-    }
 
     ng-icon {
       font-size: var(--fz-md);
@@ -286,48 +177,46 @@
   }
 }
 
-// ─── Responsive ─────────────────────────────────────────────────────────────
-
 @media screen and (max-width: 999px) {
-  .experience-content {
+  .timeline-wrap {
+    width: 100%;
+    padding-left: 28px;
     margin-top: -30px;
   }
-
-  .timeline-line {
-    left: -12px;
-    width: 2px;
+  .timeline-wrap::before,
+  .timeline-progress {
+    left: 12px;
   }
-
-  .timeline-dot {
-    left: -16px;
-    width: 8px;
-    height: 8px;
+  .node {
+    left: -22px;
   }
 }
 
-@media screen and (max-width: 500px) {
-  .timeline-line,
-  .timeline-dot {
-    display: none;
-  }
-
-  .experience {
+@media screen and (max-width: 600px) {
+  .card {
     flex-direction: column;
-  }
-}
-
-@media screen and (max-width: 1000px) {
-  .experience:active {
-    background: var(--green-tint-opaque);
-    transform: scale(0.97);
-
-    .content .title {
-      color: var(--green);
+    padding: 16px 18px;
+    &:active {
+      background: var(--green-tint-opaque);
     }
   }
+}
 
-  .skills-content .skill:active {
-    box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.4);
-    transform: scale(0.95);
+@media (prefers-reduced-motion: reduce) {
+  .current-badge {
+    animation: none;
   }
+  .node,
+  .card {
+    transition: none;
+  }
+}
+
+// Reduced motion / no JS context: show everything statically
+:root:not(.motion-ready) .timeline-progress {
+  transform: none;
+}
+:root:not(.motion-ready) .node {
+  background: var(--green);
+  border-color: var(--green);
 }

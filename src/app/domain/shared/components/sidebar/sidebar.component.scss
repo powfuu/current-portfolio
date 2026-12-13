@@ -6,8 +6,7 @@
   height: calc(100vh - 80px);
   overflow-y: auto;
   scrollbar-width: none;
-  margin-right: 60px;
-  margin-left: 60px;
+  margin: 0 60px;
   align-items: flex-end;
 
   &::-webkit-scrollbar {
@@ -15,10 +14,22 @@
   }
 }
 
+// Entrance is driven by GSAP (see ngAfterViewInit); hidden only while motion is active.
+:host-context(.motion-ready) .sidebar-content {
+  [data-anim] {
+    will-change: transform, opacity;
+  }
+  &:not(.intro-done) [data-anim] {
+    opacity: 0;
+  }
+  &.intro-done [data-anim] {
+    will-change: auto;
+  }
+}
+
 header {
   display: flex;
   flex-direction: column;
-  gap: 0px;
 
   .profile-img-wrapper {
     position: relative;
@@ -26,30 +37,25 @@ header {
     height: 110px;
     min-width: 110px;
     min-height: 110px;
-    aspect-ratio: 1 / 1;
-    flex-shrink: 0;
     border-radius: 100%;
     margin-bottom: 15px;
-    opacity: 0;
-    animation: slideFromTop 0.6s 0.1s forwards;
 
-    &::before {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border-radius: 100%;
-      background: conic-gradient(from var(--angle, 0deg), var(--green), var(--cyan), var(--blue), var(--green));
-      animation: rotate-gradient 3s linear infinite, profileBorderBreath 5s ease-in-out infinite;
-      z-index: -1;
-    }
-
+    &::before,
     &::after {
       content: '';
       position: absolute;
       inset: -3px;
       border-radius: 100%;
       background: conic-gradient(from var(--angle, 0deg), var(--green), var(--cyan), var(--blue), var(--green));
-      animation: rotate-gradient 3s linear infinite, profileGlowBreath 5s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    &::before {
+      animation: rotate-gradient 3s linear infinite, breath 5s ease-in-out infinite;
+    }
+
+    &::after {
+      animation: rotate-gradient 3s linear infinite, glow 5s ease-in-out infinite;
       filter: blur(12px);
       opacity: 0.45;
       z-index: -2;
@@ -57,10 +63,8 @@ header {
   }
 
   .profile-img {
-    width: 110px;
-    height: 110px;
-    aspect-ratio: 1 / 1;
-    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
     border-radius: 100%;
     object-fit: cover;
     position: relative;
@@ -69,26 +73,19 @@ header {
   }
 
   h1 {
-    opacity: 0;
-    animation: slideFromTop 0.5s 0.2s forwards;
     color: var(--green);
     font-size: var(--fz-heading);
     font-weight: 700;
   }
 
   h3 {
-    opacity: 0;
-    animation: slideFromBottom 0.5s 0.3s forwards;
     font-size: var(--fz-sm);
     font-weight: 500;
     line-height: 1.75rem;
-    margin-bottom: 0.45rem;
-    margin-top: 0.25rem;
+    margin: 0.25rem 0 0.45rem;
   }
 
   p {
-    opacity: 0;
-    animation: slideFromBottom 0.6s 0.4s forwards;
     font-size: var(--fz-xxs);
     color: var(--slate);
     line-height: 1.5;
@@ -98,8 +95,6 @@ header {
 
 main {
   margin: 45px 0;
-  opacity: 0;
-  animation: slideFromBottom 0.5s 0.5s forwards;
 }
 
 ul {
@@ -114,8 +109,6 @@ ul li {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
-  opacity: 0;
-  animation: slideFromLeft 0.5s forwards;
 }
 
 ul li a {
@@ -135,7 +128,8 @@ ul li a {
   transition: 0.4s all cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-ul li:hover {
+ul li:hover,
+.active {
   .selector {
     background-color: var(--green);
     width: 50px;
@@ -149,53 +143,58 @@ ul li:hover {
 
 .active {
   .selector {
-    background-color: var(--green);
-    width: 50px;
-    box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.5);
     animation: pulseGlow 2s infinite;
   }
   a {
     color: var(--green) !important;
-    text-shadow: 0 0 10px rgba(var(--primary-rgb), 0.3);
   }
+}
+
+a:focus-visible,
+.scroll-top:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 footer {
   display: flex;
-  opacity: 0;
   margin-top: 32px;
   align-items: center;
   gap: 15px;
-  animation: slideFromBottom 1s 0.6s forwards;
 
   .social-icon {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 8px;
     border-radius: 50%;
-    transition: 0.4s all cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background 0.4s, box-shadow 0.4s;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       background: var(--green-tint);
-      transform: translateY(-3px);
       box-shadow: var(--glow-green);
     }
 
+    &:focus-visible {
+      border-radius: 50%;
+    }
+
     ng-icon {
-      transition: 0.4s all ease;
+      transition: color 0.4s;
       color: var(--slate);
       font-size: 26px;
     }
 
-    &:hover ng-icon {
+    &:hover ng-icon,
+    &:focus-visible ng-icon {
       color: var(--green);
     }
   }
 
-  #cv {
-    scale: 1.1;
+  #cv ng-icon {
+    font-size: 29px;
   }
 }
 
@@ -211,143 +210,59 @@ footer {
   display: block;
   text-align: center;
   width: 42px;
-  opacity: 0;
   height: 42px;
   line-height: 42px;
   border-radius: 180px;
-  margin-left: 40px;
-  animation: fadeIn 1.2s forwards;
-  margin-top: 10px;
-  transform: translateY(18px) translateX(0);
+  margin: 10px 0 0 40px;
+  animation: fadeIn 1.2s backwards;
+  transform: translateY(18px);
+}
+
+.logo span {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: 100%;
+  box-sizing: border-box;
 }
 
 .logo .start-ring,
-a .end-ring {
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 100%;
-  box-sizing: border-box;
+.logo .end-ring {
   border: 1px var(--green) solid;
   opacity: 0;
-}
-
-.logo .start-ring {
-  animation-name: start-ring;
-  animation-delay: 0s;
-  animation-duration: 5s;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
+  animation: start-ring 5s linear infinite;
 }
 
 .logo .end-ring {
-  animation-name: start-ring;
   animation-delay: 2.5s;
   animation-duration: 7s;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
 }
 
 .logo .ring-border {
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 100%;
-  box-sizing: border-box;
-  background-origin: border-box;
-  background-clip: content-box, border-box;
   border: 2px solid var(--green);
-  animation-name: start-heartbeat;
-  animation-delay: 3.5s;
-  animation-duration: 5.5s;
-  animation-iteration-count: infinite;
-  animation-timing-function: ease-out;
+  animation: start-heartbeat 5.5s 3.5s infinite ease-out;
 }
 
 .logo .ring-text {
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 100%;
   font-size: var(--fz-xxs);
-  box-sizing: border-box;
   white-space: nowrap;
-  opacity: 1;
 }
 
 @keyframes start-ring {
-  0% {
+  0%, 10%, 30%, 40%, 60%, 70%, 100% {
     opacity: 0;
     transform: scale(1);
   }
-  10% {
-    opacity: 0;
-    transform: scale(0.995);
-  }
-  16.667% {
+  16.667%, 46.667%, 76.667% {
     opacity: 1;
   }
-  26.667% {
-    opacity: 0;
-    transform: scale(1.3);
-  }
-  30% {
-    opacity: 0;
-    transform: scale(1);
-  }
-  40% {
-    opacity: 0;
-    transform: scale(1);
-  }
-  46.667% {
-    opacity: 1;
-  }
-  56.667% {
-    opacity: 0;
-    transform: scale(1.3);
-  }
-  60% {
-    opacity: 0;
-    transform: scale(1);
-  }
-  70% {
-    opacity: 0;
-    transform: scale(1);
-  }
-  76.667% {
-    opacity: 1;
-  }
-  86.667% {
+  26.667%, 56.667%, 86.667% {
     opacity: 0;
     transform: scale(1.3);
   }
   90% {
     opacity: 0;
     transform: scale(2);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1);
-  }
-}
-
-@keyframes slideFromLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
   }
 }
 
@@ -363,14 +278,12 @@ a .end-ring {
   border: 1px solid var(--glass-border);
   border-radius: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 10px;
   cursor: pointer;
-  margin-bottom: 25px;
+  margin: 0 40px 25px 0;
   z-index: 9999;
-  margin-right: 40px;
   transform: translateY(200%);
 
   &:hover {
@@ -382,25 +295,12 @@ a .end-ring {
     font-size: 26px;
     color: var(--white);
   }
-}
 
-.scroll-top.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes slideFromBottom {
-  from {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-  to {
+  &.show {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
-// ─── Light mode overrides ────────────────────────────────────────────────────
 
 :host-context(.light) {
   .social-icon ng-icon {
@@ -417,39 +317,38 @@ a .end-ring {
   }
 }
 
-@keyframes profileBorderBreath {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+@keyframes breath {
   50% {
     opacity: 0.82;
     transform: scale(1.012);
   }
 }
 
-@keyframes profileGlowBreath {
-  0%, 100% {
-    opacity: 0.45;
-    filter: blur(12px);
-  }
+@keyframes glow {
   50% {
     opacity: 0.72;
     filter: blur(18px);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .profile-img-wrapper::before,
+  .profile-img-wrapper::after,
+  .logo span {
+    animation: none;
+  }
+}
+
 @media screen and (max-width: 1400px) {
   .sidebar-content {
-    margin-right: 40px;
-    margin-left: 40px;
+    margin: 0 40px;
   }
 }
 
 @media screen and (max-width: 1200px) {
   .sidebar-content {
-    margin-right: 30px;
-    margin-left: 30px;
+    margin: 0 30px;
   }
   header {
     .profile-img-wrapper {
@@ -457,14 +356,6 @@ a .end-ring {
       height: 90px;
       min-width: 90px;
       min-height: 90px;
-      aspect-ratio: 1 / 1;
-      flex-shrink: 0;
-    }
-    .profile-img {
-      width: 90px;
-      height: 90px;
-      aspect-ratio: 1 / 1;
-      flex-shrink: 0;
     }
     h1 {
       font-size: var(--fz-xxl);
@@ -480,73 +371,30 @@ a .end-ring {
 
 @media screen and (max-width: 1000px) {
   .sidebar-content {
-    margin-right: 20px;
-    margin-left: 20px;
+    margin: 0 0 0 40px;
+    padding-top: 6rem;
+    height: max-content;
+    align-items: flex-start;
+    overflow: visible;
   }
-  header {
-    .profile-img-wrapper {
-      width: 80px;
-      height: 80px;
-      min-width: 80px;
-      min-height: 80px;
-      aspect-ratio: 1 / 1;
-      flex-shrink: 0;
-    }
-    .profile-img {
-      width: 80px;
-      height: 80px;
-      aspect-ratio: 1 / 1;
-      flex-shrink: 0;
-    }
-    h1 {
-      font-size: var(--fz-xl);
-    }
-    p {
-      max-width: 16rem;
-    }
-  }
-  ul {
-    min-width: 220px;
-  }
-  main {
-    margin: 20px 0;
-  }
-  .scroll-top {
-    margin-bottom: 20px;
-    margin-right: 20px;
-    ng-icon {
-      font-size: 24px;
-    }
-  }
-}
-
-@media screen and (max-width: 1000px) {
   .logo {
     position: relative;
-    margin-top: -77px;
-    margin-bottom: 45px;
-    margin-left: 0px;
+    margin: -77px 0 45px;
   }
-  .sidebar-content {
-    padding-top: 6rem;
-    display: flex;
-    flex-direction: column;
-    height: max-content;
-    margin-left: 40px;
-    align-items: flex-start;
-    margin-bottom: 0px;
-    overflow: visible;
+  ul {
+    min-width: unset;
+  }
+  header p {
+    max-width: 16rem;
   }
   main {
     display: block;
-    margin: 20px 0 0 0;
+    margin: 20px 0 0;
 
     ul {
       display: flex;
-      flex-direction: row;
       flex-wrap: wrap;
       gap: 4px 0;
-      min-width: unset;
     }
 
     ul li {
@@ -561,41 +409,23 @@ a .end-ring {
 
     ul li a {
       font-size: var(--fz-xxs);
-      color: var(--slate);
-    }
-  }
-  header {
-    .profile-img-wrapper {
-      width: 90px;
-      height: 90px;
-      min-width: 90px;
-      min-height: 90px;
-      aspect-ratio: 1 / 1;
-      flex-shrink: 0;
-    }
-    .profile-img {
-      width: 90px;
-      height: 90px;
-      aspect-ratio: 1 / 1;
-      flex-shrink: 0;
-    }
-    h1 {
-      font-size: var(--fz-xxl);
     }
   }
   footer {
-    margin-top: 25px;
-    margin-bottom: 40px;
+    margin: 25px 0 40px;
     align-self: flex-start;
-    margin-left: 0px;
     z-index: 999;
 
-    .social-icon {
-      &:active {
-        transform: scale(0.9);
-        background: var(--green-tint);
-        box-shadow: var(--glow-green);
-      }
+    .social-icon:active {
+      background: var(--green-tint);
+      box-shadow: var(--glow-green);
+    }
+  }
+  .scroll-top {
+    margin: 0 20px 20px 0;
+
+    ng-icon {
+      font-size: 24px;
     }
   }
 }

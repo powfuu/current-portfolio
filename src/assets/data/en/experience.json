@@ -1,7 +1,28 @@
 [
   {
+    "title": "Software Analyst ― Capitole Consulting",
+    "date": "JANUARY 2027, PRESENT",
+    "description": "I work as a Software Analyst at Capitole Consulting, analyzing business and technical requirements, translating them into clear functional and technical specifications, and working closely with development teams to design, validate and deliver scalable software solutions, bringing my frontend background to every stage of the product lifecycle.",
+    "skills": [
+      "Software Analysis",
+      "Functional Analysis",
+      "Angular",
+      "TypeScript",
+      "REST API",
+      "Jira/Confluence",
+      "SCRUM",
+      "Git"
+    ],
+    "links": [
+      {
+        "label": "About the company",
+        "url": "https://www.capitole-consulting.com/"
+      }
+    ]
+  },
+  {
     "title": "Frontend Developer & Frontend Lead ― Profile Software Services, Madrid",
-    "description": "I am currently working as a Frontend Developer & Frontend Lead for Mutua Madrileña client, applying my knowledge in the implementation of front-end technological solutions, instructing my colleagues, analyzing the best technologies to apply in our day-to-day, maintaining & improving the stability of the projects I am working on (7 projects) and adding new features to these projects.\n\nI have also had the role of carrying out the architecture of various projects and performing the migrations & updates of necessary technologies (Angular, Capacitor, Cordova, Ionic, jQuery).",
+    "description": "I worked as a Frontend Developer & Frontend Lead for the Mutua Madrileña client, applying my knowledge to implement front-end technological solutions, mentoring my colleagues, analyzing the best technologies for our day-to-day work, maintaining & improving the stability of the projects I was responsible for (7 projects) and adding new features to them.\n\nI also led the architecture of several projects and carried out the migrations & upgrades of the required technologies (Angular, Capacitor, Cordova, Ionic, jQuery).",
     "skills": [
       "Angular",
       "Angular Standalone",
@@ -31,10 +52,18 @@
       "SOLID",
       "iOS/Swift"
     ],
-    "date": "DECEMBER 2022, PRESENT",
+    "date": "DECEMBER 2022, DECEMBER 2026",
     "links": [
-      { "label": "About the company", "url": "https://profile.es/en/", "iconUrl": "https://profile.es/wp-content/media/cropped-favicon-32x32.png" },
-      { "label": "About the client", "url": "https://www.mutua.es/", "iconUrl": "https://www.mutua.es/digital/recursos/img/favicon.ico" }
+      {
+        "label": "About the company",
+        "url": "https://profile.es/en/",
+        "iconUrl": "https://profile.es/wp-content/media/cropped-favicon-32x32.png"
+      },
+      {
+        "label": "About the client",
+        "url": "https://www.mutua.es/",
+        "iconUrl": "https://www.mutua.es/digital/recursos/img/favicon.ico"
+      }
     ]
   },
   {

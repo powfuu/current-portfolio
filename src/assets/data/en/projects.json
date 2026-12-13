@@ -4,13 +4,13 @@
     "title": "FramePrompt — Visual UI Builder for AI Prompts",
     "description": "Describing a UI to an AI agent in plain text produces unpredictable results: the model interprets the layout differently every time. FramePrompt solves this — a visual canvas where you design by dragging components and the result exports as structured YAML. The agent receives the exact layout context, not an ambiguous description.\n\nA visual editor similar to Figma but oriented toward generating AI prompts. The flow is straightforward: drag components onto the canvas, adjust properties from the inspector, organize layers, and export the YAML — ready to paste directly into the prompt. The exported component tree describes the interface deterministically, regardless of the model or agent.\n\nCanvas with 3 device modes (mobile, desktop, split). Over 50 component types in 5 categories: basic, forms, feedback, navigation, and complete blocks (navbar, hero, modal, sidebar, table, chart). Drag-and-drop with @dnd-kit, alignment guides, resize handles, full history with undo/redo, Framer Motion animations and localStorage persistence.",
     "stack": ["React 18", "TypeScript", "Vite", "@dnd-kit", "Framer Motion", "Tailwind CSS", "Zustand", "js-yaml", "Lucide React"],
-    "img": "assets/projects/frameprompt1.png",
+    "img": "assets/projects/frameprompt1.webp",
     "imgs": [
-      "assets/projects/frameprompt1.png",
-      "assets/projects/frameprompt2.png",
-      "assets/projects/frameprompt3.png",
-      "assets/projects/frameprompt4.png",
-      "assets/projects/frameprompt5.png"
+      "assets/projects/frameprompt1.webp",
+      "assets/projects/frameprompt2.webp",
+      "assets/projects/frameprompt3.webp",
+      "assets/projects/frameprompt4.webp",
+      "assets/projects/frameprompt5.webp"
     ],
     "className": "desk-img-photo"
   },
@@ -19,12 +19,12 @@
     "title": "EverVim — Neovim IDE for Software Development",
     "description": "Most Neovim configurations demand days of setup, incompatible plugins, and endless tweaking before you can work. EverVim solves this: a production-ready Neovim IDE from day one, built from years of real professional use and engineered to eliminate every friction that generic setups leave unresolved.\n\nSupports virtually any modern language and ecosystem via LSP + Mason: TypeScript, JavaScript, Python, Go, Ruby, Rust, cloud/DevOps tooling and more. The same environment adapts to any type of project without reconfiguration. The setup has been refined through real production projects, prioritizing what actually matters in a professional developer's daily workflow.\n\nVS Code-identical keymap to eliminate the switching curve: Cmd+P for files, Cmd+S with auto-format (Prettier), Cmd+Z/Y for undo/redo, Cmd+W to close splits. Git deeply integrated: always-visible inline blame GitLens-style, full LazyGit in one keystroke, side-by-side Diffview, and one-shortcut merge conflict resolution. Telescope fuzzy finder, per-project persistent sessions, Trouble diagnostics panel and 90+ themes with live preview.",
     "stack": ["Neovim 0.10+", "Lua", "NvChad v2.5", "Mason", "nvim-lspconfig", "Telescope", "LazyGit", "Treesitter", "conform.nvim", "nvim-cmp", "Diffview", "which-key"],
-    "img": "assets/projects/evervim1.png",
+    "img": "assets/projects/evervim1.webp",
     "imgs": [
-      "assets/projects/evervim1.png",
-      "assets/projects/evervim2.png",
-      "assets/projects/evervim3.png",
-      "assets/projects/evervim4.png"
+      "assets/projects/evervim1.webp",
+      "assets/projects/evervim2.webp",
+      "assets/projects/evervim3.webp",
+      "assets/projects/evervim4.webp"
     ],
     "className": "desk-img-photo",
     "githubUrl": "https://github.com/powfuu/EverVim"
@@ -34,11 +34,11 @@
     "title": "ctxflow — Context Scaffolding CLI for AI Agents",
     "description": "AI agents code without knowing the project. They ignore the stack, architectural constraints, and decisions already made — the result is code that needs hours of correction. ctxflow eliminates this by structuring context before the agent writes the first line.\n\nWith a single command, ctxflow init generates the correct context file for each tool in the team: CLAUDE.md for Claude Code, AGENTS.md for Codex, .cursor/rules/project.md for Cursor, .github/copilot-instructions.md for GitHub Copilot, and 6 more agents. The agent knows the stack, prior decisions, and project constraints from the very first prompt — no need to re-explain them every session.\n\nFor specific features, ctxflow new <feature> generates docs/features/<feature>/ with three artifacts: requirements.md (problem, affected stack, acceptance criteria), plan.md (tasks with checkboxes, file structure) and decisions.md (architectural decision record). This portfolio was built using ctxflow. Published on npm · v1.1.4.",
     "stack": ["Node.js", "TypeScript", "Commander.js", "Inquirer.js", "npm", "ESM", "Chalk"],
-    "img": "assets/projects/ctxflow1.png",
+    "img": "assets/projects/ctxflow1.webp",
     "imgs": [
-      "assets/projects/ctxflow1.png",
-      "assets/projects/ctxflow2.png",
-      "assets/projects/ctxflow3.png"
+      "assets/projects/ctxflow1.webp",
+      "assets/projects/ctxflow2.webp",
+      "assets/projects/ctxflow3.webp"
     ],
     "className": "desk-img-photo",
     "url": "https://www.npmjs.com/package/ctxflow",
@@ -59,7 +59,7 @@
       "Font Awesome 6",
       "Karma/Jasmine"
     ],
-    "img": "assets/projects/angular-initializr.jpeg",
+    "img": "assets/projects/angular-initializr.webp",
     "className": "desk-img-photo"
   },
   {
@@ -76,7 +76,7 @@
       "Jira REST API v2",
       "PostCSS"
     ],
-    "img": "assets/projects/jira-claude-coworker.png",
+    "img": "assets/projects/jira-claude-coworker.webp",
     "className": "desk-img-photo"
   },
   {
@@ -92,7 +92,7 @@
       "Zustand",
       "Vercel"
     ],
-    "img": "assets/projects/serviobra.png",
+    "img": "assets/projects/serviobra.webp",
     "className": "desk-img-photo",
     "url": "https://servi-obra.com/"
   },
@@ -111,7 +111,7 @@
       "date-fns 4",
       "Karma/Jasmine"
     ],
-    "img": "assets/projects/lfit-builder.png",
+    "img": "assets/projects/lfit-builder.webp",
     "className": "desk-img-photo"
   },
   {
@@ -145,7 +145,7 @@
       "StoreKit",
       "iOS 16+"
     ],
-    "img": "assets/projects/weight-tracker.png",
+    "img": "assets/projects/weight-tracker.webp",
     "className": "desk-img-photo"
   },
   {
@@ -163,7 +163,7 @@
       "HTML/SCSS",
       "TypeScript"
     ],
-    "img": "assets/projects/ev-spot-map.png",
+    "img": "assets/projects/ev-spot-map.webp",
     "className": "mvl-desk-img"
   },
   {
@@ -216,7 +216,7 @@
       "Jasmine/Karma",
       "REST API"
     ],
-    "img": "assets/projects/luck.png",
+    "img": "assets/projects/luck.webp",
     "className": "desk-img"
   },
   {
@@ -252,7 +252,7 @@
       "JWT Auth",
       "REST API"
     ],
-    "img": "assets/projects/inwork.png",
+    "img": "assets/projects/inwork.webp",
     "className": "desk-img"
   },
   {
@@ -301,7 +301,7 @@
       "HTML/SCSS",
       "TypeScript"
     ],
-    "img": "assets/projects/ngx-ever-components.png",
+    "img": "assets/projects/ngx-ever-components.webp",
     "className": "logo-img",
     "url": "https://www.npmjs.com/package/ngx-ever-components"
   },
@@ -316,7 +316,7 @@
       "HTML/SCSS",
       "TypeScript"
     ],
-    "img": "assets/projects/ngx-ever-components-docs.png",
+    "img": "assets/projects/ngx-ever-components-docs.webp",
     "className": "desk-small-img",
     "url": "https://ngx-ever-components.vercel.app"
   },
@@ -333,7 +333,7 @@
       "Jasmine/Karma",
       "Responsive"
     ],
-    "img": "assets/projects/guia-frontend.png",
+    "img": "assets/projects/guia-frontend.webp",
     "className": "mvl-desk-img-anchor"
   },
   {
@@ -353,7 +353,7 @@
       "Android/iOS",
       "Artificial Intelligence"
     ],
-    "img": "assets/projects/aidriver.png",
+    "img": "assets/projects/aidriver.webp",
     "className": "mvl-img"
   },
   {
@@ -371,7 +371,7 @@
       "Jest",
       "SCSS"
     ],
-    "img": "assets/projects/fasfu.png",
+    "img": "assets/projects/fasfu.webp",
     "className": "desk-img"
   },
   {
@@ -407,7 +407,7 @@
       "Android/iOS",
       "Artificial Intelligence"
     ],
-    "img": "assets/projects/aidecisions.png",
+    "img": "assets/projects/aidecisions.webp",
     "className": "mvl-img"
   },
   {
@@ -424,7 +424,7 @@
       "REST API",
       "Artificial Intelligence"
     ],
-    "img": "assets/projects/ai-storybooks.png",
+    "img": "assets/projects/ai-storybooks.webp",
     "className": "desk-small-img"
   },
   {
@@ -443,7 +443,7 @@
       "Android/iOS",
       "Artificial Intelligence"
     ],
-    "img": "assets/projects/aichat.png",
+    "img": "assets/projects/aichat.webp",
     "className": "mvl-img"
   },
   {
@@ -478,7 +478,7 @@
       "Android/iOS",
       "Artificial Intelligence"
     ],
-    "img": "assets/projects/aicalories.png",
+    "img": "assets/projects/aicalories.webp",
     "className": "mvl-img"
   },
   {
@@ -492,7 +492,7 @@
       "Responsive",
       "Bootstrap"
     ],
-    "img": "assets/projects/bash_routing.png",
+    "img": "assets/projects/bash_routing.webp",
     "className": "desk-img"
   },
   {
@@ -508,7 +508,7 @@
       "Ionic",
       "Android/iOS"
     ],
-    "img": "assets/projects/quickweather.png",
+    "img": "assets/projects/quickweather.webp",
     "className": "mvl-img"
   },
   {
@@ -520,7 +520,7 @@
       "JavaScript",
       "Bootstrap"
     ],
-    "img": "assets/projects/evercode.png",
+    "img": "assets/projects/evercode.webp",
     "className": "desk-big-img"
   },
   {
@@ -532,7 +532,7 @@
       "JavaScript",
       "Bootstrap"
     ],
-    "img": "assets/projects/evercode_services.png",
+    "img": "assets/projects/evercode_services.webp",
     "className": "desk-big-img"
   },
   {
@@ -546,7 +546,7 @@
       "Responsive",
       "Bootstrap"
     ],
-    "img": "assets/projects/dummystore.png",
+    "img": "assets/projects/dummystore.webp",
     "className": "desk-small-img"
   },
   {
@@ -558,7 +558,7 @@
       "JavaScript",
       "Bootstrap"
     ],
-    "img": "assets/projects/besigninvest.png",
+    "img": "assets/projects/besigninvest.webp",
     "className": "desk-big-img"
   },
   {
@@ -570,7 +570,7 @@
       "JavaScript",
       "jQuery"
     ],
-    "img": "assets/projects/vanderbilt.png",
+    "img": "assets/projects/vanderbilt.webp",
     "className": "desk-small-img"
   }
 ]

@@ -294,8 +294,24 @@ footer {
     }
   }
 
-  #cv ng-icon {
-    font-size: 20px;
+  // CV: a labelled green pill at every screen size (promoted from the old mobile-only look)
+  #cv {
+    width: auto;
+    gap: 6px;
+    padding: 0 12px 0 9px;
+    border-radius: 999px;
+
+    ng-icon {
+      font-size: 15px;
+      color: var(--green);
+    }
+
+    .social-label {
+      display: inline;
+      font: 600 12px / 1 var(--font-mono);
+      letter-spacing: 0.14em;
+      color: var(--green);
+    }
   }
 }
 
@@ -553,25 +569,6 @@ footer {
       }
     }
 
-    #cv {
-      width: auto;
-      padding: 0 4px 0 8px;
-      gap: 6px;
-
-      ng-icon {
-        font-size: 14px;
-        color: var(--green);
-      }
-    }
-
-    .social-label { display: none; }
-
-    #cv .social-label {
-      display: inline;
-      font: 600 12px / 1 var(--font-mono);
-      letter-spacing: 0.14em;
-      color: var(--green);
-    }
   }
 }
 

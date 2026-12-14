@@ -141,7 +141,7 @@ export class ChatStateService implements OnDestroy {
       const j = Math.floor(Math.random() * (i + 1));
       [pool[i], pool[j]] = [pool[j], pool[i]];
     }
-    this.suggestions.set(pool.slice(0, 4));
+    this.suggestions.set(pool.slice(0, 8));
   }
 
   ngOnDestroy(): void {

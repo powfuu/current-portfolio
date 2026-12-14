@@ -30,16 +30,6 @@ export interface Hit {
   id: string;
 }
 
-const CAT: Record<string, { es: string; en: string }> = {
-  frontend: { es: 'frontend', en: 'frontend' },
-  ai: { es: 'IA', en: 'AI' },
-  mobile: { es: 'móvil', en: 'mobile' },
-  backend: { es: 'backend y datos', en: 'backend and data' },
-  testing: { es: 'testing', en: 'testing' },
-  tooling: { es: 'herramientas', en: 'tooling' },
-  practices: { es: 'arquitectura y prácticas', en: 'architecture and practices' },
-};
-
 export function norm(input: string): string {
   return input
     .toLowerCase()
@@ -91,14 +81,16 @@ function projectAnswer(project: Project, others: string[], lang: 'es' | 'en', mo
 }
 
 function techAnswer(tech: Tech, jobs: Job[], lang: 'es' | 'en'): string {
-  const cat = CAT[tech.category]?.[lang] ?? tech.category;
-  const used = jobs.find(j => (j.skills ?? []).some(s => norm(s).includes(norm(tech.tech))));
+  const name = norm(tech.tech);
+  const used = jobs.find(j =>
+    norm(j.company) !== 'freelance'
+    && (j.skills ?? []).some(s => norm(s).includes(name)));
   if (lang === 'es') {
-    const where = used ? ` La usa en su etapa en <b>${used.company}</b> (${shortName(used.title)}).` : '';
-    return `Sí. <b>${tech.tech}</b> forma parte del stack de Everit, en la categoría <b>${cat}</b> de este portfolio.${where} Puedo concretar en qué proyecto o empresa la ha aplicado.`;
+    if (!used) return `<b>${tech.tech}</b> no está en el stack de sus empleos (Capitole, Profile/Mutua Madrileña, NORU y Genius Plus), así que no te lo voy a presentar como experiencia de trabajo.`;
+    return `Sí. <b>${tech.tech}</b> está en su trabajo como <b>${shortName(used.title)}</b> en <b>${used.company}</b>.`;
   }
-  const where = used ? ` He uses it in his time at <b>${used.company}</b> (${shortName(used.title)}).` : '';
-  return `Yes. <b>${tech.tech}</b> is part of Everit's stack, under <b>${cat}</b> on this portfolio.${where} I can pin down the project or company where he applied it.`;
+  if (!used) return `<b>${tech.tech}</b> is not on the stack of his jobs (Capitole, Profile/Mutua Madrileña, NORU and Genius Plus), so I will not present it as work experience.`;
+  return `Yes. <b>${tech.tech}</b> is part of his work as <b>${shortName(used.title)}</b> at <b>${used.company}</b>.`;
 }
 
 /** Named project, role or technology from the CV and the portfolio. */

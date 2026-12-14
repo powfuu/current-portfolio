@@ -26,8 +26,8 @@ export class ChatbotService {
 
   getWelcomeMessage(): { es: string; en: string } {
     return {
-      es: 'Soy la <b>IA de Everit</b>. Te cuento su experiencia, su rol actual, sus proyectos y su stack. ¿Qué te gustaría saber?',
-      en: 'I\'m <b>Everit\'s AI</b>. I can tell you about his experience, current role, projects and stack. What would you like to know?',
+      es: 'Soy la <b>IA de Everit</b>. Te cuento su experiencia laboral, su rol actual y su stack. ¿Qué te gustaría saber?',
+      en: 'I\'m <b>Everit\'s AI</b>. I can tell you about his work experience, current role and stack. What would you like to know?',
     };
   }
 }

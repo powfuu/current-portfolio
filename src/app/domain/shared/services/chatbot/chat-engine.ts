@@ -70,7 +70,7 @@ function role(title: string): string {
 }
 
 function trajectory(lang: Lang): string {
-  const jobs = (lang === 'es' ? esJobs : enJobs) as Job[];
+  const jobs = ((lang === 'es' ? esJobs : enJobs) as Job[]).filter(j => norm(j.company) !== 'freelance');
   const rows = jobs.map(j => `• <b>${role(j.title)}</b> — ${j.company} (${prettyDate(j.date)})`).join('<br>');
   return lang === 'es'
     ? `Su trayectoria, de la más reciente a la primera:<br><br>${rows}<br><br>Más de <b>${proYears()} años</b> de experiencia profesional. Pregúntame por cualquiera de estas etapas y te doy el detalle.`
@@ -90,12 +90,28 @@ function current(lang: Lang): string {
 /* ------------------------------------------------------------------ */
 
 const MOBILE_NOTE: Text = {
-  es: 'En móvil su experiencia es híbrida con <b>Ionic, Capacitor y Cordova</b> (Android e iOS), además de una app nativa en <b>SwiftUI</b>.',
-  en: 'His mobile experience is hybrid with <b>Ionic, Capacitor and Cordova</b> (Android and iOS), plus a native <b>SwiftUI</b> app.',
+  es: 'En el trabajo el móvil es híbrido: <b>Ionic, Capacitor y Cordova</b> más <b>Android y Swift</b> en Profile/Mutua Madrileña y Capitole, e <b>Ionic y Cordova</b> en NORU.',
+  en: 'At work his mobile stack is hybrid: <b>Ionic, Capacitor and Cordova</b> plus <b>Android and Swift</b> at Profile/Mutua Madrileña and Capitole, and <b>Ionic and Cordova</b> at NORU.',
 };
 const BACKEND_NOTE: Text = {
-  es: 'En backend trabaja con <b>Node.js y Express</b>, y tiene <b>Java / Spring Boot</b> en su stack.',
-  en: 'On the backend he works with <b>Node.js and Express</b>, and has <b>Java / Spring Boot</b> in his stack.',
+  es: 'En el trabajo el backend que figura es <b>Node.js y Express</b>, que enseñaba en Genius Plus, y <b>APIs REST</b> en todos sus puestos.',
+  en: 'At work the backend on his CV is <b>Node.js and Express</b>, which he taught at Genius Plus, and <b>REST APIs</b> in every role.',
+};
+const JENKINS_NOTE: Text = {
+  es: 'En el trabajo el CI/CD es <b>Jenkins</b>, en Profile/Mutua Madrileña y en Capitole.',
+  en: 'At work his CI/CD is <b>Jenkins</b>, at Profile/Mutua Madrileña and Capitole.',
+};
+const STATE_NOTE: Text = {
+  es: 'En el trabajo el estado es <b>NgRx (Redux)</b> y <b>RxJs</b>, en Capitole, Profile/Mutua Madrileña y NORU.',
+  en: 'At work his state management is <b>NgRx (Redux)</b> and <b>RxJs</b>, at Capitole, Profile/Mutua Madrileña and NORU.',
+};
+const CSS_NOTE: Text = {
+  es: 'En el trabajo maqueta con <b>HTML, CSS y SCSS</b>. En NORU usó <b>Angular Material, PrimeNG, Bootstrap</b> y <b>Styled Components</b>.',
+  en: 'At work he builds UI with <b>HTML, CSS and SCSS</b>. At NORU he used <b>Angular Material, PrimeNG, Bootstrap</b> and <b>Styled Components</b>.',
+};
+const REACT_NOTE: Text = {
+  es: 'React figura en el stack de Capitole y Profile, lo usó en NORU con Jest y Styled Components, y lo enseñó en Genius Plus. Angular sigue siendo su especialidad.',
+  en: 'React is on the Capitole and Profile stacks, he used it at NORU with Jest and Styled Components, and he taught it at Genius Plus. Angular remains his speciality.',
 };
 
 const NOT_IN_STACK: { names: string[]; label: string; note?: Text }[] = [
@@ -108,15 +124,31 @@ const NOT_IN_STACK: { names: string[]; label: string; note?: Text }[] = [
   { names: ['kotlin'], label: 'Kotlin', note: MOBILE_NOTE },
   { names: ['nestjs', 'nest js', 'nest'], label: 'NestJS', note: BACKEND_NOTE },
   { names: ['graphql', 'apollo'], label: 'GraphQL', note: { es: 'Su trabajo con APIs ha sido con <b>REST</b>, presente en todos sus puestos.', en: 'His API work has been <b>REST</b>, present in every role he has held.' } },
-  { names: ['aws', 'amazon web services', 'azure', 'gcp', 'google cloud'], label: 'Cloud (AWS, Azure, GCP)', note: { es: 'Sí trabaja con <b>CI/CD en Jenkins</b>, <b>Docker</b> y despliegues en <b>Vercel</b>.', en: 'He does work with <b>CI/CD on Jenkins</b>, <b>Docker</b> and deployments on <b>Vercel</b>.' } },
-  { names: ['kubernetes', 'k8s', 'terraform'], label: 'Kubernetes / Terraform', note: { es: 'Sí trabaja con <b>Docker</b> y <b>CI/CD en Jenkins</b>.', en: 'He does work with <b>Docker</b> and <b>CI/CD on Jenkins</b>.' } },
+  { names: ['aws', 'amazon web services', 'azure', 'gcp', 'google cloud'], label: 'Cloud (AWS, Azure, GCP)', note: JENKINS_NOTE },
+  { names: ['kubernetes', 'k8s', 'terraform'], label: 'Kubernetes / Terraform', note: JENKINS_NOTE },
+  { names: ['docker', 'vercel', 'nginx', 'netlify'], label: 'Docker / Vercel', note: JENKINS_NOTE },
+  { names: ['java', 'spring', 'spring boot'], label: 'Java / Spring Boot', note: BACKEND_NOTE },
+  { names: ['nextjs', 'next js'], label: 'Next.js', note: REACT_NOTE },
+  { names: ['electron', 'tauri'], label: 'Electron / Tauri', note: { es: 'En <b>NORU</b> mantuvo aplicaciones de <b>escritorio</b> y móviles híbridas. Electron y Tauri no figuran en ese puesto.', en: 'At <b>NORU</b> he maintained <b>desktop</b> and hybrid mobile apps. Electron and Tauri are not listed on that role.' } },
+  { names: ['webpack', 'vite', 'esbuild', 'rollup', 'turborepo'], label: 'Webpack / Vite', note: { es: 'En sus puestos con Angular el tooling que corresponde es <b>Angular CLI</b>.', en: 'On his Angular roles the tooling that applies is the <b>Angular CLI</b>.' } },
+  { names: ['signals', 'signal'], label: 'Angular Signals', note: STATE_NOTE },
+  { names: ['zustand', 'mobx', 'redux toolkit'], label: 'Zustand / MobX', note: STATE_NOTE },
+  { names: ['kanban'], label: 'Kanban', note: { es: 'La metodología que recoge su CV es <b>SCRUM</b>, con Jira y Confluence, desde NORU y en Profile y Capitole.', en: 'The methodology on his CV is <b>SCRUM</b>, with Jira and Confluence, from NORU through Profile and Capitole.' } },
+  { names: ['websocket', 'websockets', 'socket io', 'pwa', 'pwas'], label: 'WebSockets / PWA', note: MOBILE_NOTE },
+  { names: ['tailwind', 'gsap', 'framer', 'figma'], label: 'Tailwind / GSAP / Figma', note: CSS_NOTE },
+  { names: ['jwt', 'xss', 'csrf', 'owasp'], label: 'JWT / XSS / CSRF', note: { es: 'La seguridad que figura en sus puestos es <b>Keycloak</b>, en Profile/Mutua Madrileña y en Capitole.', en: 'The security tool on his roles is <b>Keycloak</b>, at Profile/Mutua Madrileña and Capitole.' } },
+  { names: ['postgres', 'postgresql', 'sqlite', 'supabase', 'prisma', 'redis', 'mongodb', 'mongo'], label: 'PostgreSQL / SQLite / Redis', note: { es: 'En el trabajo la base de datos es <b>MySQL</b>, en Capitole, Profile/Mutua Madrileña y NORU.', en: 'At work his database is <b>MySQL</b>, at Capitole, Profile/Mutua Madrileña and NORU.' } },
+  { names: ['vitest', 'playwright', 'testing library'], label: 'Vitest / Playwright', note: { es: 'Sus tests en el trabajo son <b>Jasmine/Karma</b> (Capitole, Profile y NORU), <b>Jest</b> y <b>Cypress</b> en NORU, y el CV recoge <b>TDD</b>.', en: 'His tests at work are <b>Jasmine/Karma</b> (Capitole, Profile and NORU), <b>Jest</b> and <b>Cypress</b> at NORU, and his CV lists <b>TDD</b>.' } },
+  { names: ['module federation', 'nx', 'monorepo', 'monorepos'], label: 'Module Federation / Nx', note: { es: 'En el trabajo la modularización que figura es <b>Stencil.js</b> en Capitole y Profile/Mutua Madrileña, y <b>Web Components</b> también en NORU.', en: 'At work the modularisation on his CV is <b>Stencil.js</b> at Capitole and Profile/Mutua Madrileña, and <b>Web Components</b> at NORU too.' } },
+  { names: ['swagger', 'openapi'], label: 'Swagger / OpenAPI', note: { es: 'Su trabajo con APIs ha sido con <b>REST</b>, en todos sus puestos. En Genius Plus las enseñaba con Node.js y Express.', en: 'His API work has been <b>REST</b>, in every role. At Genius Plus he taught it with Node.js and Express.' } },
+  { names: ['wcag', 'aria'], label: 'WCAG / ARIA', note: CSS_NOTE },
+  { names: ['design system', 'sistema de diseno'], label: 'Design system', note: { es: 'En el trabajo lo que figura es <b>Stencil.js</b> en Capitole y Profile/Mutua Madrileña, y <b>Web Components</b> también en NORU.', en: 'At work what his CV lists is <b>Stencil.js</b> at Capitole and Profile/Mutua Madrileña, and <b>Web Components</b> at NORU too.' } },
   { names: ['php', 'laravel', 'symfony'], label: 'PHP', note: BACKEND_NOTE },
   { names: ['python', 'django', 'flask', 'fastapi'], label: 'Python', note: BACKEND_NOTE },
   { names: ['c#', 'csharp', 'net', 'dotnet', 'asp net'], label: '.NET / C#', note: BACKEND_NOTE },
   { names: ['ruby', 'rails'], label: 'Ruby', note: BACKEND_NOTE },
   { names: ['golang'], label: 'Go', note: BACKEND_NOTE },
   { names: ['rust'], label: 'Rust' },
-  { names: ['mongodb', 'mongo'], label: 'MongoDB', note: { es: 'Sus bases de datos son <b>MySQL</b> a nivel profesional y <b>PostgreSQL</b> / <b>SQLite</b> en proyectos.', en: 'His databases are <b>MySQL</b> professionally and <b>PostgreSQL</b> / <b>SQLite</b> in projects.' } },
   { names: ['unity', 'unreal'], label: 'Unity / Unreal' },
   { names: ['wordpress', 'shopify'], label: 'WordPress / Shopify' },
   { names: ['salesforce', 'sap'], label: 'Salesforce / SAP' },
@@ -130,8 +162,8 @@ function notInStack(q: string, lang: Lang): string | null {
       ? 'Su especialidad es <b>Angular</b> (con RxJs, NgRx y TypeScript), con experiencia profesional también en <b>React</b> y en móvil híbrido con <b>Ionic</b>.'
       : 'His speciality is <b>Angular</b> (with RxJs, NgRx and TypeScript), with professional experience in <b>React</b> too and hybrid mobile with <b>Ionic</b>.');
     return lang === 'es'
-      ? `<b>${t.label}</b> no aparece en su CV ni en sus proyectos, así que no te lo voy a presentar como experiencia. ${note} Su CV destaca además su <b>rápida adaptación a nuevas tecnologías</b>.`
-      : `<b>${t.label}</b> is not in his CV or projects, so I won't present it as experience. ${note} His CV also highlights how <b>quickly he adapts to new technologies</b>.`;
+      ? `<b>${t.label}</b> no aparece en su CV, así que no te lo voy a presentar como experiencia. ${note} Su CV destaca además su <b>rápida adaptación a nuevas tecnologías</b>.`
+      : `<b>${t.label}</b> is not in his CV, so I won't present it as experience. ${note} His CV also highlights how <b>quickly he adapts to new technologies</b>.`;
   }
   return null;
 }
@@ -160,11 +192,11 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'availability',
-    stems: ['disponib', 'availab', 'remot', 'presencial', 'onsite', 'hibrid~0.6', 'reubic', 'relocat', 'incorpora', 'preaviso', 'notice', 'vacant', 'oferta', 'offer', 'interesa', 'puesto~0.6', 'barcelona', 'valencia'],
-    phrases: ['cuando puedes empezar', 'when can you start', 'buscando trabajo', 'looking for a job', 'open to work', 'abierto a ofertas', 'nuevas oportunidades', 'new opportunities', 'cambio de trabajo'],
+    stems: ['disponib', 'availab', 'remot', 'presencial', 'onsite', 'hibrid', 'hybrid', 'reubic', 'relocat', 'incorpora', 'preaviso', 'notice', 'vacant', 'oferta', 'offer', 'interesa', 'interest', 'puesto~0.6', 'barcelona', 'valencia'],
+    phrases: ['cuando puedes empezar', 'when can you start', 'could you start', 'buscando trabajo', 'looking for a job', 'open to work', 'abierto a ofertas', 'nuevas oportunidades', 'new opportunities', 'cambio de trabajo', 'on site'],
     answer: lang => (lang === 'es'
-      ? `Everit vive y trabaja en <b>Madrid</b>. Disponibilidad, modalidad (remoto, híbrido o presencial) y plazos de incorporación los concreta directamente con él, según el proyecto. ${contactLine(lang)}`
-      : `Everit lives and works in <b>Madrid</b>. Availability, arrangement (remote, hybrid or on-site) and start dates are agreed directly with him, depending on the project. ${contactLine(lang)}`),
+      ? `Everit vive y trabaja en <b>Madrid</b>. Disponibilidad, modalidad (remoto, híbrido o presencial) y plazos de incorporación los concreta directamente con él, según el puesto. ${contactLine(lang)}`
+      : `Everit lives and works in <b>Madrid</b>. Availability, arrangement (remote, hybrid or on-site) and start dates are agreed directly with him, depending on the role. ${contactLine(lang)}`),
   },
   {
     id: 'contact',
@@ -203,15 +235,15 @@ export const INTENTS: Intent[] = [
     phrases: ['anos de experiencia', 'years of experience', 'cuantos anos llevas', 'cuantos anos trabajando', 'how many years', 'cuanto tiempo llevas', 'how long have you', 'desde cuando programas', 'since when'],
     stems: ['antiguedad', 'seniority', 'senior'],
     answer: lang => (lang === 'es'
-      ? `Más de <b>${proYears()} años</b> de experiencia profesional (desde 2019): Genius Plus, NORU, Profile Software Services (como Frontend Lead) y ahora Capitole. Además programa desde <b>${CODE_START}</b> en proyectos propios y freelance, con unos <b>50 proyectos</b> a sus espaldas.`
-      : `Over <b>${proYears()} years</b> of professional experience (since 2019): Genius Plus, NORU, Profile Software Services (as Frontend Lead) and now Capitole. He has also been coding since <b>${CODE_START}</b> on personal and freelance projects, around <b>50 projects</b> in total.`),
+      ? `Más de <b>${proYears()} años</b> de experiencia profesional, desde febrero de 2019: instructor en Genius Plus, frontend en NORU, Frontend Lead en Profile Software Services (Mutua Madrileña) y Software Analyst en Capitole.`
+      : `Over <b>${proYears()} years</b> of professional experience, since February 2019: instructor at Genius Plus, frontend at NORU, Frontend Lead at Profile Software Services (Mutua Madrileña) and Software Analyst at Capitole.`),
   },
   {
     id: 'projects-count',
     phrases: ['cuantos proyectos', 'how many projects', 'numero de proyectos', 'number of projects', 'proyectos a la vez', 'proyectos gestionas', 'proyectos gestionabas', 'projects do you manage', 'projects did you manage'],
     answer: lang => (lang === 'es'
-      ? `En <b>Profile Software Services</b>, para Mutua Madrileña, tuvo a su cargo <b>7 proyectos</b> a la vez: mantenía y mejoraba su estabilidad, añadía funcionalidades y lideraba su arquitectura. Fuera de esa etapa suma unos <b>50 proyectos</b> propios y freelance desde ${CODE_START}, de los que <b>${PROJECT_COUNT}</b> están publicados en este portfolio.`
-      : `At <b>Profile Software Services</b>, for Mutua Madrileña, he was in charge of <b>7 projects</b> at once: keeping them stable, adding features and leading their architecture. Beyond that he has around <b>50 personal and freelance projects</b> since ${CODE_START}, <b>${PROJECT_COUNT}</b> of them published on this portfolio.`),
+      ? `En <b>Profile Software Services</b>, para Mutua Madrileña, tuvo a su cargo <b>7 proyectos</b> a la vez: mantenía y mejoraba su estabilidad, añadía funcionalidades y lideraba su arquitectura. Ese es el volumen que ha gestionado como Frontend Lead.`
+      : `At <b>Profile Software Services</b>, for Mutua Madrileña, he was in charge of <b>7 projects</b> at once: keeping them stable, adding features and leading their architecture. That is the load he ran as Frontend Lead.`),
   },
   {
     id: 'current',
@@ -227,7 +259,7 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'migrations',
-    stems: ['migra~3', 'upgrad~3', 'legacy', 'moderniz', 'actualiz', 'version~0.5'],
+    stems: ['migra~3', 'upgrad~3', 'legacy', 'moderniz', 'actualiz', 'jquery', 'version~0.5'],
     phrases: ['actualizaciones de version', 'actualizar version', 'actualizar angular', 'version upgrade', 'subir de version', 'cambio de version'],
     answer: {
       es: "Sí. En <b>Profile Software Services</b>, para Mutua Madrileña, fue el responsable de las <b>migraciones y actualizaciones</b> de los proyectos a su cargo: <b>Angular, Ionic, Capacitor, Cordova y jQuery</b>.<br><br>Lo hizo manteniendo la estabilidad de <b>7 aplicaciones en producción</b> mientras seguían recibiendo nuevas funcionalidades, y como Frontend Lead decidía qué tecnologías adoptar en el día a día del equipo.",
@@ -236,8 +268,8 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'leadership',
-    stems: ['lider', 'lead', 'mentor', 'liderazg', 'leadership', 'manag~0.6', 'gestion~0.6', 'equipo~0.6', 'team~0.6', 'instru', 'profesor', 'teach', 'impart', 'formador', 'clases'],
-    phrases: ['frontend lead', 'tech lead', 'a cargo', 'tu cargo', 'su cargo', 'in charge', 'dado formacion', 'dar formacion', 'dado clases', 'how many people', 'cuanta gente', 'team size', 'tamano del equipo'],
+    stems: ['lider', 'lead', 'mentor', 'liderazg', 'leadership', 'manag~0.6', 'gestion~0.6', 'equipo~0.6', 'team~0.6', 'instru', 'profesor', 'teach', 'taught', 'impart', 'formador', 'ensen', 'clases'],
+    phrases: ['frontend lead', 'tech lead', 'a cargo', 'tu cargo', 'su cargo', 'in charge', 'dado formacion', 'dar formacion', 'dado clases', 'delivered training', 'how many people', 'cuanta gente', 'team size', 'tamano del equipo'],
     answer: {
       es: 'Sí. Fue <b>Frontend Lead</b> en Profile Software Services para Mutua Madrileña: instruía a sus compañeros, analizaba qué tecnologías adoptar en el día a día del equipo, <b>lideró la arquitectura</b> de varios proyectos y tuvo <b>7 proyectos</b> a su cargo.<br><br>Antes, en NORU, tuvo un papel clave en la dirección de la arquitectura frontend, y en Genius Plus fue <b>instructor</b> de desarrollo web para perfiles junior.',
       en: 'Yes. He was <b>Frontend Lead</b> at Profile Software Services for Mutua Madrileña: he coached his teammates, evaluated which technologies the team should adopt, <b>led the architecture</b> of several projects and was in charge of <b>7 projects</b>.<br><br>Before that, at NORU, he played a key role in steering the frontend architecture, and at Genius Plus he was a web development <b>instructor</b> for junior profiles.',
@@ -245,8 +277,8 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'analyst',
-    stems: ['analist', 'analyst', 'requisit', 'requirement', 'especificac', 'specificat', 'funcional~0.6'],
-    phrases: ['software analyst', 'analisis de requisitos', 'requirements analysis'],
+    stems: ['analist', 'analyst', 'requisit', 'requirement', 'especificac', 'specificat', 'funcional~0.6', 'validac', 'validat'],
+    phrases: ['software analyst', 'analisis de requisitos', 'requirements analysis', 'viabilidad tecnica', 'technical feasibility', 'diseno de la solucion', 'solution design', 'disenas la solucion', 'design the solution'],
     answer: current,
   },
   {
@@ -260,28 +292,28 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'ai-tools',
-    stems: ['ia', 'ai', 'claude', 'copilot', 'cursor', 'chatgpt', 'gemini', 'llm', 'agente', 'agent', 'mcp', 'prompt', 'windsurf', 'codex', 'inteligencia', 'artificial'],
+    stems: ['ia', 'ai', 'claude', 'copilot', 'cursor', 'chatgpt', 'gemini', 'llm', 'agente', 'agent', 'mcp', 'prompt', 'inteligencia', 'artificial'],
     answer: {
-      es: "Usa la IA a diario como apoyo al desarrollo, siempre con criterio y revisión propia: <b>Claude Code</b>, <b>Cursor</b>, <b>ChatGPT</b>, <b>Gemini</b> y <b>GitHub Copilot</b>, además de <b>agentes y MCP</b>.<br><br>En <b>Capitole</b> la utiliza para documentar, revisar código y agilizar tareas repetitivas, y en su etapa freelance ha integrado la API de OpenAI en aplicaciones.",
-      en: "He uses AI every day to support development, always with his own judgement and review: <b>Claude Code</b>, <b>Cursor</b>, <b>ChatGPT</b>, <b>Gemini</b> and <b>GitHub Copilot</b>, plus <b>agents and MCP</b>.<br><br>At <b>Capitole</b> he uses it to document, review code and speed up repetitive tasks, and as a freelancer he has integrated the OpenAI API into applications.",
+      es: "En el trabajo usa la IA a diario como apoyo, siempre con criterio y revisión propia: <b>Claude Code</b>, <b>Cursor</b>, <b>ChatGPT</b>, <b>Gemini</b> y <b>GitHub Copilot</b>, además de <b>agentes y MCP</b>.<br><br>En <b>Capitole</b> la utiliza para documentar, revisar código y agilizar tareas repetitivas. La decisión final es suya.",
+      en: "At work he uses AI every day as support, always with his own judgement and review: <b>Claude Code</b>, <b>Cursor</b>, <b>ChatGPT</b>, <b>Gemini</b> and <b>GitHub Copilot</b>, plus <b>agents and MCP</b>.<br><br>At <b>Capitole</b> he uses it to document, review code and speed up repetitive tasks. The final decision is his.",
     },
   },
   {
     id: 'micro-frontends',
-    stems: ['microfrontend', 'monorepo', 'nx'],
-    phrases: ['micro frontend', 'micro frontends', 'module federation'],
+    stems: ['microfrontend'],
+    phrases: ['micro frontend', 'micro frontends'],
     answer: {
-      es: "Profesionalmente ha modularizado frontends con <b>Web Components y Stencil.js</b> en Profile Software Services (Mutua Madrileña) y en NORU, donde participó en los web components de la plataforma interna, compartidos entre aplicaciones.<br><br>Conoce además el enfoque de <b>micro-frontends con Module Federation</b> y los <b>monorepos con Nx</b>, que ha aplicado fuera de su trabajo por cuenta ajena.",
-      en: "Professionally he has modularised frontends with <b>Web Components and Stencil.js</b> at Profile Software Services (Mutua Madrileña) and at NORU, where he contributed to the internal platform's web components shared across apps.<br><br>He also knows the <b>micro-frontends approach with Module Federation</b> and <b>Nx monorepos</b>, which he has applied outside his employed work.",
+      es: "En el trabajo no figura Module Federation ni Nx. Lo que sí ha hecho es modularizar con <b>Web Components y Stencil.js</b> en Capitole y en Profile/Mutua Madrileña, y con <b>Web Components</b> en NORU, en la plataforma interna compartida entre aplicaciones.",
+      en: "Module Federation and Nx are not on his employed CV. What he has done at work is modularise with <b>Web Components and Stencil.js</b> at Capitole and Profile/Mutua Madrileña, and with <b>Web Components</b> at NORU, on the internal platform shared across apps.",
     },
   },
   {
     id: 'web-components',
     stems: ['stencil', 'webcomponent'],
-    phrases: ['web components', 'web component', 'libreria de componentes', 'component library', 'design system', 'sistema de diseno'],
+    phrases: ['web components', 'web component', 'libreria de componentes', 'component library'],
     answer: {
-      es: "Sí. Ha trabajado con <b>Web Components y Stencil.js</b> en <b>Profile Software Services</b> para Mutua Madrileña, y en <b>NORU</b> participó en la construcción de los web components de la plataforma interna de la empresa.<br><br>Además ha creado y publicado sus propias librerías de componentes.",
-      en: "Yes. He has worked with <b>Web Components and Stencil.js</b> at <b>Profile Software Services</b> for Mutua Madrileña, and at <b>NORU</b> he helped build the web components of the company's internal platform.<br><br>He has also built and published his own component libraries.",
+      es: "Sí. <b>Stencil.js y Web Components</b> están en Capitole y en Profile/Mutua Madrileña. En <b>NORU</b> participó en los web components de la plataforma interna, compartidos entre aplicaciones.",
+      en: "Yes. <b>Stencil.js and Web Components</b> are on his Capitole and Profile/Mutua Madrileña stacks. At <b>NORU</b> he helped build the internal platform's web components, shared across apps.",
     },
   },
   {
@@ -298,14 +330,14 @@ export const INTENTS: Intent[] = [
     stems: ['standalone'],
     phrases: ['angular 17', 'angular 18', 'angular 19', 'angular 20', 'angular 21', 'control flow', 'ultima version de angular', 'ultimas versiones de angular', 'latest angular', 'nuevas versiones de angular', 'angular moderno', 'modern angular', 'que version de angular', 'what angular version'],
     answer: {
-      es: "Sí. Trabaja con <b>Angular Standalone</b> en Capitole y lo usó en Profile Software Services, donde además fue quien <b>migró y actualizó las versiones de Angular</b> (junto con Ionic, Capacitor y Cordova) de los proyectos de Mutua Madrileña. Se mantiene al día con las versiones más recientes del framework.",
-      en: "Yes. He works with <b>Angular Standalone</b> at Capitole and used it at Profile Software Services, where he also <b>migrated and upgraded the Angular versions</b> (along with Ionic, Capacitor and Cordova) of the Mutua Madrileña projects. He keeps up with the latest versions of the framework.",
+      es: "El CV no fija un número de versión, así que no confirmo Angular 17, 18 o 21 como si estuviera escrito. Lo que sí figura es <b>Angular Standalone</b> en Capitole y en Profile, y que en Profile/Mutua Madrileña él hizo las <b>migraciones de versión</b> de Angular, Ionic, Capacitor y Cordova.",
+      en: "His CV does not pin a version number, so I will not confirm Angular 17, 18 or 21 as if it were written down. What it does list is <b>Angular Standalone</b> at Capitole and Profile, and that at Profile/Mutua Madrileña he did the <b>version migrations</b> of Angular, Ionic, Capacitor and Cordova.",
     },
   },
   {
     id: 'state',
-    stems: ['ngrx', 'redux', 'zustand', 'signal'],
-    phrases: ['ngrx store', 'signal store', 'component store', 'gestion de estado', 'gestionas el estado', 'state management', 'manage state', 'estado global', 'global state'],
+    stems: ['ngrx', 'redux'],
+    phrases: ['ngrx store', 'gestion de estado', 'gestionas el estado', 'state management', 'manage state', 'estado global', 'global state'],
     answer: {
       es: "Profesionalmente trabaja con <b>NgRx (Redux)</b> y <b>RxJs</b> en Angular: en Capitole, en Profile/Mutua Madrileña y en NORU. En NORU también gestionó estado en <b>React</b>.",
       en: "Professionally he works with <b>NgRx (Redux)</b> and <b>RxJs</b> in Angular: at Capitole, at Profile/Mutua Madrileña and at NORU. At NORU he also managed state in <b>React</b>.",
@@ -315,8 +347,8 @@ export const INTENTS: Intent[] = [
     id: 'rxjs',
     stems: ['rxjs', 'observable', 'reactiv~0.6'],
     answer: {
-      es: '<b>RxJs</b> está en todos sus puestos con Angular (Capitole, Profile, NORU) y en la mayoría de sus proyectos: flujos de datos, peticiones HTTP, estado con NgRx y lógica asíncrona.',
-      en: '<b>RxJs</b> is part of every Angular role he has held (Capitole, Profile, NORU) and most of his projects: data streams, HTTP calls, NgRx state and async logic.',
+      es: '<b>RxJs</b> está en todos sus puestos con Angular (Capitole, Profile/Mutua Madrileña y NORU): flujos de datos, peticiones HTTP, estado con NgRx y lógica asíncrona.',
+      en: '<b>RxJs</b> is part of every Angular role he has held (Capitole, Profile/Mutua Madrileña and NORU): data streams, HTTP calls, NgRx state and async logic.',
     },
   },
   {
@@ -331,8 +363,8 @@ export const INTENTS: Intent[] = [
     id: 'angular-vs-react',
     phrases: ['angular vs react', 'react vs angular', 'angular o react', 'react o angular', 'angular or react', 'react or angular', 'angular y react', 'angular and react'],
     answer: {
-      es: "Trabaja con los dos. <b>Angular</b> es su especialidad (Capitole, Profile/Mutua Madrileña, NORU) y <b>React</b> lo usó profesionalmente en NORU, junto a Jest y Styled Components, y lo enseñó en Genius Plus. Se mueve con soltura en ambos según lo que pida el proyecto.",
-      en: "He works with both. <b>Angular</b> is his speciality (Capitole, Profile/Mutua Madrileña, NORU) and he used <b>React</b> professionally at NORU, with Jest and Styled Components, and taught it at Genius Plus. He is comfortable in either, depending on what the project needs.",
+      es: "Trabaja con los dos. <b>Angular</b> es su especialidad (Capitole, Profile/Mutua Madrileña, NORU) y <b>React</b> lo usó profesionalmente en NORU, junto a Jest y Styled Components, y lo enseñó en Genius Plus. Se mueve con soltura en ambos según lo que pida el equipo.",
+      en: "He works with both. <b>Angular</b> is his speciality (Capitole, Profile/Mutua Madrileña, NORU) and he used <b>React</b> professionally at NORU, with Jest and Styled Components, and taught it at Genius Plus. He is comfortable in either, depending on what the team needs.",
     },
   },
   {
@@ -354,74 +386,73 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'react',
-    stems: ['react', 'nextjs', 'hooks', 'jsx'],
-    phrases: ['next js'],
+    stems: ['react', 'hooks', 'jsx'],
     answer: {
-      es: "Sí. Usó <b>React</b> profesionalmente en <b>NORU</b>, con <b>Jest</b> y <b>Styled Components</b>, y lo enseñó junto a React Hooks como instructor en <b>Genius Plus</b>. También forma parte del stack habitual de su trabajo freelance. Angular es su especialidad, pero React es una parte sólida de su perfil.",
-      en: "Yes. He used <b>React</b> professionally at <b>NORU</b>, with <b>Jest</b> and <b>Styled Components</b>, and taught it along with React Hooks as an instructor at <b>Genius Plus</b>. It is also part of his usual freelance stack. Angular is his speciality, but React is a solid part of his profile.",
+      es: "Sí. <b>React</b> figura en el stack de Capitole y de Profile. Lo usó en <b>NORU</b> con <b>Jest</b> y <b>Styled Components</b>, y lo enseñó, con React Hooks, como instructor en <b>Genius Plus</b>. Angular sigue siendo su especialidad.",
+      en: "Yes. <b>React</b> is on the Capitole and Profile stacks. He used it at <b>NORU</b> with <b>Jest</b> and <b>Styled Components</b>, and taught it, with React Hooks, as an instructor at <b>Genius Plus</b>. Angular remains his speciality.",
     },
   },
   {
     id: 'app-stores',
     phrases: ['app store', 'play store', 'google play', 'publicado apps', 'publicar apps', 'published apps', 'publish apps', 'en las tiendas', 'in the stores'],
     answer: lang => (lang === 'es'
-      ? `Ha desarrollado apps para <b>Android e iOS</b> con Ionic, Capacitor y Cordova en Profile/Mutua Madrileña y en NORU. Si necesitas el detalle de publicaciones concretas en tiendas, lo mejor es confirmarlo con él. ${contactLine(lang)}`
-      : `He has built apps for <b>Android and iOS</b> with Ionic, Capacitor and Cordova at Profile/Mutua Madrileña and NORU. For details on specific store releases, best to confirm with him. ${contactLine(lang)}`),
+      ? `Ha desarrollado para <b>Android e iOS</b> en Profile/Mutua Madrileña y Capitole (Ionic, Capacitor, Cordova y Swift) y en NORU (Ionic y Cordova). El CV no lista publicaciones concretas en App Store o Play Store.`
+      : `He has built for <b>Android and iOS</b> at Profile/Mutua Madrileña and Capitole (Ionic, Capacitor, Cordova and Swift) and at NORU (Ionic and Cordova). His CV does not list specific App Store or Play Store releases.`),
   },
   {
     id: 'mobile',
-    stems: ['movil', 'mobile', 'ionic', 'capacitor', 'cordova', 'android', 'ios', 'swift', 'hibrid', 'hybrid', 'nativ'],
+    stems: ['movil', 'mobile', 'ionic', 'capacitor', 'cordova', 'android', 'ios', 'swift', 'trapeze', 'hibrid', 'hybrid', 'nativ'],
     answer: {
-      es: "Sí, mucha. Ha desarrollado <b>apps móviles híbridas</b> para Android e iOS con <b>Ionic, Capacitor y Cordova</b>:<br><br>• <b>Profile / Mutua Madrileña</b>: incluidas sus migraciones de versión, con Ionic Trapeze y nativo Android / iOS (Swift)<br>• <b>NORU</b>: aplicaciones de escritorio y móviles híbridas<br>• <b>Freelance</b>: Ionic es parte de su stack habitual",
-      en: "Yes, plenty. He has built <b>hybrid mobile apps</b> for Android and iOS with <b>Ionic, Capacitor and Cordova</b>:<br><br>• <b>Profile / Mutua Madrileña</b>: including their version migrations, with Ionic Trapeze and native Android / iOS (Swift)<br>• <b>NORU</b>: desktop and hybrid mobile apps<br>• <b>Freelance</b>: Ionic is part of his usual stack",
+      es: "Sí. Apps híbridas para Android e iOS:<br><br>• <b>Capitole y Profile / Mutua Madrileña</b>: Ionic, Capacitor, Cordova, Ionic Trapeze, Android y Swift. En Profile también migró esas versiones<br>• <b>NORU</b>: Ionic y Cordova, en apps de escritorio y móviles híbridas",
+      en: "Yes. Hybrid Android and iOS apps:<br><br>• <b>Capitole and Profile / Mutua Madrileña</b>: Ionic, Capacitor, Cordova, Ionic Trapeze, Android and Swift. At Profile he also migrated those versions<br>• <b>NORU</b>: Ionic and Cordova, on desktop and hybrid mobile apps",
     },
   },
   {
     id: 'desktop',
-    stems: ['escritorio', 'desktop', 'electron', 'tauri'],
+    stems: ['escritorio', 'desktop'],
     answer: {
-      es: 'En <b>NORU</b> desarrolló y mantuvo funcionalidades de aplicaciones de <b>escritorio</b> y móviles híbridas. <b>Electron</b> y <b>Tauri</b> forman parte de su stack.',
-      en: 'At <b>NORU</b> he built and maintained features for <b>desktop</b> and hybrid mobile apps. <b>Electron</b> and <b>Tauri</b> are part of his stack.',
+      es: 'En <b>NORU</b> desarrolló y mantuvo funcionalidades de aplicaciones de <b>escritorio</b> y móviles híbridas. El CV no nombra Electron ni Tauri en ese puesto.',
+      en: 'At <b>NORU</b> he built and maintained features for <b>desktop</b> and hybrid mobile apps. His CV does not name Electron or Tauri on that role.',
     },
   },
   {
     id: 'databases',
-    stems: ['mysql', 'postgres', 'sqlite', 'supabase', 'prisma', 'redis', 'sql'],
+    stems: ['mysql', 'sql', 'json'],
     phrases: ['base de datos', 'bases de datos', 'database', 'databases'],
     answer: {
-      es: "Profesionalmente ha trabajado con <b>MySQL</b> en Profile/Mutua Madrileña y en NORU, y con datos en <b>JSON</b> a través de APIs REST en todos sus puestos. Fuera de su trabajo por cuenta ajena también ha usado PostgreSQL, SQLite y Redis.",
-      en: "Professionally he has worked with <b>MySQL</b> at Profile/Mutua Madrileña and NORU, and with <b>JSON</b> data over REST APIs in every role. Outside his employed work he has also used PostgreSQL, SQLite and Redis.",
+      es: "En el trabajo la base de datos es <b>MySQL</b>, en Capitole, Profile/Mutua Madrileña y NORU. En todos sus puestos también ha movido datos en <b>JSON</b> con APIs REST.",
+      en: "At work his database is <b>MySQL</b>, at Capitole, Profile/Mutua Madrileña and NORU. In every role he has also moved <b>JSON</b> data through REST APIs.",
     },
   },
   {
     id: 'backend',
-    stems: ['backend', 'node', 'express', 'servidor', 'server', 'fullstack', 'java$', 'spring'],
+    stems: ['backend', 'node', 'express', 'servidor', 'server', 'fullstack'],
     phrases: ['full stack', 'back end'],
     answer: {
-      es: "Es un perfil frontend con capacidad backend:<br><br>• <b>Full Stack Developer freelance</b> desde 2016<br>• <b>Node.js y Express</b>: los enseñaba como instructor en Genius Plus<br>• <b>MySQL</b> y <b>Keycloak</b> (autenticación) en Profile / Mutua Madrileña<br>• <b>APIs REST</b> en todos sus puestos<br><br><b>Java y Spring Boot</b> también están en su stack.",
-      en: "He is a frontend profile with backend skills:<br><br>• <b>Freelance Full Stack Developer</b> since 2016<br>• <b>Node.js and Express</b>: he taught them as an instructor at Genius Plus<br>• <b>MySQL</b> and <b>Keycloak</b> (authentication) at Profile / Mutua Madrileña<br>• <b>REST APIs</b> in every role<br><br><b>Java and Spring Boot</b> are in his stack too.",
+      es: "Es un perfil frontend con backend acotado a lo que figura en sus puestos:<br><br>• <b>Node.js y Express</b>: los enseñaba como instructor en Genius Plus<br>• <b>MySQL</b> y <b>Keycloak</b> en Capitole y en Profile / Mutua Madrileña<br>• <b>APIs REST</b> en todos sus puestos<br><br>Java y Spring Boot no están en esos empleos.",
+      en: "He is a frontend profile with the backend that his roles actually list:<br><br>• <b>Node.js and Express</b>: he taught them as an instructor at Genius Plus<br>• <b>MySQL</b> and <b>Keycloak</b> at Capitole and Profile / Mutua Madrileña<br>• <b>REST APIs</b> in every role<br><br>Java and Spring Boot are not on those jobs.",
     },
   },
   {
     id: 'api',
-    stems: ['api', 'apis', 'rest', 'endpoint', 'http', 'swagger', 'openapi', 'interceptor'],
+    stems: ['api', 'apis', 'rest', 'endpoint', 'http', 'interceptor'],
     answer: {
-      es: "Ha consumido e integrado <b>APIs REST</b> en todos sus puestos (Capitole, Profile/Mutua Madrileña, NORU), con autenticación mediante <b>Keycloak</b> en Profile. Como instructor en Genius Plus enseñaba a construirlas con <b>Node.js y Express</b>, y en su trabajo freelance ha integrado APIs de terceros como la de OpenAI.",
-      en: "He has consumed and integrated <b>REST APIs</b> in every role (Capitole, Profile/Mutua Madrileña, NORU), with <b>Keycloak</b> authentication at Profile. As an instructor at Genius Plus he taught how to build them with <b>Node.js and Express</b>, and as a freelancer he has integrated third-party APIs such as OpenAI's.",
+      es: "Ha consumido e integrado <b>APIs REST</b> en Capitole, Profile/Mutua Madrileña y NORU, y las enseñaba con <b>Node.js y Express</b> en Genius Plus. La autenticación que figura en Capitole y Profile es <b>Keycloak</b>.",
+      en: "He has consumed and integrated <b>REST APIs</b> at Capitole, Profile/Mutua Madrileña and NORU, and taught how to build them with <b>Node.js and Express</b> at Genius Plus. The authentication listed at Capitole and Profile is <b>Keycloak</b>.",
     },
   },
   {
     id: 'security',
-    stems: ['segurid', 'security', 'keycloak', 'jwt', 'oauth', 'autentic', 'authent', 'login', 'roles$'],
+    stems: ['segurid', 'security', 'keycloak', 'oauth', 'autentic', 'authent', 'login', 'roles$'],
     phrases: ['roles y permisos', 'roles and permissions'],
     answer: {
-      es: "En <b>Profile Software Services</b> trabajó con <b>Keycloak</b> para la autenticación y autorización de las aplicaciones de Mutua Madrileña, un cliente del sector seguros donde la seguridad es crítica. Su perfil incluye autenticación con tokens (JWT) y control de roles y permisos.",
-      en: "At <b>Profile Software Services</b> he worked with <b>Keycloak</b> for authentication and authorisation in Mutua Madrileña's apps, an insurance client where security is critical. His profile includes token-based authentication (JWT) and role and permission control.",
+      es: "<b>Keycloak</b> está en sus puestos de Capitole y de Profile/Mutua Madrileña, para la autenticación y autorización de las aplicaciones. Mutua es un cliente de seguros, así que esa pieza importa. El CV no detalla JWT, XSS ni CSRF como práctica aparte.",
+      en: "<b>Keycloak</b> is on his Capitole and Profile/Mutua Madrileña roles, for authentication and authorisation. Mutua is an insurance client, so that piece matters. His CV does not list JWT, XSS or CSRF as a separate practice.",
     },
   },
   {
     id: 'testing',
-    stems: ['testing', 'test', 'tests', 'tdd', 'jasmine', 'karma', 'cypress', 'jest', 'vitest', 'e2e', 'unitari', 'unit', 'prueba', 'calidad~0.6', 'quality~0.6'],
+    stems: ['testing', 'test', 'tests', 'tdd', 'jasmine', 'karma', 'cypress', 'jest', 'e2e', 'unitari', 'unit', 'prueba', 'calidad~0.6', 'quality~0.6'],
     answer: {
       es: "Sí:<br><br>• <b>Jasmine / Karma</b> en todos sus puestos con Angular (Capitole, Profile/Mutua Madrileña, NORU)<br>• <b>Jest</b> con React en NORU<br>• <b>Cypress</b> para pruebas e2e en NORU<br><br>Su CV recoge además experiencia con <b>TDD</b>.",
       en: "Yes:<br><br>• <b>Jasmine / Karma</b> in every Angular role (Capitole, Profile/Mutua Madrileña, NORU)<br>• <b>Jest</b> with React at NORU<br>• <b>Cypress</b> for e2e tests at NORU<br><br>His CV also lists <b>TDD</b> experience.",
@@ -429,15 +460,17 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'cicd',
-    stems: ['ci', 'cd', 'cicd', 'jenkins', 'pipeline', 'devops', 'docker', 'despliegu', 'deploy', 'vercel', 'contenedor', 'container', 'infraestructur', 'infrastructur', 'hosting', 'nginx'],
+    stems: ['ci', 'cd', 'cicd', 'jenkins', 'pipeline', 'devops', 'desplieg', 'deploy', 'infraestructur', 'infrastructur'],
+    phrases: ['integracion continua', 'continuous integration', 'continuous delivery', 'despliegue continuo', 'entrega continua'],
     answer: {
-      es: "Profesionalmente trabaja con <b>CI/CD en Jenkins</b> (Profile/Mutua Madrileña y Capitole), con Git y despliegues automatizados. También trabaja con <b>Docker</b> y despliega en <b>Vercel</b>.",
-      en: "Professionally he works with <b>CI/CD on Jenkins</b> (Profile/Mutua Madrileña and Capitole), with Git and automated deployments. He also works with <b>Docker</b> and deploys on <b>Vercel</b>.",
+      es: "En el trabajo, su CI/CD es <b>Jenkins</b>: está en el stack de <b>Profile Software Services</b> (Mutua Madrileña) y de <b>Capitole</b>, junto a Git. Docker, Vercel y Kubernetes no figuran en esos puestos.",
+      en: "At work, his CI/CD is <b>Jenkins</b>: it is on the <b>Profile Software Services</b> (Mutua Madrileña) and <b>Capitole</b> stacks, alongside Git. Docker, Vercel and Kubernetes are not on those roles.",
     },
   },
   {
     id: 'git',
     stems: ['git', 'github', 'gitlab', 'rama', 'branch', 'merge', 'rebase'],
+    phrases: ['pull request', 'pull requests'],
     answer: {
       es: "<b>Git</b> está en todos sus puestos (Capitole, Profile/Mutua Madrileña, NORU): ramas, pull requests y revisiones de código en equipo. Como Frontend Lead revisaba y guiaba el trabajo de sus compañeros.",
       en: "<b>Git</b> is part of every role (Capitole, Profile/Mutua Madrileña, NORU): branches, pull requests and team code reviews. As Frontend Lead he reviewed and guided his teammates' work.",
@@ -472,10 +505,10 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'agile',
-    stems: ['scrum', 'agil', 'agile', 'jira', 'confluence', 'kanban', 'sprint', 'metodolog', 'methodolog'],
+    stems: ['scrum', 'agil', 'agile', 'jira', 'confluence', 'sprint', 'metodolog', 'methodolog'],
     answer: {
-      es: "Trabaja con <b>metodologías ágiles (SCRUM)</b> desde NORU y en todos sus puestos posteriores (Profile/Mutua Madrileña y Capitole), con <b>Jira y Confluence</b> como herramientas de gestión y documentación.",
-      en: "He has worked with <b>agile (SCRUM)</b> since NORU and in every role after it (Profile/Mutua Madrileña and Capitole), with <b>Jira and Confluence</b> for management and documentation.",
+      es: "Trabaja con <b>SCRUM</b> desde NORU y también en Profile/Mutua Madrileña y Capitole. <b>Jira y Confluence</b> figuran en Profile y en Capitole.",
+      en: "He has worked with <b>SCRUM</b> since NORU and also at Profile/Mutua Madrileña and Capitole. <b>Jira and Confluence</b> are listed at Profile and Capitole.",
     },
   },
   {
@@ -488,44 +521,43 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'performance',
-    stems: ['rendimient', 'performance', 'optimiz', 'velocidad', 'vitals', 'lighthouse', 'bundle', 'lazy'],
+    stems: ['rendimient', 'performance', 'optimiz', 'velocidad', 'vitals', 'lighthouse'],
+    phrases: ['en produccion', 'in production'],
     answer: {
-      es: "Como Frontend Lead en Profile se encargaba de <b>mantener y mejorar la estabilidad</b> de 7 aplicaciones en producción para Mutua Madrileña, y de mantenerlas al día con versiones más modernas de Angular, Ionic y Capacitor. Aplica técnicas como <b>lazy loading</b>, code splitting y análisis de bundle.",
-      en: "As Frontend Lead at Profile he was responsible for <b>keeping 7 production apps stable and improving them</b> for Mutua Madrileña, and for keeping them on newer Angular, Ionic and Capacitor versions. He applies techniques such as <b>lazy loading</b>, code splitting and bundle analysis.",
+      es: "Como Frontend Lead en Profile se encargaba de <b>mantener y mejorar la estabilidad</b> de 7 aplicaciones en producción para Mutua Madrileña, y de mantenerlas al día con versiones más modernas de Angular, Ionic y Capacitor. El CV no detalla lazy loading ni análisis de bundle como práctica aparte.",
+      en: "As Frontend Lead at Profile he was responsible for <b>keeping 7 production apps stable and improving them</b> for Mutua Madrileña, and for keeping them on newer Angular, Ionic and Capacitor versions. His CV does not list lazy loading or bundle analysis as a separate practice.",
     },
   },
   {
     id: 'build-tools',
-    stems: ['webpack', 'vite', 'esbuild', 'rollup', 'babel', 'turborepo'],
-    phrases: ['build tools', 'herramientas de build'],
+    phrases: ['build tools', 'herramientas de build', 'angular cli'],
     answer: {
-      es: "En su trabajo con Angular usa el tooling de <b>Angular CLI</b>, y conoce <b>Webpack 5</b>, <b>Vite</b> y <b>esbuild</b>, incluido el análisis de bundles para mantener las aplicaciones ligeras.",
-      en: "In his Angular work he uses the <b>Angular CLI</b> tooling, and he knows <b>Webpack 5</b>, <b>Vite</b> and <b>esbuild</b>, including bundle analysis to keep apps lean.",
+      es: "En sus puestos con Angular el tooling que corresponde es <b>Angular CLI</b>. Webpack, Vite y esbuild no figuran en el CV de esos empleos.",
+      en: "On his Angular roles the tooling that applies is the <b>Angular CLI</b>. Webpack, Vite and esbuild are not on the CV for those jobs.",
     },
   },
   {
     id: 'design',
-    stems: ['css', 'scss', 'sass', 'tailwind', 'gsap', 'framer', 'lenis', 'estilo', 'style', 'diseñ', 'disen', 'design', 'ui', 'ux', 'interfaz', 'interface', 'animac', 'animat', 'figma', 'material', 'primeng', 'bootstrap', 'responsive', 'maquet'],
+    stems: ['css', 'scss', 'sass', 'estilo', 'style', 'diseñ', 'disen', 'design', 'ui', 'ux', 'interfaz', 'interface', 'animac', 'animat', 'material', 'primeng', 'bootstrap', 'responsive', 'maquet'],
     answer: {
-      es: "Domina <b>HTML, CSS y SCSS</b>. Profesionalmente ha trabajado con <b>Angular Material, PrimeNG y Bootstrap</b> (NORU) y con <b>Styled Components</b> en React (NORU), y construye interfaces responsive y animadas. Este mismo portfolio es un ejemplo de su trabajo de interfaz.",
-      en: "He is fluent in <b>HTML, CSS and SCSS</b>. Professionally he has worked with <b>Angular Material, PrimeNG and Bootstrap</b> (NORU) and <b>Styled Components</b> in React (NORU), and builds responsive, animated interfaces. This portfolio itself is an example of his UI work.",
+      es: "Domina <b>HTML, CSS y SCSS</b>. Profesionalmente ha trabajado con <b>Angular Material, PrimeNG y Bootstrap</b> en NORU y con <b>Styled Components</b> en React, también en NORU, y construye interfaces responsive.",
+      en: "He is fluent in <b>HTML, CSS and SCSS</b>. Professionally he has worked with <b>Angular Material, PrimeNG and Bootstrap</b> at NORU and with <b>Styled Components</b> in React, also at NORU, and builds responsive interfaces.",
     },
   },
   {
     id: 'accessibility',
-    stems: ['accesib', 'accessib', 'a11y', 'wcag', 'aria'],
+    stems: ['accesib', 'accessib', 'a11y'],
     answer: {
-      es: "En sus interfaces cuida la <b>semántica HTML</b>, las etiquetas <b>ARIA</b>, el contraste y la navegación con teclado, siguiendo las pautas <b>WCAG</b>.",
-      en: "In his interfaces he looks after <b>semantic HTML</b>, <b>ARIA</b> labels, contrast and keyboard navigation, following <b>WCAG</b> guidelines.",
+      es: "El CV no lista WCAG, ARIA ni una práctica de accesibilidad aparte. Lo que sí figura es maquetación con <b>HTML, CSS y SCSS</b> en sus puestos, y en NORU <b>Angular Material, PrimeNG y Bootstrap</b>.",
+      en: "His CV does not list WCAG, ARIA or a separate accessibility practice. What it does list is UI work with <b>HTML, CSS and SCSS</b> on his roles, and <b>Angular Material, PrimeNG and Bootstrap</b> at NORU.",
     },
   },
   {
     id: 'realtime',
-    stems: ['websocket', 'socket', 'realtime', 'pwa', 'pwas', 'offline', 'service worker'],
     phrases: ['tiempo real', 'real time'],
     answer: {
-      es: "Su experiencia con aplicaciones instalables y con funcionamiento en el dispositivo viene de las <b>apps móviles híbridas</b> que ha desarrollado con Ionic, Capacitor y Cordova en Profile/Mutua Madrileña y en NORU. También ha trabajado con <b>WebSockets</b> para datos en tiempo real y con <b>PWAs</b>.",
-      en: "His experience with installable, on-device apps comes from the <b>hybrid mobile apps</b> he has built with Ionic, Capacitor and Cordova at Profile/Mutua Madrileña and NORU. He has also worked with <b>WebSockets</b> for real-time data and with <b>PWAs</b>.",
+      es: "El CV no lista WebSockets ni PWAs. Su experiencia de producto en el dispositivo es la de las <b>apps híbridas</b>: Ionic, Capacitor y Cordova en Profile y Capitole, e Ionic y Cordova en NORU.",
+      en: "His CV does not list WebSockets or PWAs. His on-device product experience is the <b>hybrid apps</b>: Ionic, Capacitor and Cordova at Profile and Capitole, and Ionic and Cordova at NORU.",
     },
   },
   {
@@ -533,13 +565,14 @@ export const INTENTS: Intent[] = [
     stems: ['estudi', 'study', 'studied', 'formacion', 'education', 'universidad', 'university', 'grado', 'degree', 'titul', 'certific', 'master$', 'masters$', 'autodidact', 'self taught'],
     phrases: ['como aprendiste', 'how did you learn', 'aprendiste a programar', 'learn to code', 'learned to code', 'carrera universitaria'],
     answer: {
-      es: `Tiene el <b>Grado en Ingeniería Informática</b>, además de <b>certificaciones de cursos y másteres</b>. Su CV también lo define como <b>completamente autodidacta</b>: programa desde ${CODE_START} y se mantiene al día construyendo proyectos propios.`,
-      en: `He holds a <b>degree in Computer Engineering</b>, plus <b>course and master's certifications</b>. His CV also describes him as <b>fully self-taught</b>: he has been coding since ${CODE_START} and keeps up to date by building his own projects.`,
+      es: 'Tiene el <b>Grado en Ingeniería Informática</b>, además de <b>certificaciones de cursos y másteres</b>. Su CV también lo define como <b>completamente autodidacta</b>, y se mantiene al día con las tecnologías que usa en el trabajo.',
+      en: 'He holds a <b>degree in Computer Engineering</b>, plus <b>course and master\'s certifications</b>. His CV also describes him as <b>fully self-taught</b>, and he keeps up to date with the technologies he uses at work.',
     },
   },
   {
     id: 'languages',
     stems: ['ingles', 'english', 'idioma', 'language', 'languages', 'espanol~0.5', 'spanish~0.5', 'bilingu'],
+    phrases: ['trabajas en espanol', 'work in spanish', 'ingles b1', 'english b1', 'english level b1'],
     answer: {
       es: 'Trabaja en <b>español</b> y tiene un nivel de <b>inglés B1</b>, según su CV.',
       en: 'He works in <b>Spanish</b> and his <b>English level is B1</b>, according to his CV.',
@@ -547,16 +580,16 @@ export const INTENTS: Intent[] = [
   },
   {
     id: 'location',
-    stems: ['ubicac', 'location', 'ciudad', 'city', 'vives', 'live', 'pais', 'country', 'nacional', 'origen', 'origin', 'ecuador', 'quito'],
+    stems: ['ubicac', 'location', 'ciudad', 'city', 'vives', 'live', 'pais', 'country', 'nacional', 'origen', 'origin'],
     phrases: ['de donde eres', 'where are you from', 'donde vives', 'where do you live'],
     answer: {
-      es: 'Vive y trabaja en <b>Madrid</b>. Antes de llegar a España trabajó en <b>Quito</b> (NORU y Genius Plus), entre 2019 y 2022.',
-      en: 'He lives and works in <b>Madrid</b>. Before moving to Spain he worked in <b>Quito</b> (NORU and Genius Plus), between 2019 and 2022.',
+      es: 'Vive en <b>Madrid</b>.',
+      en: 'He lives in <b>Madrid</b>.',
     },
   },
   {
     id: 'freelance',
-    stems: ['freelanc~3', 'autonom', 'independient', 'independent', 'cliente~0.6', 'client~0.6', 'encargo', 'consultor~0.6'],
+    stems: ['freelanc~3', 'autonom', 'independient', 'independent', 'encargo'],
     phrases: ['por tu cuenta', 'on your own', 'proyectos personales', 'personal projects'],
     answer: lang => (lang === 'es'
       ? `Desde ${CODE_START} trabaja también como <b>Full Stack Developer freelance</b>: unos <b>50 proyectos</b> para clientes privados y propios, con un stack habitual de Angular, React e Ionic (Capacitor o Cordova), integrando también la API de OpenAI.`
@@ -565,22 +598,22 @@ export const INTENTS: Intent[] = [
   {
     id: 'sectors',
     stems: ['sector', 'industri', 'banca', 'banco', 'bank', 'seguro', 'aseguradora', 'insurance', 'fintech'],
-    phrases: ['tipo de empresas', 'kind of companies', 'que clientes', 'which clients'],
+    phrases: ['tipo de empresas', 'kind of companies', 'que clientes', 'which clients', 'trabajado en educacion', 'worked in education', 'sector educativo', 'consultoria tecnologica', 'tech consulting'],
     answer: {
-      es: "Ha trabajado en varios sectores: <b>seguros</b> (Mutua Madrileña, a través de Profile Software Services), <b>educación</b> (en NORU, una plataforma para profesores y alumnos), <b>formación</b> (Genius Plus) y <b>consultoría tecnológica</b> (Capitole). Como freelance ha trabajado además para clientes de construcción y restauración.",
-      en: "He has worked across several sectors: <b>insurance</b> (Mutua Madrileña, through Profile Software Services), <b>education</b> (at NORU, a platform for teachers and students), <b>training</b> (Genius Plus) and <b>tech consulting</b> (Capitole). As a freelancer he has also worked for construction and restaurant clients.",
+      es: "Ha trabajado en varios sectores: <b>seguros</b> (Mutua Madrileña, a través de Profile Software Services), <b>educación</b> (en NORU, una plataforma para profesores y alumnos), <b>formación</b> (Genius Plus) y <b>consultoría tecnológica</b> (Capitole).",
+      en: "He has worked across several sectors: <b>insurance</b> (Mutua Madrileña, through Profile Software Services), <b>education</b> (at NORU, a platform for teachers and students), <b>training</b> (Genius Plus) and <b>tech consulting</b> (Capitole).",
     },
   },
   {
     id: 'why-left',
-    phrases: ['por que dejaste', 'por que te fuiste', 'por que cambiaste', 'por que saliste', 'why did you leave', 'why did you change', 'reason for leaving', 'motivo de salida', 'por que quieres cambiar', 'why do you want to change'],
+    phrases: ['por que dejaste', 'por que te fuiste', 'por que cambiaste', 'por que saliste', 'por que pasaste', 'why did you leave', 'why did you change', 'why did you move', 'lead to analyst', 'reason for leaving', 'motivo de salida', 'por que quieres cambiar', 'why do you want to change'],
     answer: lang => (lang === 'es'
       ? `Su paso de Profile a Capitole fue una evolución de rol: de <b>Frontend Lead</b> a <b>Software Analyst</b>, con más peso en el análisis y el diseño de soluciones. Los motivos de cada cambio prefiere comentarlos en persona. ${contactLine(lang)}`
       : `His move from Profile to Capitole was a role evolution: from <b>Frontend Lead</b> to <b>Software Analyst</b>, with more weight on analysis and solution design. He prefers to discuss the reasons behind each move in person. ${contactLine(lang)}`),
   },
   {
     id: 'pressure',
-    stems: ['presion', 'pressure', 'estres', 'stress', 'deadline', 'urgenc', 'prioriz', 'prioritiz', 'multitask'],
+    stems: ['presion', 'pressure', 'estres', 'stress', 'deadline', 'urgenc', 'prioriz', 'prioritiz', 'prioritis', 'multitask'],
     phrases: ['plazos ajustados', 'tight deadlines', 'varios proyectos a la vez', 'several projects at once'],
     answer: {
       es: 'Como Frontend Lead tuvo <b>7 proyectos a la vez</b> para Mutua Madrileña: mantenía su estabilidad, añadía funcionalidades y hacía sus migraciones, así que priorizar y entregar con varios frentes abiertos fue su día a día.',
@@ -592,8 +625,8 @@ export const INTENTS: Intent[] = [
     stems: ['editor', 'neovim', 'vim', 'ide', 'vscode'],
     phrases: ['vs code', 'visual studio code'],
     answer: {
-      es: 'Trabaja con <b>EverVim</b>, su propio IDE sobre <b>Neovim</b>: LSP y Mason para casi cualquier lenguaje, Telescope, Treesitter, LazyGit y Diffview, construido a partir de años de uso profesional. Lo combina con asistentes como Claude Code o Cursor.',
-      en: 'He works with <b>EverVim</b>, his own IDE built on <b>Neovim</b>: LSP and Mason for almost any language, Telescope, Treesitter, LazyGit and Diffview, shaped by years of professional use. He combines it with assistants like Claude Code or Cursor.',
+      es: 'Su editor es <b>Neovim</b> (LSP y Mason, Telescope, Treesitter, LazyGit y Diffview), combinado con Claude Code o Cursor. VS Code no es el editor que presenta.',
+      en: 'His editor is <b>Neovim</b> (LSP and Mason, Telescope, Treesitter, LazyGit and Diffview), combined with Claude Code or Cursor. VS Code is not the editor he presents.',
     },
   },
   {
@@ -677,7 +710,7 @@ export const INTENTS: Intent[] = [
   {
     id: 'soft-skills',
     stems: ['comunicac', 'communicat', 'colabor', 'interpersonal', 'soft', 'blandas', 'teamwork'],
-    phrases: ['trabajo en equipo', 'soft skills', 'habilidades blandas'],
+    phrases: ['trabajo en equipo', 'soft skills', 'habilidades blandas', 'negocio y desarrollo', 'business and development'],
     answer: {
       es: 'Su perfil combina lo técnico con la comunicación: fue <b>instructor</b> en Genius Plus, como Frontend Lead <b>instruía a su equipo</b>, y hoy como Software Analyst hace de puente entre negocio y desarrollo. Trabaja en equipos <b>SCRUM</b> desde 2019.',
       en: 'His profile pairs technical depth with communication: he was an <b>instructor</b> at Genius Plus, as Frontend Lead he <b>coached his team</b>, and today as a Software Analyst he bridges business and development. He has worked in <b>SCRUM</b> teams since 2019.',
@@ -696,8 +729,8 @@ export const INTENTS: Intent[] = [
     stems: ['edad', 'age', 'cumplean', 'birthday', 'casado', 'married', 'hijos', 'children', 'religion', 'politic'],
     phrases: ['cuantos anos tienes', 'how old', 'vida personal', 'personal life'],
     answer: {
-      es: 'Aquí me centro en su perfil profesional, así que prefiero dejar fuera los datos personales. Si quieres, te cuento su experiencia, su stack o sus proyectos.',
-      en: 'I focus on his professional profile here, so I\'d rather leave personal details out. I can tell you about his experience, stack or projects.',
+      es: 'Aquí me centro en su perfil profesional, así que prefiero dejar fuera los datos personales. Si quieres, te cuento su experiencia, su rol en Capitole o su stack.',
+      en: 'I focus on his professional profile here, so I\'d rather leave personal details out. I can tell you about his experience, his role at Capitole or his stack.',
     },
   },
   {
@@ -713,8 +746,8 @@ export const INTENTS: Intent[] = [
     stems: ['tecnolog', 'technolog', 'stack', 'herramient~0.6', 'tools~0.6', 'lenguaj', 'framework'],
     phrases: ['que sabes hacer', 'que dominas', 'what do you master', 'tech stack'],
     answer: {
-      es: 'Su stack principal:<br><br>• <b>Frontend</b>: Angular (su especialidad), RxJs, NgRx, TypeScript, React, Web Components / Stencil.js, HTML/CSS/SCSS<br>• <b>Móvil</b>: Ionic, Capacitor, Cordova, Android, iOS/Swift<br>• <b>Backend</b>: Node.js, Express, MySQL, Keycloak<br>• <b>Testing</b>: Jasmine/Karma, Jest, Cypress<br>• <b>Herramientas</b>: Git, Jenkins (CI/CD), Jira/Confluence, Docker<br>• <b>IA</b>: Claude Code, Cursor, ChatGPT, Gemini, agentes y MCP',
-      en: 'His main stack:<br><br>• <b>Frontend</b>: Angular (his speciality), RxJs, NgRx, TypeScript, React, Web Components / Stencil.js, HTML/CSS/SCSS<br>• <b>Mobile</b>: Ionic, Capacitor, Cordova, Android, iOS/Swift<br>• <b>Backend</b>: Node.js, Express, MySQL, Keycloak<br>• <b>Testing</b>: Jasmine/Karma, Jest, Cypress<br>• <b>Tooling</b>: Git, Jenkins (CI/CD), Jira/Confluence, Docker<br>• <b>AI</b>: Claude Code, Cursor, ChatGPT, Gemini, agents and MCP',
+      es: 'Stack de sus empleos, no del portfolio:<br><br>• <b>Frontend</b>: Angular (su especialidad), RxJs, NgRx, TypeScript, React, Web Components / Stencil.js, HTML/CSS/SCSS<br>• <b>Móvil</b>: Ionic, Capacitor, Cordova, Android, iOS/Swift<br>• <b>Datos</b>: APIs REST, MySQL, Keycloak, JSON. Node.js y Express los enseñó en Genius Plus<br>• <b>Testing</b>: Jasmine/Karma, Jest, Cypress, TDD<br>• <b>Entrega</b>: Git, Jenkins, Jira/Confluence, SCRUM<br>• <b>IA en el trabajo</b>: Claude Code, Cursor, ChatGPT, Gemini, Copilot, agentes y MCP',
+      en: 'Stack from his jobs, not from the portfolio:<br><br>• <b>Frontend</b>: Angular (his speciality), RxJs, NgRx, TypeScript, React, Web Components / Stencil.js, HTML/CSS/SCSS<br>• <b>Mobile</b>: Ionic, Capacitor, Cordova, Android, iOS/Swift<br>• <b>Data</b>: REST APIs, MySQL, Keycloak, JSON. He taught Node.js and Express at Genius Plus<br>• <b>Testing</b>: Jasmine/Karma, Jest, Cypress, TDD<br>• <b>Delivery</b>: Git, Jenkins, Jira/Confluence, SCRUM<br>• <b>AI at work</b>: Claude Code, Cursor, ChatGPT, Gemini, Copilot, agents and MCP',
     },
   },
   {
@@ -737,7 +770,7 @@ export const INTENTS: Intent[] = [
 const LEGACY_KEYWORDS: Record<string, string[]> = {
   angular: ['framework'],
   spa: ['aplicacion web', 'web application'],
-  react: ['next'],
+  react: [],
   stack: ['tech'],
   experience: ['experience', 'empleo', 'job', 'empresa', 'company', 'laboral', 'trayectoria profesional'],
   'ai-tools': ['inteligencia artificial', 'artificial intelligence', 'machine learning'],
@@ -766,11 +799,11 @@ const LEGACY_KEYWORDS: Record<string, string[]> = {
   values: ['principle', 'cree', 'believ'],
   'this-site': ['sitio', 'site', 'hiciste esto', 'made this', 'construiste', 'built this'],
   'soft-skills': ['habilidad blanda', 'soft skill'],
-  freelance: ['consultoria', 'consulting', 'consultant'],
+  freelance: [],
   libraries: ['contribucion', 'contribution', 'ngx-ever'],
   previous: ['before', 'past'],
   references: ['referencia profesional'],
-  security: ['csrf', 'xss', 'owasp', 'autenticacion', 'authentication'],
+  security: ['autenticacion', 'authentication'],
   accessibility: ['screen reader', 'lector de pantalla', 'discapacidad', 'disability', 'inclusiv'],
   interview: ['selection'],
   'modern-angular': ['señal', 'nueva version', 'new version', 'moderno', 'modern', 'latest'],
@@ -813,8 +846,8 @@ const CONTEXTUAL_FALLBACKS: { triggers: string[]; answer: Text }[] = [
   {
     triggers: ['cuanto', 'cuantos', 'cuantas', 'how much', 'how many', 'numero', 'number', 'cantidad', 'amount'],
     answer: {
-      es: `Algunas cifras de su trayectoria:<br><br>• Más de <b>${proYears()} años</b> de experiencia profesional<br>• <b>7 proyectos</b> a su cargo como Frontend Lead para Mutua Madrileña<br>• <b>4 empresas</b>: Capitole, Profile Software Services, NORU y Genius Plus<br>• Unos <b>50 proyectos</b> freelance y propios desde 2016`,
-      en: `Some numbers from his career:<br><br>• Over <b>${proYears()} years</b> of professional experience<br>• <b>7 projects</b> in his charge as Frontend Lead for Mutua Madrileña<br>• <b>4 companies</b>: Capitole, Profile Software Services, NORU and Genius Plus<br>• Around <b>50 freelance and personal projects</b> since 2016`,
+      es: `Algunas cifras de su trayectoria:<br><br>• Más de <b>${proYears()} años</b> de experiencia profesional<br>• <b>7 proyectos</b> a su cargo como Frontend Lead para Mutua Madrileña<br>• <b>4 empresas</b>: Capitole, Profile Software Services, NORU y Genius Plus`,
+      en: `Some numbers from his career:<br><br>• Over <b>${proYears()} years</b> of professional experience<br>• <b>7 projects</b> in his charge as Frontend Lead for Mutua Madrileña<br>• <b>4 companies</b>: Capitole, Profile Software Services, NORU and Genius Plus`,
     },
   },
 ];
@@ -827,8 +860,8 @@ function contextualFallback(q: string, lang: Lang): string | null {
 
 const SOCIAL = {
   greeting: {
-    es: 'Hola. Soy la <b>IA de Everit</b>. Puedo contarte su rol actual, su etapa como Frontend Lead, su stack o cualquiera de sus proyectos. ¿Por dónde empezamos?',
-    en: 'Hi. I\'m <b>Everit\'s AI</b>. I can tell you about his current role, his time as Frontend Lead, his stack or any of his projects. Where shall we start?',
+    es: 'Hola. Soy la <b>IA de Everit</b>. Puedo contarte su rol en Capitole, su etapa como Frontend Lead en Mutua Madrileña, su stack o su trayectoria. ¿Por dónde empezamos?',
+    en: 'Hi. I\'m <b>Everit\'s AI</b>. I can tell you about his role at Capitole, his time as Frontend Lead at Mutua Madrileña, his stack or his career. Where shall we start?',
   },
   thanks: {
     es: 'Un placer. Si quieres hablar directamente con Everit, escríbele a <b>everitjhon@gmail.com</b> o por LinkedIn.',
@@ -841,8 +874,8 @@ const SOCIAL = {
 };
 
 export const DEFLECTION: Text = {
-  es: 'Eso no forma parte de su CV ni de su portfolio, así que prefiero no suponer. Puedo contarte su rol actual en <b>Capitole</b>, su etapa de <b>Frontend Lead</b> para Mutua Madrileña, su stack o cualquiera de sus proyectos.',
-  en: 'That isn\'t part of his CV or portfolio, so I\'d rather not guess. I can tell you about his current role at <b>Capitole</b>, his time as <b>Frontend Lead</b> for Mutua Madrileña, his stack or any of his projects.',
+  es: 'Eso no forma parte de su CV, así que prefiero no suponer. Puedo contarte su rol actual en <b>Capitole</b>, su etapa de <b>Frontend Lead</b> para Mutua Madrileña, su stack o su trayectoria.',
+  en: 'That isn\'t part of his CV, so I\'d rather not guess. I can tell you about his current role at <b>Capitole</b>, his time as <b>Frontend Lead</b> for Mutua Madrileña, his stack or his career.',
 };
 
 /* ------------------------------------------------------------------ */

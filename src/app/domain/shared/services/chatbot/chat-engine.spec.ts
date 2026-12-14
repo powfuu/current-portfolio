@@ -52,9 +52,11 @@ describe('everit.ai engine', () => {
     }
   });
 
-  it('"java" is matched as a word, so JavaScript is not answered as backend', () => {
+  it('"java" is matched as a word, so JavaScript is not answered as Java', () => {
     expect(matchIntent('¿Sabes JavaScript?')?.intent.id).toBe('typescript');
-    expect(matchIntent('¿Sabes Java?')?.intent.id).toBe('backend');
+    expect(matchIntent('¿Sabes Java?')?.intent.id).not.toBe('backend');
+    expect(respond('¿Sabes Java?', 'es', { lastHit: null })).toContain('no aparece en su CV');
+    expect(respond('¿Sabes JavaScript?', 'es', { lastHit: null })).toContain('JavaScript');
   });
 
   it('computes years of experience from the first professional role (Feb 2019)', () => {
@@ -88,5 +90,54 @@ describe('everit.ai engine', () => {
   it('falls back to a useful answer for open "how many / can he" questions', () => {
     expect(respond('¿Cuánto llevas?', 'es', { lastHit: null })).toContain('Algunas cifras');
     expect(respond('¿Podría encajar?', 'es', { lastHit: null })).toContain('muy versátil');
+  });
+
+  it('keeps CI/CD and stack questions on the job, not on a portfolio project', () => {
+    const names = (esProjects as { title: string }[])
+      .map(p => p.title.split(/\s+[—–-]\s+/)[0].trim())
+      .filter(n => n.length > 4);
+    for (const q of ['¿Qué es CI/CD?', '¿Qué es la integración continua?', '¿Trabajas con Docker?', '¿Usas Ollama?']) {
+      const html = respond(q, 'es', { lastHit: null });
+      expect(html).not.toContain('proyecto o empresa');
+      for (const n of names) expect(html).not.toContain(n);
+    }
+    const cicd = respond('¿Qué es CI/CD?', 'es', { lastHit: null });
+    expect(cicd).toContain('Jenkins');
+    expect(cicd).toContain('Capitole');
+    expect(cicd).toContain('no figuran');
+    expect(cicd).not.toContain('También trabaja con Docker');
+    for (const q of ['¿Has usado Next.js?', '¿Usas signals?', '¿Trabajas con Docker?', '¿Usas Vercel?', '¿Sabes Spring Boot?', '¿Usas Kanban?', '¿Conoces JWT?', '¿Conoces Electron?', '¿Usas Module Federation?', '¿Has trabajado con WebSockets?', '¿Sigues WCAG?']) {
+      expect(respond(q, 'es', { lastHit: null })).toContain('no aparece en su CV');
+    }
+  });
+
+  it('suggested questions stay on work and do not name portfolio projects', () => {
+    const names = (esProjects as { title: string }[])
+      .map(p => p.title.split(/\s+[—–-]\s+/)[0].trim())
+      .filter(n => n.length > 4);
+    const bad: string[] = [];
+    for (const s of SUGGESTED_QUESTIONS) {
+      for (const lang of ['es', 'en'] as const) {
+        const q = s[lang];
+        if (matchIntent(q)?.intent.id === 'projects') bad.push(`${q} → projects`);
+        const html = respond(q, lang, { lastHit: null });
+        for (const n of names) if (q.includes(n) || html.includes(n)) bad.push(`${q} → ${n}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('answers where he lives with Madrid and nothing about the past', () => {
+    for (const q of ['¿Dónde vives?', '¿De dónde eres?']) {
+      const html = respond(q, 'es', { lastHit: null });
+      expect(html).toBe('Vive en <b>Madrid</b>.');
+      expect(html).not.toContain('Quito');
+    }
+  });
+
+  it('still answers a portfolio project when it is asked by name', () => {
+    const html = respond('¿Qué es FramePrompt?', 'es', { lastHit: null });
+    expect(html).toContain('FramePrompt');
+    expect(html).toContain('portfolio');
   });
 });

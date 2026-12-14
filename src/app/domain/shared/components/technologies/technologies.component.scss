@@ -401,16 +401,17 @@
 }
 
 @media (max-width: 768px) {
-  // filters: one swipeable row instead of five wrapped lines
+  // filters: one swipeable row instead of five wrapped lines, aligned to the section gutter
   .tech-legend {
     flex-wrap: nowrap;
     overflow-x: auto;
-    margin: 0 -16px;
-    padding: 2px 16px 10px;
+    margin: 0;
+    padding: 2px 0 10px;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+    // fade only the right edge, where the chips run off; the first chip stays flush with the gutter
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
 
     &::-webkit-scrollbar {
       display: none;

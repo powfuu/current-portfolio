@@ -151,7 +151,9 @@ export class MotionService implements OnDestroy {
         }
       }
       if (mode === 'full') {
-        this.lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1, respectReducedMotion: false });
+        // Native wheel/trackpad scrolling: Lenis' smoothed wheel felt laggy/floaty next to the
+        // browser's own scrollbar. Lenis stays on for programmatic scrollTo() and ScrollTrigger sync.
+        this.lenis = new Lenis({ smoothWheel: false, wheelMultiplier: 1, respectReducedMotion: false });
         this.lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add(this.tick);
         gsap.ticker.lagSmoothing(0);

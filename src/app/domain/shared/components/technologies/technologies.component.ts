@@ -122,7 +122,8 @@ export class TechnologiesComponent implements OnInit, OnDestroy {
       const pos = inners.map(() => 0);
       // one cruise for the whole plane: a per-row hover slips off as that row scrolls
       const cruise = { v: 1 };
-      let boost = 0;
+      let boost = 0; // eased current boost
+      let boostTo = 0; // target fed by scroll velocity, eased into `boost` so spikes don't snap
       let visible = false;
 
       const park = () => g.to(cruise, { v: 0, duration: 0.16, ease: 'power3.out', overwrite: true });
@@ -139,7 +140,7 @@ export class TechnologiesComponent implements OnInit, OnDestroy {
         start: 'top bottom',
         end: 'bottom top',
         onToggle: self => (visible = self.isActive),
-        onUpdate: self => (boost = Math.max(boost, g.utils.clamp(0, 4, Math.abs(self.getVelocity()) / 400))),
+        onUpdate: self => (boostTo = Math.max(boostTo, g.utils.clamp(0, 1.4, Math.abs(self.getVelocity()) / 900))),
       });
 
       g.from(stage.querySelectorAll('.tech-row'), {
@@ -156,8 +157,8 @@ export class TechnologiesComponent implements OnInit, OnDestroy {
       this.tick = () => {
         if (!visible || this.listed) return;
         const dt = g.ticker.deltaRatio(60) / 60;
-        if (cruise.v < 0.001) boost = 0;
-        else boost *= 0.94;
+        if (cruise.v < 0.001) { boost = 0; boostTo = 0; }
+        else { boostTo *= 0.9; boost += (boostTo - boost) * 0.12; }
         this.rows.forEach((row, i) => {
           const v = row.speed * cruise.v * (1 + boost);
           pos[i] = wrap(pos[i] + row.dir * v * dt);
